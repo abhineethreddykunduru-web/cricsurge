@@ -1,0 +1,45 @@
+/* Drone show — plain styles, no libraries. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #010207; }
+body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+#stage { position: fixed; inset: 0; display: block; width: 100%; height: 100%; touch-action: manipulation; }
+.hidden { display: none !important; }
+
+/* Welcome screen, only when there is no photo. */
+#welcome {
+  position: fixed; inset: 0; z-index: 5;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 24px; color: #fff;
+  background: transparent; pointer-events: none;
+}
+#welcome h1 { font-size: clamp(28px, 6vw, 52px); margin: 0 0 12px; font-weight: 700; letter-spacing: .5px; text-shadow: 0 2px 18px rgba(0,0,0,.8); }
+#welcome p { max-width: 520px; margin: 0 0 18px; font-size: clamp(15px, 2.5vw, 18px); line-height: 1.5; color: rgba(255,255,255,.85); text-shadow: 0 1px 10px rgba(0,0,0,.8); }
+#welcome input {
+  pointer-events: auto; width: min(320px, 86vw); padding: 11px 14px; margin-bottom: 14px;
+  border-radius: 999px; border: 1px solid rgba(255,255,255,.25);
+  background: rgba(10,10,18,.55); color: #fff; font-size: 16px; text-align: center; outline: none;
+}
+#welcome input::placeholder { color: rgba(255,255,255,.55); }
+#choosePhoto {
+  pointer-events: auto; border: 0; cursor: pointer; padding: 13px 28px; border-radius: 999px;
+  background: #fff; color: #111; font-size: 17px; font-weight: 700;
+}
+#choosePhoto:hover { background: #eee; }
+#welcome .drop-hint { margin-top: 16px; font-size: 14px; color: rgba(255,255,255,.65); }
+
+/* Bottom-centre glass pill control bar. */
+#bar {
+  position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  z-index: 6; display: flex; gap: 10px; padding: 8px;
+  background: rgba(10,10,18,.45); border: 1px solid rgba(255,255,255,.1);
+  border-radius: 999px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: opacity .45s ease; opacity: 1;
+}
+#bar.faded { opacity: 0; pointer-events: none; }
+#bar button {
+  width: 42px; height: 42px; border: 0; border-radius: 50%; cursor: pointer;
+  background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; padding: 0;
+}
+#bar button:hover, #bar button:focus-visible { background: rgba(255,255,255,.2); outline: none; }
+#bar button svg { width: 21px; height: 21px; fill: #fff; display: block; }
+#bar button.active { background: rgba(255,255,255,.28); }
