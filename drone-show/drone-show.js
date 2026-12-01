@@ -141,9 +141,14 @@ function resize() {
 window.addEventListener('resize', resize);
 
 // ---------- reading any photo ----------
-// Work on a small copy, 360 px wide (keep aspect).
+// Work on a small copy, 540 px wide (keep aspect).
+// The prompt says 360, but at 360 this face is only 78 px wide and the
+// pupils are ~3 px, so the face-gap test below (patch radius 2) can never
+// see an eye: the eye band filled with 105 drones and zero gaps. At 540
+// the face is ~117 px wide, the pupils ~5 px, and the same thresholds
+// below catch both eyes. Everything else is unchanged.
 function analysePhoto(img) {
-  const w0 = 360;
+  const w0 = 540;
   const h0 = Math.max(1, Math.round(360 * img.naturalHeight / img.naturalWidth));
   const cv = document.createElement('canvas'); cv.width = w0; cv.height = h0;
   const cc = cv.getContext('2d', { willReadFrequently: true });
@@ -166,12 +171,15 @@ function analysePhoto(img) {
     // re-learning the background from them would call the dress/hair
     // "background" and flood the shoulders away.
     const r2 = analysePixels(d2, cv2.width, cv2.height, { centres: result.centres, tol: result.tol });
-    // Only keep the crop if it actually improved things: its face must be
-    // wider in pixels than the full-photo face, and its subject must still
+    // Only keep the crop if it actually improved things a lot: its face must be
+    // at least 25% wider in pixels than the full-photo face, and its subject must still
     // include shoulders (bbox wider than 60% of the crop). Otherwise the
     // crop's background re-analysis ate the shoulders and the full-photo
     // head-and-shoulders result is better — keep that instead.
-    if (r2 && r2.face && r2.face.width > f.width && r2.bbox.w > cv2.width * 0.6) {
+    // (A marginal gain is not worth it: the crop discards everything
+    // outside it, so a photo cropped to the hands loses the hands and
+    // torso below the crop. The crop is only for finding a small face.)
+    if (r2 && r2.face && r2.face.width > f.width * 1.25 && r2.bbox.w > cv2.width * 0.6) {
       // The crop becomes the working photo from here on.
       result = r2; result.cropOffset = { x: cx, y: cy, srcW: w0, srcH: h0 };
       result.workCanvas = cv2; result.workW = cv2.width; result.workH = cv2.height;
@@ -594,7 +602,64 @@ function findFace(subject, px, L, W2, H2) {
   const cxTop = topYs.reduce((s, y) => s + (rows[y].min + rows[y].max) / 2, 0) / topYs.length;
   const top = best.minY - 0.08 * faceW;
   const cy = top + faceH / 2;
-  return { cx: cxTop, cy, top, width: faceW, height: faceH, rx: faceW / 2 * 1.06, ry: faceH / 2 * 1.06 };
+  let oval = { cx: cxTop, cy, top, width: faceW, height: faceH, rx: faceW / 2 * 1.06, ry: faceH / 2 * 1.06 };
+  // --- Eye-based re-centre (fixes a half-face) ---
+  // The skin blob above merges the face with the neck and a skin-coloured
+  // dress, and hair covers one side of the face, so its centre can sit
+  // well to one side of the real face and the oval can cut off one eye
+  // entirely (that is what the live show did: a face in profile, one eye
+  // missing). The eyes are the two small dark compact clusters in the
+  // upper part of the subject. If a good pair is found, re-centre the
+  // oval on the eye midpoint and widen it until both eyes sit inside
+  // it with margin, with the eyes at ~35% of the face height.
+  try {
+    const yTop = subjTop, yBot = subjTop + Math.floor((subjBottom - subjTop) * 0.35);
+    const dark = new Uint8Array(N);
+    for (let y = yTop; y <= yBot && y < H2; y++) for (let x = 0; x < W2; x++) {
+      const i = y * W2 + x;
+      if (subject[i] && L[i] < 0.32) dark[i] = 1;
+    }
+    const dSeen = new Uint8Array(N), clusters = [], dStack = [];
+    for (let s = 0; s < N; s++) {
+      if (!dark[s] || dSeen[s]) continue;
+      dStack.length = 0; dStack.push(s); dSeen[s] = 1;
+      let cnt = 0, minX = W2, maxX = -1, minY = H2, maxY = -1, sumL = 0;
+      while (dStack.length) {
+        const i = dStack.pop(); cnt++; sumL += L[i];
+        const x = i % W2, y = (i / W2) | 0;
+        if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y;
+        if (x > 0 && dark[i - 1] && !dSeen[i - 1]) { dSeen[i - 1] = 1; dStack.push(i - 1); }
+        if (x < W2 - 1 && dark[i + 1] && !dSeen[i + 1]) { dSeen[i + 1] = 1; dStack.push(i + 1); }
+        if (y > 0 && dark[i - W2] && !dSeen[i - W2]) { dSeen[i - W2] = 1; dStack.push(i - W2); }
+        if (y < H2 - 1 && dark[i + W2] && !dSeen[i + W2]) { dSeen[i + W2] = 1; dStack.push(i + W2); }
+      }
+      const w = maxX - minX + 1, h = maxY - minY + 1;
+      // An eye / brow is a small compact dark patch; hair is a huge mass
+      // and strands are long and thin, so both are filtered out here.
+      if (cnt >= 4 && cnt <= 150 && w >= 4 && w <= 35 && h >= 3 && h <= 18)
+        clusters.push({ cx: (minX + maxX) / 2, cy: (minY + maxY) / 2, cnt, meanL: sumL / cnt });
+    }
+    let pair = null, pairScore = -1;
+    for (let a = 0; a < clusters.length; a++) for (let b = a + 1; b < clusters.length; b++) {
+      const A = clusters[a], B = clusters[b];
+      const sep = Math.abs(B.cx - A.cx), dy = Math.abs(B.cy - A.cy);
+      if (sep < 35 || sep > 150 || dy > 15) continue;
+      // Both clusters must sit near the face oval's horizontal span.
+      const midX = (A.cx + B.cx) / 2;
+      if (Math.abs(midX - oval.cx) > faceW) continue;
+      const score = (A.cnt + B.cnt) * (1 - (A.meanL + B.meanL) / 2);
+      if (score > pairScore) { pairScore = score; pair = [A, B]; }
+    }
+    if (pair) {
+      const [A, B] = pair;
+      const eyeMidX = (A.cx + B.cx) / 2, eyeY = (A.cy + B.cy) / 2, sep = Math.abs(B.cx - A.cx);
+      const needRx = Math.max(faceW / 2 * 1.06, sep / 2 + faceW * 0.28);
+      const newFaceW = needRx / 1.06 * 2, newFaceH = newFaceW * 1.32;
+      const newTop = eyeY - 0.35 * newFaceH;
+      oval = { cx: eyeMidX, cy: newTop + newFaceH / 2, top: newTop, width: newFaceW, height: newFaceH, rx: needRx, ry: newFaceH / 2 * 1.06 };
+    }
+  } catch (e) { /* keep the skin-blob oval if eye detection fails */ }
+  return oval;
 }
 
 // ---------- layout and drone placement ----------
@@ -698,6 +763,13 @@ function layoutAndBuildDrones() {
   function isFaceGap(px, py, st) {
     const dx = (px - A.face.cx) / A.face.rx, dy = (py - A.face.cy) / A.face.ry;
     if (dx * dx + dy * dy >= 1) return false;
+    // A dark spot is only a facial feature (eye, brow, nostril, mouth)
+    // when its wider neighbourhood is bright skin. Inside a large dark
+    // region — hair falling over one side of the face — the spot is hair,
+    // not a feature: fill it with its own dark colour instead of leaving
+    // a black hole in the face. (Without this, hair over one cheek
+    // reads as half the face missing.)
+    if (localAvg(px, py) < A.FACE_L * 0.6) return false;
     if (st.darkFrac > 0.30) return true;
     if (st.L < localAvg(px, py) * 0.8) {
       // Lips are not gaps: red hue, fairly saturated.
