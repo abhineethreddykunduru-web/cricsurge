@@ -1,0 +1,15 @@
+# Never commit files that contain a private API key.
+api/live.php
+*.key
+.env
+.env.*
+config.php
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build / packaging leftovers
+*.zip

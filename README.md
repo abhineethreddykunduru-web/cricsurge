@@ -1,1 +1,95 @@
-# PROJECT-1
+# CricSurge — Live Scores, Commentary, Rankings & Analysis
+
+**Live site:** https://cricsurge7.xo.je/
+
+**Every ball. Every league. One home for cricket.**
+
+CricSurge is a free cricket hub for fans: live scores, ball-by-ball commentary, full scorecards, results, upcoming fixtures, ICC rankings and player stats — for internationals and franchise leagues, men's and women's cricket, all in one place.
+
+It is a small, independent project built by one student developer in November–December 2026. It is a website, not a downloadable package, so it has no downloads, no dependent packages and no dependent repos. It is honest about that below.
+
+---
+
+## What you can do on the site
+
+- **Live scores** — scores refresh from the live feed every 60 seconds, free, no sign-up.
+- **Full scorecard** — every innings, fall of wickets, bowling figures. A finished match always shows its final result, never as live.
+- **Match Centre** — today's matches, men and women, international and franchise.
+- **Latest results** — finished matches from the last round of play.
+- **Upcoming fixtures** — the next three weeks, with live countdown timers.
+- **Leagues & tournaments** — WBBL, ILT20, BBL, Super Smash, WPL, SA20, Border–Gavaskar Trophy, U19 World Cups, IPL, World Cup 2027 and more.
+- **ICC rankings** — top 5 in every list, men and women, Test / ODI / T20I (teams, batting, bowling).
+- **Star Players** — career profiles for 12 players, men and women on one stage. Tap a player for full stats.
+- **Stats Leaders** — all-time top 5s in men's international cricket: most Test runs, ODI runs, T20I runs, Test wickets, ODI wickets, T20I wickets, most international hundreds.
+- **Deep Analysis** — the stories behind the scorecard, written from the match.
+
+### Star Players (stats as of early December 2026)
+
+Kohli, Rohit Sharma, Bumrah, Gill, Root, Smith, Williamson, Ravindra, Mandhana, Perry, Wolvaardt, Sciver-Brunt.
+
+Stats were checked against ESPNcricinfo profile data (via moneycontrol player pages), cross-checked against Wikipedia, cricket.com.au and Cricsheet-based sources. Where sources disagreed, the disagreement is shown on the site instead of hidden — for example Bumrah's Test wickets are listed as 238 by one source and 239 by another. The all-time leader lists are men's international cricket only: women's all-time leader lists were not covered in the research behind the page, so none are shown or guessed.
+
+---
+
+## How the live scores work
+
+- The page checks the live feed every 60 seconds and updates by itself.
+- Live data comes through `api/live.php`, a small server-side proxy on the site's own server. It calls the CricketData (CricAPI) live-score feed and caches the result for 15 minutes, so one shared upstream call serves every visitor.
+- The API key lives only on the server and is never in the page. The proxy strips any key fields from its responses before sending them to the browser.
+- The free CricketData tier allows 100 hits per day — the 15-minute cache keeps the site inside that limit.
+- A free live-scores widget (CricTimes) is also embedded on the page as a second free feed, so scores keep updating even if the proxy feed is empty or unreachable. If either feed goes down, the dated snapshot, scorecard, rankings and analysis on the page stay as they are.
+
+---
+
+## Project structure
+
+```
+index.html          The whole CricSurge site (single file: HTML, CSS, JavaScript)
+api/live.php        Server-side proxy for the CricketData live feed (see note below)
+drone-show/         A separate creative experiment in this repo: a drone light-show
+                    portrait page (drone-show.js, photo.js, style.css, index.html)
+```
+
+> **Note on `api/live.php`:** this file is not in this public repo. It contains a private API key, and a private key must never be published on GitHub. The live site runs its own copy on its server. If you want to run the live feed yourself, copy the shape of the proxy described above, put your own CricketData key in a server-side file that is never committed, and keep it out of the browser.
+
+---
+
+## Run it locally
+
+No build step, no install.
+
+```bash
+# Static preview (live scores will not work — the proxy needs a PHP server)
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+
+For live scores, serve the site from a PHP server with your own CricketData key in a server-side-only file (see the note above), and point the page at your proxy.
+
+---
+
+## Tech used
+
+- HTML, CSS and JavaScript — one single-file site, dark navy + lime design
+- PHP — the small `api/live.php` proxy on the server
+- CricketData (CricAPI) — live scores and ball-by-ball, Lifetime Free tier (100 hits/day)
+- CricTimes widget — free embedded live-scores feed
+- ESPNcricinfo data (via moneycontrol player pages) and ICC rankings — player stats and leader lists, each labelled with its as-of date
+
+---
+
+## Project status — stated honestly
+
+- Built by one person, November–December 2026. First version live 30 November 2026; player pages added 3 December 2026.
+- Public repo, main branch. As of 7 December 2026: **0 stars, 0 forks, no external contributors yet.**
+- No downloads, no dependents: it is a website people visit, not a library other projects install.
+- The work is real and verifiable: open the live site and every feature above is there to use — live scores, the full drawn-Test scorecard (New Zealand vs India, Christchurch, 1 December 2026), rankings, 12 player profiles and the leader lists.
+- Stats on the site carry as-of dates and are refreshed when the source data moves. Fast-moving lists (for example most T20I wickets) are labelled with their date.
+
+## Contributing
+
+Issues and pull requests are welcome. Please keep stats honest: every figure needs a source and an as-of date, and disagreements between sources should be shown, not smoothed over.
+
+## License
+
+MIT — see `LICENSE`.

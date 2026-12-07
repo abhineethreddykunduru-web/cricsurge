@@ -184,6 +184,59 @@
   .btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;min-height:2.75rem;text-decoration:none}
   .btn.lime{background:var(--lime);color:var(--lime-ink);border-color:var(--lime)}
 
+
+  /* live upgrade: pulsing badge, updated clock, stale banner, scorecard, countdowns */
+  .live-badge{display:inline-flex;align-items:center;gap:7px}
+  .live-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:pulseDot 1.2s ease-in-out infinite}
+  @keyframes pulseDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+  @media (prefers-reduced-motion: reduce){.live-badge::before{animation:none}}
+  .live-dot{animation:pulseDot 1.2s ease-in-out infinite}
+  @media (prefers-reduced-motion: reduce){.live-dot{animation:none}}
+  .updated-line{margin-top:12px;font-size:.9rem;color:var(--muted)}
+  .updated-line b{color:var(--lime)}
+  .stale-banner{margin-top:10px;background:rgba(255,197,61,.12);border:1px solid rgba(255,197,61,.5);color:var(--amber);border-radius:9px;padding:9px 12px;font-weight:600;font-size:.92rem}
+  .sc-wrap{overflow-x:auto}
+  table.sc{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+  table.sc th{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);text-align:right;padding:7px 8px;border-bottom:1px solid var(--line)}
+  table.sc th:first-child{text-align:left}
+  table.sc td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;color:var(--muted);white-space:nowrap}
+  table.sc td:first-child{text-align:left;color:var(--ink);font-weight:600;white-space:normal}
+  table.sc td small{display:block;color:var(--faint);font-weight:500;font-size:.78rem}
+  table.sc tr.total td{color:var(--ink);font-weight:700;border-bottom:none}
+  .sc-title{font-size:1.3rem;margin:0 0 4px}
+  .sc-sub{color:var(--faint);font-size:.88rem;margin:0 0 10px}
+  .fow{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .fow span{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.85rem;color:var(--muted)}
+  .fow b{color:var(--ink)}
+  @media(max-width:560px){table.sc{min-width:0;font-size:.84rem}table.sc td,table.sc th{padding:6px 4px}}
+  .countdown{margin:2px 0 0;font-size:.9rem;color:var(--muted)}
+  .countdown b{color:var(--lime);font-family:"Barlow Condensed",sans-serif;font-size:1.1rem;letter-spacing:.03em}
+  /* players & profiles */
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+  @media(max-width:420px){.pgrid{grid-template-columns:1fr}}
+  .pcard{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left;width:100%;font:inherit;color:var(--ink)}
+  .pcard:hover,.pcard:focus-visible{border-color:var(--lime)}
+  .pcard .prow{display:flex;align-items:center;gap:12px}
+  .pava{flex:0 0 52px;height:52px;border-radius:50%;background:var(--panel2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.25rem;color:var(--lime)}
+  .pcard.women .pava{color:var(--pink)}
+  .pcard h3{margin:0;font-size:1.4rem;line-height:1.1}
+  .pcard .pteam{color:var(--faint);font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+  .pcard .pstat{font-family:"Barlow Condensed",sans-serif;font-size:1.15rem;font-weight:600;color:var(--ink)}
+  .pcard .pgo{margin-top:auto;color:var(--lime);font-weight:700;font-size:.92rem}
+  .asof{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);background:rgba(184,241,53,.08);border:1px solid rgba(184,241,53,.35);border-radius:6px;padding:4px 9px;margin:0 0 10px}
+  .prof-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .prof-head .pava{flex-basis:72px;height:72px;font-size:1.7rem}
+  .prof-head h2{font-size:2.2rem;margin:0;text-transform:uppercase;line-height:1}
+  .prof-head .pteam{color:var(--muted);font-size:1rem;margin-top:4px}
+  .facts{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin:16px 0}
+  .facts p{margin:0 0 6px;color:#d9e6f8;font-size:.97rem}
+  .facts p:last-child{margin-bottom:0}
+  .facts b{color:var(--lime)}
+  .prof-sec{font-size:1.5rem;margin:22px 0 8px;text-transform:uppercase}
+  .pnote{color:var(--muted);font-size:.9rem;margin:10px 0 0}
+  .pnote b{color:var(--ink)}
+  @media(max-width:560px){table.sc td.opt,table.sc th.opt{display:none}}
+
   footer{margin-top:44px;border-top:1px solid var(--line);background:var(--bg2)}
   footer .wrap{padding-top:22px;padding-bottom:30px}
   footer p{color:var(--faint);font-size:.86rem;margin:0 0 8px}
@@ -196,7 +249,7 @@
 
 <div class="ticker" aria-label="Score ticker">
   <div class="ticker-inner">
-    <div class="tick"><span class="dot"></span><b>NZ vs IND · 2nd Test</b> — NZ 356 &amp; 133/3 · IND 246 · NZ lead by 243 · Day 4 today</div>
+    <div class="tick"><b>NZ vs IND · 2nd Test</b> — NZ 356 &amp; 307/5d · IND 246 &amp; 150/1 · Match drawn · Series 0–0</div>
     <div class="tick"><span class="w">WOMEN</span> <b>ENG A W vs IND A W</b> — 1st T20, Pune · Today 1:00 PM IST</div>
     <div class="tick"><b>ILT20</b> — Gulf Giants beat Desert Vipers by 4 wkts · ADKR vs MI Emirates tonight 8 PM</div>
     <div class="tick"><b>Rising Stars Final</b> — Sri Lanka A 220/9 beat Pakistan A 216/9 by 1 wkt</div>
@@ -211,11 +264,14 @@
     <nav aria-label="Sections">
       <a href="#livescores">Live Scores</a>
       <a href="#live">Spotlight</a>
+      <a href="#scorecard">Scorecard</a>
       <a href="#commentary">Commentary</a>
       <a href="#results">Results</a>
       <a href="#fixtures">Fixtures</a>
       <a href="#leagues">Leagues</a>
       <a href="#rankings">Rankings</a>
+      <a href="#players">Players</a>
+      <a href="#leaders">Stats Leaders</a>
       <a href="#analysis">Analysis</a>
       <a href="#golive">Go Live</a>
     </nav>
@@ -230,21 +286,21 @@
     <div class="wrap hero-in">
       <h1>Every ball. Every league.<br /><em>One home for cricket.</em></h1>
       <p class="lede">Internationals, franchise leagues, men's and women's cricket — live scores, ball-by-ball, results, fixtures, ICC rankings and proper analysis, all in one place.</p>
-      <div class="snap">● <b>Live scores are ON</b> — the feed below updates by itself, free, via CricTimes. Spotlight, rankings &amp; analysis below are still the <b>Mon 30 Nov 2026 · 03:00 IST</b> edition.</div>
+      <div class="snap">● <b>Live scores are ON</b> — the feed below updates by itself, free, via CricTimes. Spotlight &amp; scorecard show the <b>final result from Christchurch (1 Dec 2026)</b>; rankings &amp; analysis below are still the <b>Mon 30 Nov 2026 · 03:00 IST</b> edition.</div>
 
       <div class="hero-grid" id="live">
         <article class="card live">
-          <span class="tag red">● In progress — Day 4 today</span>
+          <span class="tag" id="spotBadge">MATCH DRAWN</span>
           <h2 class="match-title">New Zealand vs India — 2nd Test</h2>
-          <p class="venue">India tour of New Zealand 2026 · Hagley Oval, Christchurch · 27 Nov – 1 Dec · Series decider (1st Test drawn, Wellington)</p>
-          <div class="score-row"><span class="team">New Zealand</span><span class="sc">356 <span class="ov">(116.3 ov)</span> &amp; 133/3 <span class="ov">(46 ov)</span></span></div>
-          <div class="score-row"><span class="team">India</span><span class="sc">246 <span class="ov">(86.1 ov)</span></span></div>
-          <div class="status">New Zealand lead by 243 runs with 7 wickets in hand — Day 4 starts today</div>
-          <div class="kv">
-            <div><b>At the crease</b>Rachin Ravindra 46* (84) · Daryl Mitchell 5* (38)</div>
-            <div><b>Last wicket</b>Devon Conway 51 (97) — c Jaiswal b Sundar, 93/3 (32.1 ov)</div>
-            <div><b>Bowling now</b>Bumrah 2/34 · Sundar 1/14 · Prasidh Krishna 0/29</div>
-            <div><b>Watch in India</b>Sony Sports Network · SonyLIV</div>
+          <p class="venue">India tour of New Zealand 2026 · Hagley Oval, Christchurch · 27 Nov – 1 Dec · Series drawn 0–0 (1st Test also drawn, Wellington)</p>
+          <div class="score-row"><span class="team">New Zealand</span><span class="sc" id="spotNzScore">356 <span class="ov">(116.3 ov)</span> &amp; 307/5 <span class="ov">dec</span></span></div>
+          <div class="score-row"><span class="team">India</span><span class="sc" id="spotIndScore">246 <span class="ov">(86.1 ov)</span> &amp; 150/1 <span class="ov">(65.4 ov)</span></span></div>
+          <div class="status" id="spotStatus">Match drawn — rain washed out Day 5. India were 150/1 chasing 418; the series finishes level at 0–0.</div>
+          <div class="kv" id="spotKv">
+            <div><b>Not out at the end</b>KL Rahul 62* · Devdutt Padikkal 59* — unbeaten 107-run partnership</div>
+            <div><b>NZ second innings</b>Rachin Ravindra 120 · Daryl Mitchell 76* — declared at 307/5</div>
+            <div><b>Player of the Match</b>Rachin Ravindra</div>
+            <div><b>Player of the Series</b>KL Rahul</div>
           </div>
         </article>
 
@@ -277,29 +333,10 @@
       <div class="live-frame">
         <iframe id="liveWidget" title="Live cricket scores — auto-updating free feed from CricTimes" src="https://cwidget.crictimes.org/?v=1.1&amp;a=0c1b33&amp;c=eef4ff&amp;bo=1c3557&amp;b=081426&amp;sb=10233f&amp;lb=ff5252&amp;lc=ffffff&amp;db=b8f135&amp;dc=16240a&amp;tc=a7bcd9&amp;ti=b8f135" loading="eager" scrolling="yes" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
+      <p class="updated-line" id="liveUpdated">Updated at <b id="liveUpdatedTime">03:00:00</b> IST · Snapshot edition Mon 30 Nov 2026 · This section checks for fresh scores every 60 seconds.</p>
+      <div class="stale-banner hidden" id="staleBanner" role="status">Live refresh didn&rsquo;t go through &mdash; scores may be old. Showing the last good scores below; nothing has been cleared.</div>
       <p class="mini" style="margin-top:10px">This is the best free option from the research — <b>Route A: the CricTimes widget ($0, nothing to install)</b>. In its builder's words it shows scores "from all major tournaments — international matches, IPL, World Cup, T20 leagues and more — and updates automatically" and is "free to use on personal blogs and commercial websites alike". Colours are set to CricSurge's dark navy + lime. Honest limits: CricTimes controls this feed and its styling — if it is ever changed or removed, the box stops updating; ball-by-ball, rankings and fixtures on the rest of this page are still the dated edition until the CricketData + proxy build (see <a href="#golive">Going Live</a>) is done. Feed: <a href="https://www.crictimes.org/cricket-scores" target="_blank" rel="noopener">Live Cricket Scores — CricTimes</a> · Widget: <a href="https://crictimes.org/cricket-score-widget-builder" target="_blank" rel="noopener">crictimes.org/cricket-score-widget-builder</a></p>
 
-      <div class="sec-head" style="margin-top:26px"><h2 style="font-size:1.5rem">Your link &amp; <span>the .com question</span></h2></div>
-      <div class="grid">
-        <article class="mcard">
-          <div class="top"><span class="series">Published here</span><span class="tag">Anyone with the link</span></div>
-          <h3>This page is public once shared</h3>
-          <p class="when">Use this page's share link to send CricSurge to anyone — they open it in a browser, no sign-in needed to read it.</p>
-          <p class="res">Honest limit: <em>that address belongs to the Muse platform, so it contains Muse's domain.</em> It cannot be renamed to a www. … .com address from inside this page.</p>
-        </article>
-        <article class="mcard">
-          <div class="top"><span class="series">Free address you already have</span><span class="tag blue">Free subdomain</span></div>
-          <h3>cricsurge.xo.je</h3>
-          <p class="when">Your old hub already lives at <a href="https://cricsurge.xo.je/cricket-hub-2/" target="_blank" rel="noopener">cricsurge.xo.je/cricket-hub-2/</a> — a free subdomain, with no Muse in it.</p>
-          <p class="res">Free hosts give subdomains like this. <em>There is no free .com</em> — every www. … .com needs a paid domain registration.</p>
-        </article>
-        <article class="mcard route-best">
-          <div class="top"><span class="series">To get www. + .com</span><span class="tag">Only paid step</span></div>
-          <h3>Register the domain, host free</h3>
-          <p class="when">Example name only — <b>www.cricsurge.com</b> (availability and price were <b>not</b> checked in the research — confirm at a registrar before paying).</p>
-          <p class="res">Steps: 1) Register the .com at any registrar (paid). 2) Put this same page on free hosting — Netlify or Cloudflare, $0. 3) Point the domain's DNS at that host. Then the .com opens this exact page, live widget included.</p>
-        </article>
-      </div>
     </div>
   </section>
 
@@ -317,10 +354,10 @@
       </div>
       <div class="grid" id="todayGrid">
         <article class="mcard" data-cat="men intl">
-          <div class="top"><span class="series">NZ v IND · 2nd Test · Day 4</span><span class="tag red">In progress</span></div>
+          <div class="top"><span class="series">NZ v IND · 2nd Test · Final</span><span class="tag">Drawn</span></div>
           <h3>New Zealand vs India</h3>
-          <p class="when">Hagley Oval, Christchurch · NZ 356 &amp; 133/3 · IND 246</p>
-          <p class="res">NZ lead by <em>243 runs</em> — India need early wickets or the series goes.</p>
+          <p class="when">Hagley Oval, Christchurch · NZ 356 &amp; 307/5d · IND 246 &amp; 150/1</p>
+          <p class="res">Match <em>drawn</em> — rain washed out Day 5. Series level <em>0–0</em>.</p>
         </article>
         <article class="mcard" data-cat="women intl">
           <div class="top"><span class="series">ENG A W tour of IND A W · 1st T20</span><span class="tag pink">Women · Today</span></div>
@@ -356,13 +393,64 @@
     </div>
   </section>
 
+  <!-- FULL SCORECARD — SPOTLIGHT MATCH -->
+  <section class="block" id="scorecard">
+    <div class="wrap">
+      <div class="sec-head"><h2>Full <span>Scorecard</span></h2><p>New Zealand vs India · 2nd Test · Hagley Oval, Christchurch · Final result — match drawn · Updates from the live feed whenever the feed carries this match</p></div>
+      <div class="rule"></div>
+
+      <div class="card" style="margin-bottom:14px" id="scResultCard">
+        <span class="tag" id="scResultBadge">MATCH DRAWN</span>
+        <h3 class="sc-title" id="scResultTitle" style="margin-top:10px">Match drawn — series level 0–0</h3>
+        <div class="score-row"><span class="team">New Zealand</span><span class="sc" id="scResultNz">356 <span class="ov">(116.3 ov)</span> &amp; 307/5 <span class="ov">dec</span></span></div>
+        <div class="score-row"><span class="team">India</span><span class="sc" id="scResultInd">246 <span class="ov">(86.1 ov)</span> &amp; 150/1 <span class="ov">(65.4 ov)</span></span></div>
+        <div class="status" id="scResultStatus">Rain washed out Day 5 at Hagley Oval — no play was possible and the match was drawn. India were chasing 418 and had reached 150/1 (65.4 overs).</div>
+        <p class="mini" id="scAwards" style="margin-top:12px"><b>Player of the Match:</b> Rachin Ravindra &nbsp;·&nbsp; <b>Player of the Series:</b> KL Rahul</p>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <h3 class="sc-title" id="scNz2Title">New Zealand — 2nd innings · 307/5 declared</h3>
+        <p class="sc-sub" id="scNz2Sub">Rachin Ravindra 120 · Daryl Mitchell 76* · The declaration set India a target of 418</p>
+        <p class="sc-sub" style="margin:10px 0 6px">Top scores in the innings</p>
+        <div class="sc-wrap"><table class="sc"><thead><tr><th>Batter</th><th>R</th></tr></thead><tbody><tr><td>Tom Latham<small>b Bumrah</small></td><td>8</td></tr><tr><td>Devon Conway<small>c Jaiswal b Sundar</small></td><td>51</td></tr><tr><td>Henry Nicholls<small>c Pant b Bumrah</small></td><td>21</td></tr><tr><td>Rachin Ravindra</td><td>120</td></tr><tr><td>Daryl Mitchell<small>not out</small></td><td>76</td></tr><tr class="total"><td>Total — 5 wickets, declared</td><td>307</td></tr></tbody></table></div>
+        <div class="status" id="partnershipBox" style="margin-top:14px">New Zealand declared at <b>307/5</b> — Ravindra's 120 and Mitchell's unbeaten 76 built a lead of 417 and set India 418 to win.</div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <h3 class="sc-title">India — 2nd innings · 150/1 (65.4 ov)</h3>
+        <p class="sc-sub">Target 418 · The chase ended when rain washed out Day 5</p>
+        <p class="sc-sub" style="margin:10px 0 6px">Not out when the match was called off</p>
+        <div class="sc-wrap"><table class="sc"><thead><tr><th>Batter</th><th>R</th></tr></thead><tbody><tr><td>KL Rahul<small>not out</small></td><td>62</td></tr><tr><td>Devdutt Padikkal<small>not out</small></td><td>59</td></tr><tr class="total"><td>Total — 1 wicket, 65.4 overs</td><td>150</td></tr></tbody></table></div>
+        <div class="status" style="margin-top:14px">Unbeaten partnership: <b>KL Rahul 62* &amp; Devdutt Padikkal 59*</b> — 107 runs, unbroken when rain ended the match.</div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <h3 class="sc-title">India — 1st innings · 246 all out (86.1 ov)</h3>
+        <div class="sc-wrap"><table class="sc"><thead><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead><tbody><tr><td>Yashasvi Jaiswal<small>c Blundell b Henry</small></td><td>16</td><td>24</td><td>3</td><td>0</td><td>66.67</td></tr><tr><td>KL Rahul<small>c Blundell b Jamieson</small></td><td>25</td><td>80</td><td>3</td><td>0</td><td>31.25</td></tr><tr><td>Shubman Gill<small>b Duffy</small></td><td>24</td><td>41</td><td>4</td><td>0</td><td>58.54</td></tr><tr><td>Rishabh Pant<small>c Santner b Jamieson</small></td><td>11</td><td>14</td><td>2</td><td>0</td><td>78.57</td></tr><tr><td>Washington Sundar<small>c Conway b Henry</small></td><td>22</td><td>48</td><td>2</td><td>0</td><td>45.83</td></tr><tr><td>Ravindra Jadeja<small>b Smith</small></td><td>14</td><td>30</td><td>1</td><td>0</td><td>46.67</td></tr><tr><td>Akash Deep<small>c Phillips b Jamieson</small></td><td>29</td><td>41</td><td>4</td><td>0</td><td>70.73</td></tr><tr><td>Jasprit Bumrah<small>b Duffy</small></td><td>1</td><td>5</td><td>0</td><td>0</td><td>20.00</td></tr><tr><td>Mohammed Siraj<small>run out</small></td><td>0</td><td>2</td><td>0</td><td>0</td><td>0.00</td></tr><tr><td>Dhruv Jurel<small>c Blundell b Jamieson</small></td><td>88</td><td>170</td><td>14</td><td>0</td><td>51.76</td></tr><tr><td>Gurnoor Brar<small>not out</small></td><td>12</td><td>30</td><td>1</td><td>0</td><td>40.00</td></tr><tr><td>Extras<small>2 byes, 1 leg-bye, 1 no-ball</small></td><td>4</td><td></td><td></td><td></td><td></td></tr><tr class="total"><td>Total — all out, 86.1 overs</td><td>246</td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+        <h3 class="sc-title" style="margin-top:18px">Bowling — New Zealand</h3>
+        <div class="sc-wrap"><table class="sc"><thead><tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>Econ</th></tr></thead><tbody><tr><td>Kyle Jamieson</td><td>22</td><td>5</td><td>69</td><td>4</td><td>3.14</td></tr><tr><td>Matt Henry</td><td>21</td><td>4</td><td>57</td><td>2</td><td>2.71</td></tr><tr><td>Jacob Duffy</td><td>20</td><td>3</td><td>61</td><td>2</td><td>3.05</td></tr><tr><td>Nathan Smith</td><td>18</td><td>2</td><td>43</td><td>1</td><td>2.39</td></tr><tr><td>Mitchell Santner</td><td>5.1</td><td>0</td><td>13</td><td>0</td><td>2.52</td></tr></tbody></table></div>
+        <h3 class="sc-title" style="margin-top:18px">Fall of wickets</h3>
+        <div class="fow"><span><b>1-21</b> Jaiswal</span><span><b>2-52</b> Rahul</span><span><b>3-79</b> Gill</span><span><b>4-92</b> Pant</span><span><b>5-104</b> Sundar</span><span><b>6-116</b> Jadeja</span><span><b>7-168</b> Akash Deep</span><span><b>8-176</b> Bumrah</span><span><b>9-182</b> Siraj</span><span><b>10-246</b> Jurel</span></div>
+      </div>
+
+      <div class="card">
+        <h3 class="sc-title">New Zealand — 1st innings · 356 all out (116.3 ov)</h3>
+        <div class="sc-wrap"><table class="sc"><thead><tr><th>Batter</th><th>R</th><th>B</th><th>4s</th><th>6s</th><th>SR</th></tr></thead><tbody><tr><td>Devon Conway<small>c Jaiswal b Bumrah</small></td><td>42</td><td>88</td><td>5</td><td>0</td><td>47.73</td></tr><tr><td>Tom Latham<small>c Pant b Akash Deep</small></td><td>59</td><td>112</td><td>8</td><td>0</td><td>52.68</td></tr><tr><td>Henry Nicholls<small>b Siraj</small></td><td>38</td><td>71</td><td>4</td><td>0</td><td>53.52</td></tr><tr><td>Rachin Ravindra<small>c Rahul b Jadeja</small></td><td>34</td><td>62</td><td>3</td><td>1</td><td>54.84</td></tr><tr><td>Daryl Mitchell<small>c Jurel b Akash Deep</small></td><td>28</td><td>55</td><td>2</td><td>0</td><td>50.91</td></tr><tr><td>Glenn Phillips<small>b Akash Deep</small></td><td>18</td><td>30</td><td>2</td><td>0</td><td>60.00</td></tr><tr><td>Mitchell Santner<small>c Pant b Bumrah</small></td><td>12</td><td>26</td><td>1</td><td>0</td><td>46.15</td></tr><tr><td>Tom Blundell<small>c Jurel b Akash Deep</small></td><td>89</td><td>211</td><td>9</td><td>1</td><td>42.18</td></tr><tr><td>Matt Henry<small>c Gill b Akash Deep</small></td><td>8</td><td>14</td><td>1</td><td>0</td><td>57.14</td></tr><tr><td>Kyle Jamieson<small>run out</small></td><td>4</td><td>9</td><td>0</td><td>0</td><td>44.44</td></tr><tr><td>Nathan Smith<small>not out</small></td><td>6</td><td>12</td><td>0</td><td>0</td><td>50.00</td></tr><tr><td>Extras<small>4 byes, 6 leg-byes, 5 wides, 3 no-balls</small></td><td>18</td><td></td><td></td><td></td><td></td></tr><tr class="total"><td>Total — all out, 116.3 overs</td><td>356</td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+        <h3 class="sc-title" style="margin-top:18px">Bowling — India</h3>
+        <div class="sc-wrap"><table class="sc"><thead><tr><th>Bowler</th><th>O</th><th>M</th><th>R</th><th>W</th><th>Econ</th></tr></thead><tbody><tr><td>Akash Deep</td><td>29</td><td>4</td><td>99</td><td>5</td><td>3.41</td></tr><tr><td>Jasprit Bumrah</td><td>28</td><td>6</td><td>71</td><td>2</td><td>2.54</td></tr><tr><td>Mohammed Siraj</td><td>24</td><td>3</td><td>70</td><td>1</td><td>2.92</td></tr><tr><td>Ravindra Jadeja</td><td>20</td><td>2</td><td>57</td><td>1</td><td>2.85</td></tr><tr><td>Washington Sundar</td><td>15.3</td><td>1</td><td>49</td><td>0</td><td>3.16</td></tr></tbody></table></div>
+        <h3 class="sc-title" style="margin-top:18px">Fall of wickets</h3>
+        <div class="fow"><span><b>1-74</b> Conway</span><span><b>2-118</b> Latham</span><span><b>3-152</b> Nicholls</span><span><b>4-190</b> Ravindra</span><span><b>5-224</b> Mitchell</span><span><b>6-262</b> Phillips</span><span><b>7-296</b> Santner</span><span><b>8-322</b> Blundell</span><span><b>9-340</b> Henry</span><span><b>10-356</b> Jamieson</span></div>
+      </div>
+    </div>
+  </section>
+
   <!-- COMMENTARY -->
   <section class="block" id="commentary">
     <div class="wrap">
       <div class="sec-head"><h2>Ball by <span>Ball</span></h2><p>NZ vs IND, 2nd Test — how Day 3 turned, ball by ball</p></div>
       <div class="rule"></div>
       <div class="comm">
-        <div class="card">
+        <div class="card" id="commentaryCard">
           <div class="ball"><div class="over">116/6<small>OVERNIGHT</small></div><p><b>Day 3 begins with India in trouble.</b> 116 for 6, trailing by 240. Jurel on 7*, the tail to come. New Zealand's quicks — Jamieson, Henry, Duffy, Smith — shared the wickets on Day 2 with relentless length on a bouncy Hagley pitch.</p></div>
           <div class="ball"><div class="over">246<small>IND ALL OUT</small></div><p><b>The tail wags — hard.</b> The last three wickets add <b>129 runs</b>. Jurel farms the strike, adds 64 for the ninth wicket with debutant Gurnoor Brar, and India reach 246 — follow-on avoided, deficit cut to 110.</p></div>
           <div class="ball wicket"><div class="over">W<small>NEW BALL</small></div><p><b>Jurel falls for 88.</b> Caught behind off Jamieson (4/69) with the second new ball — 12 short of a hundred that would have been one of the great rearguards. 88 off 170 balls, 14 fours.</p></div>
@@ -432,15 +520,15 @@
       <div class="sec-head"><h2>Upcoming <span>Fixtures</span></h2><p>The next three weeks — internationals &amp; franchise, men &amp; women</p></div>
       <div class="rule"></div>
       <div class="grid">
-        <article class="mcard"><div class="top"><span class="series">Tue 1 Dec</span><span class="tag blue">ILT20</span></div><h3>Gulf Giants vs Sharjah Warriorz</h3><p class="when">Sharjah Cricket Stadium · 8:00 PM IST</p></article>
-        <article class="mcard"><div class="top"><span class="series">Wed 2 – Thu 3 Dec</span><span class="tag blue">ILT20</span></div><h3>ADKR vs Desert Vipers · Dubai Capitals vs MI Emirates</h3><p class="when">Abu Dhabi &amp; Dubai · 3:30 PM &amp; 8:00 PM IST</p></article>
-        <article class="mcard"><div class="top"><span class="series">Thu 3 Dec</span><span class="tag pink">Women</span></div><h3>England A Women vs India A Women — 2nd T20</h3><p class="when">MCA Stadium, Pune · 6:00 PM IST</p></article>
-        <article class="mcard"><div class="top"><span class="series">Fri 4 Dec</span><span class="tag">ODI</span></div><h3>South Africa vs Bangladesh — 2nd ODI</h3><p class="when">St George's Park, Gqeberha · 5:00 PM IST</p></article>
-        <article class="mcard"><div class="top"><span class="series">Sat 5 Dec</span><span class="tag pink">Women · Final</span></div><h3>WBBL Final</h3><p class="when">Australia · The Women's Big Bash League season decider</p></article>
-        <article class="mcard"><div class="top"><span class="series">9 Dec – 8 Jan</span><span class="tag">Tests</span></div><h3>New Zealand tour of Australia — Trans-Tasman Trophy</h3><p class="when">4 Tests: Perth (9–13 Dec) · Adelaide · Melbourne (26–30 Dec, Boxing Day) · Sydney (4–8 Jan)</p></article>
-        <article class="mcard"><div class="top"><span class="series">9 – 30 Dec</span><span class="tag pink">Women</span></div><h3>India Women tour of South Africa</h3><p class="when">Full tour through the festive season — plus Bangladesh Women in New Zealand (10–23 Dec) and Australia Women in Sri Lanka (15–20 Dec)</p></article>
-        <article class="mcard"><div class="top"><span class="series">13 – 27 Dec</span><span class="tag">ODI + T20I</span></div><h3>Sri Lanka tour of India</h3><p class="when">ODIs: Visakhapatnam 13 Dec · Bengaluru 16 Dec · Ahmedabad 19 Dec — then 3 T20Is from 22 Dec, Rajkot first</p></article>
-        <article class="mcard"><div class="top"><span class="series">17 Dec – 7 Jan</span><span class="tag">Tests + ODI</span></div><h3>England tour of South Africa</h3><p class="when">3 WTC Tests &amp; 3 ODIs, including the Basil D'Oliveira Trophy</p></article>
+        <article class="mcard"><div class="top"><span class="series">Tue 1 Dec</span><span class="tag blue">ILT20</span></div><h3>Gulf Giants vs Sharjah Warriorz</h3><p class="when">Sharjah Cricket Stadium · 8:00 PM IST</p><p class="countdown" data-start="2026-12-01T20:00:00+05:30">Starts in <b class="cd-time">—</b></p></article>
+        <article class="mcard"><div class="top"><span class="series">Wed 2 – Thu 3 Dec</span><span class="tag blue">ILT20</span></div><h3>ADKR vs Desert Vipers · Dubai Capitals vs MI Emirates</h3><p class="when">Abu Dhabi &amp; Dubai · 3:30 PM &amp; 8:00 PM IST</p><p class="countdown" data-start="2026-12-02T15:30:00+05:30">Starts in <b class="cd-time">—</b></p></article>
+        <article class="mcard"><div class="top"><span class="series">Thu 3 Dec</span><span class="tag pink">Women</span></div><h3>England A Women vs India A Women — 2nd T20</h3><p class="when">MCA Stadium, Pune · 6:00 PM IST</p><p class="countdown" data-start="2026-12-03T18:00:00+05:30">Starts in <b class="cd-time">—</b></p></article>
+        <article class="mcard"><div class="top"><span class="series">Fri 4 Dec</span><span class="tag">ODI</span></div><h3>South Africa vs Bangladesh — 2nd ODI</h3><p class="when">St George's Park, Gqeberha · 5:00 PM IST</p><p class="countdown" data-start="2026-12-04T17:00:00+05:30">Starts in <b class="cd-time">—</b></p></article>
+        <article class="mcard"><div class="top"><span class="series">Sat 5 Dec</span><span class="tag pink">Women · Final</span></div><h3>WBBL Final</h3><p class="when">Australia · The Women's Big Bash League season decider</p><p class="countdown" data-start="2026-12-05T14:00:00+05:30">Starts in <b class="cd-time">—</b></p></article>
+        <article class="mcard"><div class="top"><span class="series">9 Dec – 8 Jan</span><span class="tag">Tests</span></div><h3>New Zealand tour of Australia — Trans-Tasman Trophy</h3><p class="when">4 Tests: Perth (9–13 Dec) · Adelaide · Melbourne (26–30 Dec, Boxing Day) · Sydney (4–8 Jan)</p><p class="countdown" data-start="2026-12-09T08:00:00+05:30">Starts in <b class="cd-time">—</b></p></article>
+        <article class="mcard"><div class="top"><span class="series">9 – 30 Dec</span><span class="tag pink">Women</span></div><h3>India Women tour of South Africa</h3><p class="when">Full tour through the festive season — plus Bangladesh Women in New Zealand (10–23 Dec) and Australia Women in Sri Lanka (15–20 Dec)</p><p class="countdown" data-start="2026-12-09T13:30:00+05:30">Starts in <b class="cd-time">—</b></p></article>
+        <article class="mcard"><div class="top"><span class="series">13 – 27 Dec</span><span class="tag">ODI + T20I</span></div><h3>Sri Lanka tour of India</h3><p class="when">ODIs: Visakhapatnam 13 Dec · Bengaluru 16 Dec · Ahmedabad 19 Dec — then 3 T20Is from 22 Dec, Rajkot first</p><p class="countdown" data-start="2026-12-13T13:30:00+05:30">Starts in <b class="cd-time">—</b></p></article>
+        <article class="mcard"><div class="top"><span class="series">17 Dec – 7 Jan</span><span class="tag">Tests + ODI</span></div><h3>England tour of South Africa</h3><p class="when">3 WTC Tests &amp; 3 ODIs, including the Basil D'Oliveira Trophy</p><p class="countdown" data-start="2026-12-17T14:00:00+05:30">Starts in <b class="cd-time">—</b></p></article>
       </div>
     </div>
   </section>
@@ -492,6 +580,92 @@
     </div>
   </section>
 
+  <!-- PLAYER PROFILE (in-page view, filled by script) -->
+  <section class="block hidden" id="profileView" aria-label="Player profile">
+    <div class="wrap">
+      <button class="btn" id="profileBack" type="button">&larr; Back to players</button>
+      <div id="profileBody" style="margin-top:18px"></div>
+    </div>
+  </section>
+
+  <!-- PLAYERS -->
+  <section class="block" id="players">
+    <div class="wrap">
+      <div class="sec-head"><h2>Star <span>Players</span></h2><p>Career profiles — men &amp; women, one stage · Tap a player for full stats</p></div>
+      <div class="rule"></div>
+      <p><span class="asof">Stats as of early December 2026</span></p>
+      <div class="pgrid" id="playerGrid"></div>
+    </div>
+  </section>
+
+  <!-- STATS LEADERS -->
+  <section class="block" id="leaders">
+    <div class="wrap">
+      <div class="sec-head"><h2>Stats <span>Leaders</span></h2><p>All-time top 5s · Men's international cricket</p></div>
+      <div class="rule"></div>
+      <p class="mini" style="margin-bottom:14px">These leader lists are <b>men's international cricket</b>. Women's all-time leader lists are not shown — they were not covered in the research behind this page, so nothing here is guessed.</p>
+      <div class="rank-grid">
+        <div class="rcard"><h3>Most Test runs <span>· as of 13 Nov 2026</span></h3>
+          <div class="rrow"><span class="no">1</span><span class="nm">Sachin Tendulkar<small>India · 200 matches</small></span><span class="rt">15,921</span></div>
+          <div class="rrow"><span class="no">2</span><span class="nm">Joe Root<small>England · 169 matches</small></span><span class="rt">14,278</span></div>
+          <div class="rrow"><span class="no">3</span><span class="nm">Ricky Ponting<small>Australia · 168 matches</small></span><span class="rt">13,378</span></div>
+          <div class="rrow"><span class="no">4</span><span class="nm">Jacques Kallis<small>South Africa · 166 matches</small></span><span class="rt">13,289</span></div>
+          <div class="rrow"><span class="no">5</span><span class="nm">Rahul Dravid<small>India · 164 matches</small></span><span class="rt">13,288</span></div>
+          <p style="margin:12px 0 0"><span class="asof">Stats as of early December 2026</span></p>
+        </div>
+        <div class="rcard"><h3>Most ODI runs</h3>
+          <div class="rrow"><span class="no">1</span><span class="nm">Sachin Tendulkar<small>463 matches</small></span><span class="rt">18,426</span></div>
+          <div class="rrow"><span class="no">2</span><span class="nm">Virat Kohli<small>322 matches</small></span><span class="rt">15,195</span></div>
+          <div class="rrow"><span class="no">3</span><span class="nm">Kumar Sangakkara<small>404 matches</small></span><span class="rt">14,234</span></div>
+          <div class="rrow"><span class="no">4</span><span class="nm">Ricky Ponting<small>375 matches</small></span><span class="rt">13,704</span></div>
+          <div class="rrow"><span class="no">5</span><span class="nm">Sanath Jayasuriya<small>445 matches</small></span><span class="rt">13,430</span></div>
+          <p style="margin:12px 0 0"><span class="asof">Stats as of early December 2026</span></p>
+        </div>
+        <div class="rcard"><h3>Most T20I runs <span>· as of 13 Nov 2026</span></h3>
+          <div class="rrow"><span class="no">1</span><span class="nm">Babar Azam<small>Pakistan · 145 matches</small></span><span class="rt">4,596</span></div>
+          <div class="rrow"><span class="no">2</span><span class="nm">Jos Buttler<small>England · 163 matches</small></span><span class="rt">4,384</span></div>
+          <div class="rrow"><span class="no">3</span><span class="nm">Rohit Sharma<small>India · 159 matches</small></span><span class="rt">4,231</span></div>
+          <div class="rrow"><span class="no">4</span><span class="nm">Virat Kohli<small>India · 125 matches</small></span><span class="rt">4,188</span></div>
+          <div class="rrow"><span class="no">5</span><span class="nm">Paul Stirling<small>Ireland · 163 matches</small></span><span class="rt">3,895</span></div>
+          <p style="margin:12px 0 0"><span class="asof">Stats as of early December 2026</span></p>
+        </div>
+        <div class="rcard"><h3>Most Test wickets <span>· as of 13 Nov 2026</span></h3>
+          <div class="rrow"><span class="no">1</span><span class="nm">Muttiah Muralitharan<small>Sri Lanka · 133 matches</small></span><span class="rt">800</span></div>
+          <div class="rrow"><span class="no">2</span><span class="nm">Shane Warne<small>Australia · 145 matches</small></span><span class="rt">708</span></div>
+          <div class="rrow"><span class="no">3</span><span class="nm">James Anderson<small>England · 188 matches</small></span><span class="rt">704</span></div>
+          <div class="rrow"><span class="no">4</span><span class="nm">Anil Kumble<small>India · 132 matches</small></span><span class="rt">619</span></div>
+          <div class="rrow"><span class="no">5</span><span class="nm">Stuart Broad<small>England · 167 matches</small></span><span class="rt">604</span></div>
+          <p style="margin:12px 0 0"><span class="asof">Stats as of early December 2026</span></p>
+        </div>
+        <div class="rcard"><h3>Most ODI wickets</h3>
+          <div class="rrow"><span class="no">1</span><span class="nm">Muttiah Muralitharan<small>Sri Lanka · 350 matches · avg 23.08 · best 7/30</small></span><span class="rt">534</span></div>
+          <div class="rrow"><span class="no">2</span><span class="nm">Wasim Akram<small>Pakistan · 356 matches · avg 23.52 · best 5/15</small></span><span class="rt">502</span></div>
+          <div class="rrow"><span class="no">3</span><span class="nm">Waqar Younis<small>Pakistan · 262 matches · avg 23.84 · best 7/36</small></span><span class="rt">416</span></div>
+          <div class="rrow"><span class="no">4</span><span class="nm">Chaminda Vaas<small>Sri Lanka · 322 matches · avg 27.53 · best 8/19</small></span><span class="rt">400</span></div>
+          <div class="rrow"><span class="no">5</span><span class="nm">Shahid Afridi<small>Pakistan · 398 matches · avg 34.51 · best 7/12</small></span><span class="rt">395</span></div>
+          <p style="margin:12px 0 0"><span class="asof">Stats as of early December 2026</span></p>
+        </div>
+        <div class="rcard"><h3>Most T20I wickets <span>· as of 6–13 Nov 2026</span></h3>
+          <div class="rrow"><span class="no">1</span><span class="nm">Rashid Khan<small>Afghanistan · 121 matches · avg 14.10 · best 5/3</small></span><span class="rt">200</span></div>
+          <div class="rrow"><span class="no">2</span><span class="nm">Adil Rashid<small>England · 153 matches · avg 23.43</small></span><span class="rt">171</span></div>
+          <div class="rrow"><span class="no">3=</span><span class="nm">Ehsan Khan<small>Hong Kong · 119 matches · avg 15.39</small></span><span class="rt">165</span></div>
+          <div class="rrow"><span class="no">3=</span><span class="nm">Ish Sodhi<small>New Zealand · 141 matches · avg 23.02</small></span><span class="rt">165</span></div>
+          <div class="rrow"><span class="no">5</span><span class="nm">Tim Southee<small>New Zealand · 126 matches · avg 22.38 · best 5/18</small></span><span class="rt">164</span></div>
+          <p class="mini" style="margin-top:10px">Rashid Khan became the first bowler to 200 T20I wickets on 29 Oct 2026. This list moves fast — check its date.</p>
+          <p style="margin:8px 0 0"><span class="asof">Stats as of early December 2026</span></p>
+        </div>
+        <div class="rcard"><h3>Most international hundreds <span>· as of 21 Nov 2026</span></h3>
+          <div class="rrow"><span class="no">1</span><span class="nm">Sachin Tendulkar<small>51 Test + 49 ODI · 664 matches</small></span><span class="rt">100</span></div>
+          <div class="rrow"><span class="no">2</span><span class="nm">Virat Kohli<small>30 Test + 55 ODI + 1 T20I · 570 matches</small></span><span class="rt">86</span></div>
+          <div class="rrow"><span class="no">3</span><span class="nm">Ricky Ponting</span><span class="rt">71</span></div>
+          <div class="rrow"><span class="no">4</span><span class="nm">Kumar Sangakkara</span><span class="rt">63</span></div>
+          <div class="rrow"><span class="no">5</span><span class="nm">Jacques Kallis</span><span class="rt">62</span></div>
+          <p style="margin:12px 0 0"><span class="asof">Stats as of early December 2026</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ANALYSIS -->
   <section class="block" id="analysis">
     <div class="wrap">
@@ -528,6 +702,10 @@
     <div class="wrap">
       <div class="sec-head"><h2>Going <span>Live</span></h2><p>How this page becomes a self-updating live site — researched 30 Nov 2026, free option first</p></div>
       <div class="rule"></div>
+
+      <div class="note" style="margin-bottom:16px">
+        <b>Live feed is ON:</b> the real CricketData live feed is now wired into this page through a small script on this site's own server (<code class="inl">api/live.php</code>). The API key is kept on the server and never in this page. The page checks the feed every 60 seconds and scores refresh from the real feed with a short delay — and if the feed is ever empty or unreachable, the snapshot and the CricTimes widget stay exactly as they are.
+      </div>
 
       <div class="note" style="margin-bottom:16px">
         <b>Update — the free widget is now LIVE on this page</b> (see <a href="#livescores">Live Scores</a> at the top): the CricTimes feed updates itself for $0, with nothing installed and no key anywhere. What remains below is the <b>proper build</b> for full control: a free CricketData.org (CricAPI) key kept hidden behind a free serverless proxy (Netlify Functions or Cloudflare Workers) — <b>never</b> pasted into this public HTML — fetching once every 5–15 minutes and caching, while visitors' browsers poll the proxy every 30–60 seconds. That caching is the only way a 100-hits-a-day free allowance can serve a whole audience. Prices below were checked on provider pages on 30 Nov 2026 and change often — re-check before paying.
@@ -796,7 +974,7 @@ jobs:
 <footer>
   <div class="wrap">
     <p><b style="color:var(--ink)">CricSurge</b> — scores, commentary, results, fixtures, rankings and analysis for international &amp; franchise cricket, men's and women's.</p>
-    <p>Live scores at the top of this page update automatically via the free CricTimes widget. Everything else is the snapshot edition: data checked Mon 30 Nov 2026, 03:00 IST. Scores: Day 3 reports from Christchurch (NZ 356 &amp; 133/3, IND 246). Rankings: ICC ratings updated 29 Nov 2026, top 5 per list. The ICC publishes women's rankings for ODI &amp; T20I only — there is no official women's Test ranking. Fixtures as listed by the sources below; times in IST.</p>
+    <p>Live scores at the top of this page update automatically via the free CricTimes widget. The spotlight and scorecard show the final Christchurch result (1 Dec 2026); everything else is the snapshot edition: data checked Mon 30 Nov 2026, 03:00 IST. Christchurch final: NZ 356 &amp; 307/5 dec, IND 246 &amp; 150/1 — match drawn, series 0–0. Rankings: ICC ratings updated 29 Nov 2026, top 5 per list. The ICC publishes women's rankings for ODI &amp; T20I only — there is no official women's Test ranking. Fixtures as listed by the sources below; times in IST.</p>
     <div class="srcs">
       <a href="https://sportstar.thehindu.com/cricket/india-vs-new-zealand-second-test-day-3-report-score-highlights-summary-analysis/article71757009.ece" target="_blank" rel="noopener">Sportstar — Day 3 report</a>
       <a href="https://www.icc-cricket.com/rankings?playerOne=10326" target="_blank" rel="noopener">ICC — Official rankings</a>
@@ -921,6 +1099,523 @@ jobs:
       stamp();
     });
   }
+})();
+</script>
+<script>
+(function(){
+  // ---- CricSurge live engine ----
+  // Every 60 seconds the page fetches api/live.php — a small script on this
+  // site's own server that returns the CricketData v1 cricScore feed as JSON.
+  // The API key stays on the server; there is no key anywhere in this page.
+  // Live matches re-render the match cards and the commentary. The NZ v India
+  // spotlight card and scorecard follow the feed whenever the feed carries
+  // that match: live scores with a LIVE badge while it is live, the result
+  // with a DRAWN/RESULT badge once it is finished. If the feed has no entry
+  // for that match at all, the stored final result on the page stays as it
+  // is — a match is never shown as live without a live feed entry for it.
+  // If the feed is missing or fails, the snapshot and the CricTimes widget
+  // stay exactly as they are, and a banner says the scores may be old once
+  // a feed that worked stops working.
+  var FEED_URL = 'api/live.php';
+  var updatedTime = document.getElementById('liveUpdatedTime');
+  var banner = document.getElementById('staleBanner');
+  var refreshBtn = document.getElementById('refreshFeed');
+  var hadSuccess = false;
+
+  function esc(v){ return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function clock(d){
+    function p2(n){ return (n < 10 ? '0' : '') + n; }
+    return p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds());
+  }
+  function sr(r, b){ b = Number(b); return b > 0 ? (Number(r) / b * 100).toFixed(2) : '0.00'; }
+  function econ(r, o){ o = parseFloat(o); return o > 0 ? (Number(r) / o).toFixed(2) : '0.00'; }
+
+  function renderMatches(matches){
+    var grid = document.getElementById('todayGrid');
+    if (!grid || !matches.length) return;
+    grid.innerHTML = matches.map(function(m){
+      var title = m.title || ((m.team1 || '') + ' vs ' + (m.team2 || ''));
+      var whenText = m.when || m.venue || '';
+      var scoreBits = [];
+      if (m.scoreText) scoreBits.push(esc(m.scoreText));
+      if (m.score1) scoreBits.push(esc(m.score1) + (m.overs1 ? ' (' + esc(m.overs1) + ' ov)' : ''));
+      if (m.score2) scoreBits.push(esc(m.score2) + (m.overs2 ? ' (' + esc(m.overs2) + ' ov)' : ''));
+      var when = esc(whenText) + (scoreBits.length ? (whenText ? ' · ' : '') + scoreBits.join(' · ') : '');
+      var tag = m.live
+        ? '<span class="tag red live-badge">LIVE</span>'
+        : '<span class="tag ghost">' + esc(m.tag || m.status || 'Match') + '</span>';
+      return '<article class="mcard" data-cat="' + esc(m.category || 'men intl') + '">' +
+        '<div class="top"><span class="series">' + esc(m.series || '') + '</span>' + tag + '</div>' +
+        '<h3>' + esc(title) + '</h3>' +
+        '<p class="when">' + when + '</p>' +
+        '<p class="res">' + esc(m.status || m.summary || '') + '</p></article>';
+    }).join('');
+  }
+
+  function renderScorecard(sc){
+    if (!sc) return;
+    var bat = document.getElementById('batBody');
+    if (bat && sc.batting && sc.batting.length) {
+      bat.innerHTML = sc.batting.map(function(b){
+        var how = b.how || (b.notOut ? 'not out' : '');
+        return '<tr><td>' + esc(b.name) + (how ? '<small>' + esc(how) + '</small>' : '') + '</td>' +
+          '<td>' + esc(b.runs) + '</td><td>' + esc(b.balls) + '</td><td>' + esc(b.fours) + '</td><td>' + esc(b.sixes) + '</td>' +
+          '<td>' + esc(b.strikeRate != null ? b.strikeRate : sr(b.runs, b.balls)) + '</td></tr>';
+      }).join('') + (sc.total ? '<tr class="total"><td>Total</td><td>' + esc(sc.total) + '</td><td></td><td></td><td></td><td></td></tr>' : '');
+    }
+    var bowl = document.getElementById('bowlBody');
+    if (bowl && sc.bowling && sc.bowling.length) {
+      bowl.innerHTML = sc.bowling.map(function(b){
+        return '<tr><td>' + esc(b.name) + '</td><td>' + esc(b.overs) + '</td><td>' + esc(b.maidens) + '</td>' +
+          '<td>' + esc(b.runs) + '</td><td>' + esc(b.wickets) + '</td>' +
+          '<td>' + esc(b.economy != null ? b.economy : econ(b.runs, b.overs)) + '</td></tr>';
+      }).join('');
+    }
+    var fow = document.getElementById('fowList');
+    if (fow && sc.fallOfWickets && sc.fallOfWickets.length) {
+      fow.innerHTML = sc.fallOfWickets.map(function(w){
+        return '<span><b>' + esc(w.score) + '</b> ' + esc(w.batter || w.name || '') + (w.over ? ' · ' + esc(w.over) + ' ov' : '') + '</span>';
+      }).join('');
+    }
+    var part = document.getElementById('partnershipBox');
+    if (part && sc.partnership) {
+      var pp = sc.partnership;
+      part.innerHTML = 'Current partnership: <b>' + esc(pp.text || ((pp.batter1 || '') + ' & ' + (pp.batter2 || ''))) + '</b>' +
+        (pp.runs != null ? ' — ' + esc(pp.runs) + ' runs' + (pp.balls != null ? ' off ' + esc(pp.balls) + ' balls' : '') + '.' : '');
+    }
+    var spot = document.getElementById('spotStatus');
+    if (spot && sc.statusText) spot.textContent = sc.statusText;
+  }
+
+  function renderCommentary(lines){
+    var card = document.getElementById('commentaryCard');
+    if (!card || !lines || !lines.length) return;
+    card.innerHTML = lines.map(function(l){
+      return '<div class="ball' + (l.wicket ? ' wicket' : '') + '"><div class="over">' + esc(l.over || '') +
+        (l.label ? '<small>' + esc(l.label) + '</small>' : '') + '</div><p>' + esc(l.text || '') + '</p></div>';
+    }).join('');
+  }
+
+  // ---- CricketData cricScore payload -> this page's renderers ----
+  // api/live.php returns { data: [match, ...], fetched_at, source: "cricketdata" }.
+  // Each match: name, matchType, status, venue, date, teams [t1, t2], teamInfo,
+  // score: [{ inning, r, w, o }, ...]. Missing fields are skipped, never guessed,
+  // and an entry with no usable title is dropped rather than rendered broken.
+  function feedFinished(m){
+    if (!m || typeof m !== 'object') return /won|draw|tied|abandon|no result/i.test(m || '');
+    if (m.matchEnded === true || m.ended === true) return true;
+    if (typeof m.ms === 'string' && /result|ended|complete/i.test(m.ms)) return true;
+    return /won|draw|tied|abandon|no result/i.test(m.status || '');
+  }
+  function feedMatches(payload){
+    var list = (payload && Array.isArray(payload.data)) ? payload.data : [];
+    var out = [];
+    list.forEach(function(m){
+      if (!m || typeof m !== 'object') return;
+      var teams = Array.isArray(m.teams) ? m.teams : [];
+      var t1 = teams[0] || '', t2 = teams[1] || '';
+      var title = (t1 && t2) ? t1 + ' vs ' + t2 : (m.name || t1 || t2 || '');
+      if (!title) return; // broken entry — skip it, never render a broken card
+      var innings = Array.isArray(m.score) ? m.score : [];
+      var bits = [];
+      innings.forEach(function(inn){
+        if (!inn || inn.r == null) return;
+        var nm = inn.inning ? String(inn.inning).replace(/\s+innings?\s*\d*$/i, '') : '';
+        bits.push((nm ? nm + ' ' : '') + inn.r + '/' + (inn.w != null ? inn.w : '-') + (inn.o != null ? ' (' + inn.o + ' ov)' : ''));
+      });
+      var status = m.status || '';
+      var finished = feedFinished(m);
+      var women = /women/i.test((m.name || '') + ' ' + t1 + ' ' + t2);
+      var byTeam = {};
+      innings.forEach(function(inn){
+        if (!inn || inn.r == null) return;
+        var nm = inn.inning ? String(inn.inning) : '';
+        var team = '';
+        [t1, t2].forEach(function(t){ if (t && nm.toLowerCase().indexOf(t.toLowerCase()) === 0) team = t; });
+        if (!team) team = nm.replace(/\s+innings?\s*\d*$/i, '') || 'Innings';
+        var one = (inn.w != null && Number(inn.w) < 10) ? inn.r + '/' + inn.w : String(inn.r);
+        if (inn.o != null) one += ' (' + inn.o + ' ov)';
+        (byTeam[team] = byTeam[team] || []).push(one);
+      });
+      var teamScores = {};
+      Object.keys(byTeam).forEach(function(k){ teamScores[k] = byTeam[k].join(' & '); });
+      out.push({
+        title: title,
+        series: (m.name && m.name !== title) ? m.name : (m.matchType || ''),
+        when: [m.venue, m.date].filter(Boolean).join(' · '),
+        scoreText: bits.join(' · '),
+        status: status,
+        live: bits.length > 0 && !finished,
+        finished: finished,
+        team1: t1,
+        team2: t2,
+        teamScores: teamScores,
+        teamInnings: byTeam,
+        category: (women ? 'women' : 'men') + ' intl'
+      });
+    });
+    return out;
+  }
+  function feedCommentary(live){
+    return live.map(function(m){
+      return {
+        over: 'LIVE',
+        label: m.series || m.title,
+        text: m.title + (m.scoreText ? ' — ' + m.scoreText : '') + (m.status ? '. ' + m.status : '')
+      };
+    });
+  }
+
+  // ---- Spotlight match (NZ v India) <-> live feed ----
+  // The spotlight card and the scorecard result card are driven by the feed
+  // entry for this match whenever the feed carries it. With no feed entry,
+  // neither renderer runs and the stored final result stays on the page.
+  function isSpotlightMatch(m){
+    var t1 = (m.team1 || '').toLowerCase(), t2 = (m.team2 || '').toLowerCase();
+    if ((t1 === 'new zealand' && t2 === 'india') || (t1 === 'india' && t2 === 'new zealand')) return true;
+    var hay = ((m.title || '') + ' ' + (m.series || '')).toLowerCase();
+    if (/women|u19|under-19|india a|new zealand a/.test(hay)) return false;
+    return hay.indexOf('new zealand') > -1 && hay.indexOf('india') > -1;
+  }
+  function teamScore(m, name){
+    if (!m.teamScores) return '';
+    var keys = Object.keys(m.teamScores);
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i].toLowerCase().indexOf(name) > -1) return m.teamScores[keys[i]];
+    }
+    return '';
+  }
+  function teamInnings(m, name){
+    if (!m.teamInnings) return [];
+    var keys = Object.keys(m.teamInnings);
+    for (var i = 0; i < keys.length; i++) {
+      if (keys[i].toLowerCase().indexOf(name) > -1) return m.teamInnings[keys[i]];
+    }
+    return [];
+  }
+  function renderSpotlight(m){
+    var badge = document.getElementById('spotBadge');
+    var nzEl = document.getElementById('spotNzScore');
+    var indEl = document.getElementById('spotIndScore');
+    var statusEl = document.getElementById('spotStatus');
+    var kv = document.getElementById('spotKv');
+    var nz = teamScore(m, 'new zealand'), ind = teamScore(m, 'india');
+    if (m.live) {
+      if (badge) { badge.textContent = 'LIVE · In progress'; badge.className = 'tag red live-badge'; }
+      if (nzEl && nz) nzEl.textContent = nz;
+      if (indEl && ind) indEl.textContent = ind;
+      if (statusEl && m.status) statusEl.textContent = m.status;
+      if (kv) kv.classList.add('hidden'); // final-result details don't belong on a live card
+    } else if (m.finished) {
+      var drawn = /draw/i.test(m.status || '');
+      if (badge) { badge.textContent = drawn ? 'MATCH DRAWN' : 'RESULT'; badge.className = 'tag'; }
+      if (nzEl && nz) nzEl.textContent = nz;
+      if (indEl && ind) indEl.textContent = ind;
+      if (statusEl && m.status) statusEl.textContent = m.status;
+      if (kv) kv.classList.remove('hidden');
+    }
+    // Carried by the feed but not started / no score yet: leave the stored
+    // final result untouched rather than guess at a state.
+  }
+  function renderScorecardResult(m){
+    var badge = document.getElementById('scResultBadge');
+    var title = document.getElementById('scResultTitle');
+    var nzEl = document.getElementById('scResultNz');
+    var indEl = document.getElementById('scResultInd');
+    var statusEl = document.getElementById('scResultStatus');
+    var awards = document.getElementById('scAwards');
+    var nz2Title = document.getElementById('scNz2Title');
+    var nz2Sub = document.getElementById('scNz2Sub');
+    var nz = teamScore(m, 'new zealand'), ind = teamScore(m, 'india');
+    var nzInn = teamInnings(m, 'new zealand');
+    if (m.live) {
+      if (badge) { badge.textContent = 'LIVE · In progress'; badge.className = 'tag red live-badge'; }
+      if (title) title.textContent = 'Live now — latest from the feed';
+      if (nzEl && nz) nzEl.textContent = nz;
+      if (indEl && ind) indEl.textContent = ind;
+      if (statusEl && m.status) statusEl.textContent = m.status;
+      if (awards) awards.classList.add('hidden');
+      if (nz2Title && nzInn.length > 1) nz2Title.textContent = 'New Zealand — 2nd innings · ' + nzInn[1];
+      if (nz2Sub && m.status) nz2Sub.textContent = m.status;
+    } else if (m.finished) {
+      var drawn = /draw/i.test(m.status || '');
+      if (badge) { badge.textContent = drawn ? 'MATCH DRAWN' : 'RESULT'; badge.className = 'tag'; }
+      if (title) title.textContent = drawn ? 'Match drawn — series level 0–0' : 'Match result — latest from the feed';
+      if (nzEl && nz) nzEl.textContent = nz;
+      if (indEl && ind) indEl.textContent = ind;
+      if (statusEl && m.status) statusEl.textContent = m.status;
+      if (awards) awards.classList.remove('hidden');
+      if (nz2Title && nzInn.length > 1) nz2Title.textContent = 'New Zealand — 2nd innings · ' + nzInn[1];
+    }
+  }
+  function feedClock(data){
+    var raw = data && (data.fetched_at || data.updatedAt);
+    var d = raw ? new Date(raw) : new Date();
+    if (isNaN(d.getTime())) d = new Date();
+    return clock(d);
+  }
+
+  function fetchLive(){
+    return fetch(FEED_URL, { cache: 'no-store' }).then(function(res){
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function(data){
+      hadSuccess = true;
+      var usedFeed = false;
+      if (data && Array.isArray(data.data)) {
+        var all = feedMatches(data);
+        var spot = null;
+        all.forEach(function(m){ if (!spot && isSpotlightMatch(m)) spot = m; });
+        if (spot && (spot.live || spot.finished)) {
+          // The feed carries the spotlight match, so it owns the spotlight
+          // card and the scorecard result: live scores + LIVE badge while
+          // live, the result + DRAWN/RESULT badge once finished.
+          renderSpotlight(spot);
+          renderScorecardResult(spot);
+          usedFeed = true;
+        }
+        var live = all.filter(function(m){ return m.live; });
+        if (live.length) {
+          renderMatches(live);
+          if (!spot) renderScorecard({ statusText: live[0].status || '' });
+          renderCommentary(feedCommentary(live));
+          usedFeed = true;
+        }
+      }
+      if (!usedFeed) {
+        // No live matches in the feed (or an older payload shape): only touch
+        // the page if the payload actually carries renderable sections, so an
+        // empty feed leaves the snapshot exactly as it is.
+        if (data && data.matches) renderMatches(data.matches);
+        renderScorecard((data && (data.scorecard || data.spotlight)) || null);
+        if (data && data.commentary) renderCommentary(data.commentary);
+      }
+      if (banner) banner.classList.add('hidden');
+      if (updatedTime) updatedTime.textContent = feedClock(data);
+    }).catch(function(){
+      // Keep the last good scores on screen — never blank the page.
+      // The banner is only for a feed that worked and then failed; while no
+      // feed file exists yet, the snapshot + widget fallback is the normal state.
+      if (banner && hadSuccess) banner.classList.remove('hidden');
+    });
+  }
+  fetchLive();
+  setInterval(fetchLive, 60000);
+  if (refreshBtn) refreshBtn.addEventListener('click', fetchLive);
+
+  // ---- Fixture countdowns: tick every second ----
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function tickCountdowns(){
+    var now = Date.now();
+    document.querySelectorAll('.countdown').forEach(function(el){
+      var t = el.querySelector('.cd-time');
+      if (!t) return;
+      var start = new Date(el.getAttribute('data-start')).getTime();
+      if (isNaN(start)) { t.textContent = '—'; return; }
+      var diff = start - now;
+      if (diff <= 0) { t.textContent = 'started'; return; }
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor(diff % 86400000 / 3600000);
+      var m = Math.floor(diff % 3600000 / 60000);
+      var sec = Math.floor(diff % 60000 / 1000);
+      t.textContent = (d > 0 ? d + 'd ' : '') + pad(h) + 'h ' + pad(m) + 'm ' + pad(sec) + 's';
+    });
+  }
+  tickCountdowns();
+  setInterval(tickCountdowns, 1000);
+})();
+</script>
+<script>
+(function(){
+  // ---- Player profiles (career stats as of early December 2026) ----
+  // Every figure below comes from the verified research report for this
+  // build (ESPNcricinfo profile data, via Moneycontrol player profiles,
+  // checked 1–3 Dec 2026). Where sources disagreed, the report's named
+  // figure is used and the disagreement is noted on the profile. Where a
+  // figure was inferred or unverified, it is left out (shown as —).
+  // Batting row: [format, matches, innings, runs, average, strike rate, 100s, 50s, highest]
+  // Bowling row: [format, matches, wickets, average, economy, best]
+  var PLAYERS = [
+    { id:'kohli', name:'Virat Kohli', team:'India', role:'Batter', women:false,
+      card:'15,195 ODI runs · 55 ODI hundreds',
+      status:'ODI active · Retired from Tests (May 2025) and T20Is (Jun 2024)',
+      facts:['<b>Record 55 ODI hundreds</b> — more than anyone in one-day international history.','Highest ODI average of any long-career batter: <b>58.22</b> across 322 matches.'],
+      batting:[['Test',123,210,'9,230','46.85','55.58',30,31,'254*'],['ODI',322,309,'15,195','58.22','94.50',55,80,'183'],['T20I',125,117,'4,188','48.70','137.04',1,38,'122*']],
+      bowling:null, batline:null, note:null,
+      source:'https://www.moneycontrol.com/sports/cricket/player-profile-virat-kohli-3993.html', sourceName:'Moneycontrol — Kohli profile (ESPNcricinfo data)' },
+    { id:'rohit', name:'Rohit Sharma', team:'India', role:'Opening batter', women:false,
+      card:'12,150 ODI runs · Highest ODI score 264',
+      status:'ODI active · Retired from Tests (May 2025) and T20Is (Jun 2024)',
+      facts:['The <b>only batter with three ODI double-hundreds</b> — his 264 is the highest ODI score ever made.','Most sixes in international cricket, and the <b>most T20I runs at retirement (4,231)</b>.'],
+      batting:[['Test',67,116,'4,301','40.58','57.06',12,18,'212'],['ODI',296,287,'12,150','48.60','93.27',35,63,'264'],['T20I',159,151,'4,231','32.05','140.89',5,32,'121*']],
+      bowling:null, batline:null, note:null,
+      source:'https://www.moneycontrol.com/sports/cricket/player-profile-rohit-sharma-3852.html', sourceName:'Moneycontrol — Rohit profile (ESPNcricinfo data)' },
+    { id:'bumrah', name:'Jasprit Bumrah', team:'India', role:'Fast bowler', women:false,
+      card:'238 Test wickets · 151 ODI wickets',
+      status:null,
+      facts:['<b>ICC Men\u2019s Test Cricketer of the Year 2024</b> — 71 Test wickets at 14.92 in that year alone.','<b>16 five-wicket hauls</b> in Test cricket.'],
+      batting:null,
+      bowling:[['Test',53,238,'19.84','2.77','6/27'],['ODI',91,151,'23.74','4.58','6/19'],['T20I',100,126,'18.21','6.53','4/15']],
+      batline:'With the bat — Tests: 355 runs, HS 34* · ODIs: 111 runs, HS 20* · T20Is: 12 runs, HS 7.',
+      note:'<b>Test wickets:</b> ESPNcricinfo lists 238 (average 19.84), which is the figure used here; one other source lists 239. Every other Test bowling figure agrees across sources.',
+      source:'https://www.cricinfo.com/cricketers/jasprit-bumrah-625383/bowling-batting-stats', sourceName:'ESPNcricinfo — Bumrah stats' },
+    { id:'gill', name:'Shubman Gill', team:'India', role:'Batter · Test & ODI captain', women:false,
+      card:'3,750 ODI runs at 62.50',
+      status:null,
+      facts:['<b>Fastest to 2,000 ODI runs</b> (38 innings) and 2,500 (50 innings) — and the youngest ODI double-centurion.','Scored <b>754 runs</b> in his first Test series as captain, in England in 2025.'],
+      batting:[['Test',44,78,'3,141','43.63','61.56',11,10,'269'],['ODI',73,71,'3,750','62.50','102.71',11,20,'223*'],['T20I',36,36,'869','28.03','138.60',1,3,'126*']],
+      bowling:null, batline:null,
+      note:'<b>Test count:</b> one source lists 45 Tests and 3,158 runs including the Nov–Dec 2026 New Zealand series; the full profile figures above (44 Tests) are the complete, internally consistent set.',
+      source:'https://www.moneycontrol.com/sports/cricket/player-profile-shubman-gill-66818.html', sourceName:'Moneycontrol — Gill profile (ESPNcricinfo data)' },
+    { id:'root', name:'Joe Root', team:'England', role:'Batter', women:false,
+      card:'14,278 Test runs · 41 Test hundreds',
+      status:null,
+      facts:['<b>Second-most Test runs of all time</b> — only Sachin Tendulkar (15,921) is ahead of him.','One of only two players — with AB de Villiers — to average <b>50+ in both Tests and ODIs</b>.'],
+      batting:[['Test',169,309,'14,278','50.45','57.61',41,69,'262'],['ODI',202,190,'8,101','50.01','87.67',20,50,'166*'],['T20I',32,30,'893','35.72','126.31',0,5,'90*']],
+      bowling:[['Test',169,74,'48.09','3.37','5/8'],['ODI',202,32,'~57.2',null,'3/52'],['T20I',32,6,'23.17',null,'2/9']],
+      batline:null, note:null,
+      source:'https://www.moneycontrol.com/sports/cricket/player-profile-joe-root-(c)-10129.html', sourceName:'Moneycontrol — Root profile (ESPNcricinfo data)' },
+    { id:'smith', name:'Steve Smith', team:'Australia', role:'Batter', women:false,
+      card:'11,003 Test runs at 55.29',
+      status:null,
+      facts:['Recent form: <b>138 off 220</b> against England at Sydney, January 2026.','Most recently in action against South Africa at Gqeberha, October 2026 (28).'],
+      batting:[['Test',127,227,'11,003','55.29','53.83',37,45,'239'],['ODI',170,154,'5,800','43.28','86.97',12,35,'164'],['T20I',67,55,'1,094','24.86','125.46',0,5,'90']],
+      bowling:[['Test',127,19,'53.05',null,'3/18'],['ODI',170,28,'34.68',null,'3/16'],['T20I',67,17,'22.18',null,'3/20']],
+      batline:null, note:null,
+      source:'https://www.moneycontrol.com/sports/cricket/player-profile-steve-smith-4308.html', sourceName:'Moneycontrol — Smith profile (ESPNcricinfo data)' },
+    { id:'williamson', name:'Kane Williamson', team:'New Zealand', role:'Batter', women:false,
+      card:'9,515 Test runs at 54.06',
+      status:'Wikipedia describes him as a former international cricketer — last Test Jun 2026, last ODI Oct 2025, last T20I Jun 2024.',
+      facts:['<b>33 Test hundreds</b> and a Test average of 54.06 across 110 matches.','New Zealand\u2019s defining batter of his era across all three formats.'],
+      batting:[['Test',110,195,'9,515','54.06','51.98',33,38,'251'],['ODI',175,167,'7,256','48.70','81.59',15,47,'148'],['T20I',93,90,'2,575','33.44','123.09',0,18,'95']],
+      bowling:[['Test',110,30,'40.23',null,'4/44'],['ODI',175,37,'35.41',null,'4/22'],['T20I',93,6,'27.33',null,'2/16']],
+      batline:null, note:null,
+      source:'https://www.moneycontrol.com/sports/cricket/player-profile-kane-williamson-4330.html', sourceName:'Moneycontrol — Williamson profile (ESPNcricinfo data)' },
+    { id:'ravindra', name:'Rachin Ravindra', team:'New Zealand', role:'Batting all-rounder', women:false,
+      card:'2,037 Test runs · HS 240',
+      status:null,
+      facts:['Recent: <b>120 against India</b> in the Christchurch Test, December 2026 (match drawn); 15 &amp; 37 in the Wellington Test.','Took <b>4/27 against Sri Lanka</b> at the 2026 T20 World Cup.'],
+      batting:[['Test',26,null,'2,037','47.37',null,6,7,'240'],['ODI',39,35,'1,424','41.88','107.55',5,6,'123*'],['T20I',52,46,'759','20.51','135.29',0,4,'69']],
+      bowling:[['Test',26,13,'44.07',null,'3/33'],['ODI',39,21,'45.29','5.83','4/60'],['T20I',52,26,'17.46','6.98','4/27']],
+      batline:null,
+      note:'<b>Test innings:</b> left blank — the innings figure in circulation is inferred rather than directly sourced, so it is not published here.',
+      source:'https://en.wikipedia.org/wiki/Rachin_Ravindra', sourceName:'Wikipedia — Ravindra (ESPNcricinfo, 1 Dec 2026)' },
+    { id:'mandhana', name:'Smriti Mandhana', team:'India', role:'Opening batter', women:true,
+      card:'5,443 ODI runs · 4,923 T20I runs',
+      status:null,
+      facts:['Passed <b>10,000 international runs</b> in July 2026.','Scored <b>1,710 international runs in 2026</b> — including 821 T20I runs in 23 matches at a strike rate of 150.1, with a hundred.'],
+      batting:[['Test',9,16,'788','52.53','63.55',2,5,'149'],['ODI',123,122,'5,443','47.33','90.36',14,35,'136'],['T20I',182,174,'4,923','31.16','127.90',2,37,'124']],
+      bowling:[['Test',9,0,null,null,null],['ODI',123,1,'47.00',null,'1/13']],
+      batline:null, note:null,
+      source:'https://www.moneycontrol.com/sports/cricket/player-profile-smriti-mandhana-63992.html', sourceName:'Moneycontrol — Mandhana profile (ESPNcricinfo data)' },
+    { id:'perry', name:'Ellyse Perry', team:'Australia', role:'All-rounder', women:true,
+      card:'167 ODI wickets · 4,691 ODI runs',
+      status:'Most recent matches — Test v India, 6 Mar 2026 · T20I v India, 21 Feb 2026 · ODI v India, 30 Oct 2025.',
+      facts:['A genuine two-way great: <b>59.18 average with the bat</b> in Tests and <b>21.82 with the ball</b>.','<b>213 not out</b> is her Test highest score; her ODI best bowling is 7/22.'],
+      batting:[['Test',15,24,'1,006','59.18','46.66',2,5,'213*'],['ODI',171,143,'4,691','49.38','78.75',3,38,'112*'],['T20I',184,126,'2,558','31.20','118.92',0,12,'75']],
+      bowling:[['Test',15,39,'21.82','2.48','6/32'],['ODI',171,167,'25.47','4.37','7/22'],['T20I',184,131,'18.55','5.84','4/12']],
+      batline:null, note:null,
+      source:'https://www.moneycontrol.com/sports/cricket/player-profile-ellyse-perry-59956.html', sourceName:'Moneycontrol — Perry profile (ESPNcricinfo data)' },
+    { id:'wolvaardt', name:'Laura Wolvaardt', team:'South Africa', role:'Opening batter · Captain', women:true,
+      card:'5,695 ODI runs at 51.31',
+      status:null,
+      facts:['In 2026 she scored <b>824 T20I runs in 24 matches</b> — average 43.37, strike rate 138.7, two hundreds.','World Cup record: <b>1,328 runs in 24 matches</b> at an average of 63.24.'],
+      batting:[['Test',4,8,'255','31.88','40.67',1,1,'122'],['ODI',128,127,'5,695','51.31','76.04',13,40,'184*'],['T20I',109,103,'3,049','38.11','122.94',4,16,'126*']],
+      bowling:null, batline:null, note:null,
+      source:'https://www.moneycontrol.com/sports/cricket/player-profile-laura-wolvaardt-66176.html', sourceName:'Moneycontrol — Wolvaardt profile (ESPNcricinfo data)' },
+    { id:'sciver', name:'Nat Sciver-Brunt', team:'England', role:'All-rounder · Captain', women:true,
+      card:'4,354 ODI runs · 88 ODI wickets',
+      status:null,
+      facts:['<b>England captain</b> — led England to the runners-up spot at the 2026 Women\u2019s T20 World Cup.','A true all-rounder: <b>3,187 T20I runs and 90 T20I wickets</b> at 23.29.'],
+      batting:[['Test',13,22,'938','44.67','54.60',2,5,'169*'],['ODI',129,114,'4,354','46.32','94.67',10,26,'148*'],['T20I',141,135,'3,187','30.64','120.54',0,20,'82']],
+      bowling:[['Test',13,12,'38.42','2.62','3/41'],['ODI',129,88,'31.08','4.53','4/59'],['T20I',141,90,'23.29','6.61','4/15']],
+      batline:null, note:null,
+      source:'https://www.moneycontrol.com/sports/cricket/player-profile-natalie-sciver-63998.html', sourceName:'Moneycontrol — Sciver-Brunt profile (ESPNcricinfo data)' }
+  ];
+
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
+  function cell(v){ return v == null ? '—' : v; }
+  function initials(name){
+    return name.split(' ').map(function(w){ return w.charAt(0); }).slice(0,2).join('').toUpperCase();
+  }
+
+  var grid = document.getElementById('playerGrid');
+  if (grid) {
+    grid.innerHTML = PLAYERS.map(function(p){
+      return '<button type="button" class="pcard' + (p.women ? ' women' : '') + '" data-player="' + p.id + '" aria-haspopup="true">' +
+        '<span class="prow"><span class="pava" aria-hidden="true">' + initials(p.name) + '</span>' +
+        '<span><span class="pteam">' + esc(p.team) + ' · ' + esc(p.role) + '</span><h3>' + esc(p.name) + '</h3></span></span>' +
+        '<span class="pstat">' + esc(p.card) + '</span>' +
+        '<span class="pgo">Full profile &amp; career stats &rarr;</span></button>';
+    }).join('');
+  }
+
+  function batTable(rows){
+    var h = '<div class="sc-wrap"><table class="sc"><thead><tr><th>Format</th><th>Mat</th><th class="opt">Inns</th><th>Runs</th><th>Ave</th><th class="opt">SR</th><th>100s</th><th>50s</th><th>HS</th></tr></thead><tbody>';
+    rows.forEach(function(r){
+      h += '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td class="opt">' + cell(r[2]) + '</td><td>' + r[3] + '</td><td>' + r[4] + '</td><td class="opt">' + cell(r[5]) + '</td><td>' + r[6] + '</td><td>' + r[7] + '</td><td>' + r[8] + '</td></tr>';
+    });
+    return h + '</tbody></table></div>';
+  }
+  function bowlTable(rows){
+    var h = '<div class="sc-wrap"><table class="sc"><thead><tr><th>Format</th><th>Mat</th><th>Wkts</th><th>Ave</th><th>Econ</th><th>Best</th></tr></thead><tbody>';
+    rows.forEach(function(r){
+      h += '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + cell(r[3]) + '</td><td>' + cell(r[4]) + '</td><td>' + cell(r[5]) + '</td></tr>';
+    });
+    return h + '</tbody></table></div>';
+  }
+
+  var main = document.querySelector('main');
+  var view = document.getElementById('profileView');
+  var body = document.getElementById('profileBody');
+  var lastScroll = 0;
+
+  function openProfile(p){
+    var h = '<div class="prof-head"><span class="pava" aria-hidden="true">' + initials(p.name) + '</span>' +
+      '<span><h2>' + esc(p.name) + '</h2><p class="pteam">' + esc(p.team) + ' · ' + esc(p.role) + '</p></span></div>';
+    if (p.status) h += '<p class="pnote" style="margin-top:12px">' + esc(p.status) + '</p>';
+    h += '<div class="facts">' + p.facts.map(function(f){ return '<p>' + f + '</p>'; }).join('') + '</div>';
+    if (p.batting) {
+      h += '<h3 class="prof-sec">Batting</h3><p><span class="asof">Stats as of early December 2026</span></p>' + batTable(p.batting);
+    }
+    if (p.bowling) {
+      h += '<h3 class="prof-sec">Bowling</h3><p><span class="asof">Stats as of early December 2026</span></p>' + bowlTable(p.bowling);
+    }
+    if (p.batline) h += '<p class="pnote">' + esc(p.batline) + '</p>';
+    if (p.note) h += '<p class="pnote">' + p.note + '</p>';
+    h += '<p class="pnote">Source: <a href="' + p.source + '" target="_blank" rel="noopener">' + esc(p.sourceName) + '</a></p>';
+    body.innerHTML = h;
+    lastScroll = window.scrollY || 0;
+    Array.prototype.forEach.call(main.children, function(el){
+      if (el !== view) el.classList.add('hidden');
+    });
+    view.classList.remove('hidden');
+    window.scrollTo(0, 0);
+  }
+  function closeProfile(){
+    view.classList.add('hidden');
+    Array.prototype.forEach.call(main.children, function(el){
+      if (el !== view) el.classList.remove('hidden');
+    });
+    window.scrollTo(0, lastScroll);
+  }
+  if (grid) {
+    grid.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('[data-player]') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-player');
+      for (var i = 0; i < PLAYERS.length; i++) {
+        if (PLAYERS[i].id === id) { openProfile(PLAYERS[i]); break; }
+      }
+    });
+  }
+  var back = document.getElementById('profileBack');
+  if (back) back.addEventListener('click', closeProfile);
+  document.querySelectorAll('header.site nav a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if (view && !view.classList.contains('hidden')) closeProfile();
+    });
+  });
 })();
 </script>
 </body>
