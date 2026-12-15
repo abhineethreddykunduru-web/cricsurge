@@ -22,6 +22,11 @@ It is a small, independent project built by one student developer in November–
 - **Star Players** — career profiles for 12 players, men and women on one stage, with official ICC headshots. Tap a player for full stats.
 - **Stats Leaders** — all-time top 5s in men's international cricket: most Test runs, ODI runs, T20I runs, Test wickets, ODI wickets, T20I wickets, most international hundreds.
 - **Fantasy game** — pick your XI from 24 players, predict match winners, vote in fan polls and climb the leaderboard.
+- **Cricket News** — the latest headlines, men's and women's, each with its source and date.
+- **Tournament Centre** — points tables for the tournaments running now (BBL, ILT20), with upcoming leagues and their start dates.
+- **Match of the Day, Player of the Day, On This Day** — the day's big match, standout performance and cricket history for the date.
+- **Daily quiz** — five questions from the site's verified stats, best score saved in your browser.
+- **Search** — filter players by name and fixtures by team as you type.
 - **Deep Analysis** — the stories behind the scorecard, written from the match.
 
 ### Star Players (stats as of early December 2026)
@@ -46,6 +51,8 @@ Stats were checked against ESPNcricinfo profile data (via moneycontrol player pa
 
 ```
 index.html          The whole CricSurge site (single file: HTML, CSS, JavaScript)
+sitemap.xml         Sitemap for Google (points at the live site)
+robots.txt          Crawler rules + sitemap location
 README.md           This file — features, live-feed design, status
 CHANGELOG.md        Dated history of site and repo updates
 LICENSE             MIT licence
@@ -91,7 +98,7 @@ Code changes are reviewed before they land: CodeRabbit is connected to this repo
 
 ## Project status — stated honestly
 
-- Built by one person, November–December 2026. First version live 30 November 2026; player pages added 3 December 2026; official ICC headshots and the fantasy game added 10 December 2026.
+- Built by one person, November–December 2026. First version live 30 November 2026; player pages added 3 December 2026; official ICC headshots and the fantasy game added 10 December 2026; news section, tournament points tables, homepage spotlight fix, daily quiz, search, sticky mobile nav, footer pages, SEO tags and a clean-design pass added 15 December 2026.
 - Public repo, main branch. As of 7 December 2026: **0 stars, 0 forks, no external contributors yet.**
 - No downloads, no dependents: it is a website people visit, not a library other projects install.
 - The work is real and verifiable: open the live site and every feature above is there to use — live scores, the full drawn-Test scorecard (New Zealand vs India, Christchurch, 1 December 2026), rankings, 12 player profiles with ICC headshots, the leader lists and the fantasy game.

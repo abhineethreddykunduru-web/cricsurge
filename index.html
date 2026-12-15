@@ -4,8 +4,21 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<link rel="icon" href="data:," />
-<title>CricSurge — Live Scores, Commentary, Rankings & Analysis</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23060d1a'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23b8f135'/%3E%3Cpath d='M22 14 Q32 32 22 50' fill='none' stroke='%23060d1a' stroke-width='3' stroke-dasharray='4 3'/%3E%3Cpath d='M42 14 Q32 32 42 50' fill='none' stroke='%23060d1a' stroke-width='3' stroke-dasharray='4 3'/%3E%3C/svg%3E" />
+<title>CricSurge — Live Cricket Scores, Results, Fixtures, Rankings &amp; Player Stats</title>
+<meta name="description" content="CricSurge is a free fan-made cricket hub: live cricket scores, latest results, upcoming fixtures, ICC rankings, star player stats and a Fantasy XI game." />
+<link rel="canonical" href="https://cricsurge7.xo.je/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="CricSurge" />
+<meta property="og:title" content="CricSurge — Live Cricket Scores, Results, Fixtures, Rankings &amp; Player Stats" />
+<meta property="og:description" content="Live cricket scores, latest results, upcoming fixtures, ICC rankings, star player stats and a Fantasy XI game — free, no sign-up." />
+<meta property="og:url" content="https://cricsurge7.xo.je/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="CricSurge — Live Cricket Scores, Results, Fixtures, Rankings &amp; Player Stats" />
+<meta name="twitter:description" content="Live cricket scores, latest results, upcoming fixtures, ICC rankings, star player stats and a Fantasy XI game — free, no sign-up." />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"CricSurge","url":"https://cricsurge7.xo.je/","inLanguage":"en","description":"A free fan-made cricket hub with live cricket scores, latest results, upcoming fixtures, ICC rankings, star player stats and a Fantasy XI game."}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -286,18 +299,238 @@
   footer a{color:var(--muted)}
   .srcs{display:flex;gap:6px 16px;flex-wrap:wrap}
   .srcs a{font-size:.86rem;padding:6px 0;min-height:2rem;display:inline-flex;align-items:center}
+  /* upgrades: mobile nav, search, quiz, share, info modal, live states */
+  section.block,#live,#matches{scroll-margin-top:84px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .mobile-nav{display:none}
+  @media(max-width:760px){
+    .nav nav{display:none}
+    body{padding-bottom:calc(62px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .mobile-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(6,13,26,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+    .mobile-nav a{flex:1;display:flex;align-items:center;justify-content:center;min-height:58px;padding:8px 4px;color:var(--muted);text-decoration:none;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:.98rem;letter-spacing:.03em;text-transform:uppercase;text-align:center;white-space:nowrap}
+    .mobile-nav a.active,.mobile-nav a:active{color:var(--lime)}
+    button,a,input{scroll-margin-bottom:92px}
+  }
+  .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .btn.wa{background:#25d366;border-color:#25d366;color:#07301a;font-weight:700;gap:8px}
+  .btn.wa:hover{background:#1fb857}
+  .share-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+  .search-block{padding-top:28px}
+  .search-card{display:flex;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .search-card h2{margin:0 0 4px;font-size:1.65rem;text-transform:uppercase}
+  .search-card h2 span{color:var(--lime)}
+  .search-card p{margin:0}
+  .search-row{display:flex;gap:10px;flex:1 1 320px;max-width:560px}
+  .search-input{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:999px;color:var(--ink);font:inherit;font-weight:600;padding:11px 18px;min-height:2.9rem}
+  .search-input::placeholder{color:var(--faint);font-weight:500}
+  .search-input:focus{outline:2px solid var(--lime);outline-offset:1px;border-color:var(--lime)}
+  .live-frame{position:relative}
+  .live-skeleton{position:absolute;inset:0;z-index:2;background:var(--panel);padding:22px;overflow:hidden}
+  .skel-label{display:flex;gap:9px;align-items:center;font-weight:700;color:var(--lime);margin:0 0 20px}
+  .skel-row{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
+  .skel-line{height:14px;border-radius:7px;margin-bottom:10px;background:linear-gradient(90deg,var(--panel2) 25%,#1d3a63 50%,var(--panel2) 75%);background-size:200% 100%;animation:skelShimmer 1.4s ease-in-out infinite}
+  .skel-line:last-child{margin-bottom:0}
+  .skel-line.w60{width:60%}.skel-line.w40{width:40%}.skel-line.w80{width:80%}
+  @keyframes skelShimmer{0%{background-position:120% 0}100%{background-position:-80% 0}}
+  @media (prefers-reduced-motion: reduce){.skel-line{animation:none}}
+  .live-error{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;background:rgba(255,82,82,.08);border:1px solid rgba(255,82,82,.5);border-radius:var(--radius);padding:18px;margin-bottom:12px}
+  .live-error h3{margin:0;font-size:1.7rem;text-transform:uppercase}
+  .live-error p{margin:0;color:var(--muted);max-width:520px}
+  .live-error .share-row{margin-top:8px}
+  .quiz-card{max-width:760px}
+  .quiz-meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-weight:600;font-size:.92rem;margin-bottom:10px}
+  .quiz-meta b{color:var(--lime)}
+  .quiz-progress{height:10px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .quiz-progress i{display:block;height:100%;background:var(--lime);transition:width .3s ease}
+  @media (prefers-reduced-motion: reduce){.quiz-progress i{transition:none}}
+  .quiz-q{font-size:1.55rem;line-height:1.2;margin:0 0 16px}
+  .quiz-opts{display:grid;gap:10px}
+  .quiz-opt{background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;font-weight:600;font-size:1.02rem;text-align:left;padding:13px 16px;cursor:pointer;min-height:3rem;width:100%}
+  .quiz-opt:hover:not(:disabled){border-color:var(--lime)}
+  .quiz-opt:disabled{cursor:default;opacity:.92}
+  .quiz-opt.correct{border-color:var(--lime);background:rgba(184,241,53,.14);color:var(--lime)}
+  .quiz-opt.wrong{border-color:var(--red);background:rgba(255,82,82,.13);color:#ffb3b3}
+  .quiz-feedback{margin-top:16px}
+  .quiz-feedback .status{margin-top:0}
+  .quiz-score{font-family:"Barlow Condensed",sans-serif;font-size:3.4rem;font-weight:700;line-height:1;color:var(--lime);margin:6px 0}
+  .foot-links{display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+  .foot-links button{background:none;border:none;color:var(--muted);font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;padding:8px 6px;min-height:2.75rem;text-decoration:underline;text-underline-offset:3px}
+  .foot-links button:hover{color:var(--lime)}
+  .info-modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px}
+  .info-modal[hidden]{display:none}
+  .info-backdrop{position:absolute;inset:0;background:rgba(2,6,14,.78)}
+  .info-panel{position:relative;width:100%;max-width:620px;max-height:86vh;overflow:auto;padding:26px}
+  .info-panel h2{margin:0 40px 12px 0;font-size:2rem;text-transform:uppercase}
+  .info-panel h2 span{color:var(--lime)}
+  .info-panel p,.info-panel li{color:#cfdef3}
+  .info-panel ul{padding-left:20px}
+  .info-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}
+
+
+  /* ===== Clean design pass (Dec 2026): spacing & soft panels over borders,
+     navy + lime only, bento cards, one spacing rhythm ===== */
+  :root{--radius:20px;--panel:#0d1e38;--panel2:#122747;--line:#1c3557}
+  body{background:linear-gradient(180deg,#071224 0%,var(--bg) 420px)}
+  .wrap{max-width:1200px;padding:0 20px}
+  section.block{padding:60px 0 8px;scroll-margin-top:84px}
+  .sec-head{gap:8px 18px;margin-bottom:0}
+  .sec-head h2{font-size:clamp(2.15rem,4.6vw,3rem);line-height:1.02}
+  .sec-head p{color:var(--faint);font-size:1rem}
+  .rule{width:56px;height:4px;background:var(--lime);margin:14px 0 28px}
+  .card,.mcard,.rcard,.league,.art,.pcard,.fx-pick,.fx-team,.note,.facts,ol.steps>li,.search-card{
+    border:none;border-radius:var(--radius);background:linear-gradient(165deg,var(--panel2),var(--panel) 62%);
+    box-shadow:0 18px 42px rgba(0,0,0,.24)}
+  .card{padding:26px}.mcard,.rcard,.league{padding:22px}
+  .grid,.pgrid,.rank-grid{gap:18px}
+  .card.live{border:none;background:linear-gradient(155deg,#14301c,var(--panel) 58%)}
+  .route-best{border:none}
+  .ticker{border-bottom:none;background:#04080f}
+  .tick{border-right:none;padding:10px 18px}
+  .tick .dot{background:var(--lime)} .tick .w{color:var(--lime)}
+  header.site{border-bottom:none;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+  .hero{border-bottom:none}
+  .hero-in{padding-top:56px;padding-bottom:40px}
+  .snap{display:block;width:fit-content;max-width:100%;border:none;background:rgba(13,30,56,.92);padding:10px 16px;border-radius:16px}
+  .ticker-inner{flex-wrap:wrap;overflow-x:visible}
+  .tick{white-space:normal;flex:0 1 auto;min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .nav{padding-top:10px;padding-bottom:10px}
+  @media(max-width:640px){.tick:nth-child(n+5){display:none}}
+  pre.code{white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:visible}
+  .tag{background:var(--lime);color:var(--lime-ink);border-radius:999px;padding:5px 11px}
+  .tag.red{background:var(--lime);color:var(--lime-ink)}
+  .tag.blue,.tag.pink{background:rgba(184,241,53,.16);color:var(--lime)}
+  .tag.ghost{background:rgba(238,244,255,.08);border:none;color:var(--muted)}
+  .live-badge::before{background:var(--lime-ink)}
+  .live-dot{background:var(--lime)}
+  .score-row{border-top:none;background:rgba(238,244,255,.045);border-radius:14px;padding:12px 14px;margin-top:10px}
+  .status{border:none;background:rgba(184,241,53,.12)}
+  .stale-banner{border:none;background:rgba(184,241,53,.12);color:var(--lime)}
+  .chip,.btn{border:none;background:var(--panel2)}
+  .chip[aria-pressed="true"],.btn.lime{background:var(--lime);color:var(--lime-ink)}
+  .btn.wa{background:var(--lime);color:var(--lime-ink)}
+  .btn.wa:hover{background:#c9f75e}
+  .seg{border:none;background:var(--panel)}
+  .seg button[aria-pressed="true"],.seg.pink button[aria-pressed="true"]{background:var(--lime);color:var(--lime-ink)}
+  .rrow{border-top:none;background:rgba(238,244,255,.04);border-radius:12px;padding:10px 12px;margin-top:8px}
+  .rcard.women .rrow .no,.pcard.women .pava{color:var(--lime)}
+  .ball{border-bottom:none;background:rgba(238,244,255,.04);border-radius:16px;padding:16px;margin-bottom:12px}
+  .over{border:none;background:var(--panel2)}
+  .wicket .over{background:rgba(184,241,53,.16);border:none;color:var(--lime)}
+  figure.shot img,.pphoto,.prof-photo{border:none;border-radius:var(--radius)}
+  .pava{border:none}
+  .pcard:hover,.pcard:focus-visible{border:none;outline:2px solid var(--lime);outline-offset:2px}
+  .asof{border:none;background:rgba(184,241,53,.12);border-radius:999px;padding:6px 12px}
+  table.sc th{border-bottom:none}
+  table.sc td{border-bottom:none}
+  table.sc tbody tr:nth-child(even) td{background:rgba(238,244,255,.035)}
+  table.sc tbody tr td:first-child{border-radius:10px 0 0 10px}
+  table.sc tbody tr td:last-child{border-radius:0 10px 10px 0}
+  .fow span{border:none;background:var(--panel2)}
+  .league .badge{background:rgba(184,241,53,.14) !important;color:var(--lime) !important;border-radius:16px}
+  .fx-bar{border:none;background:var(--panel)}
+  .fx-bar .bad,.fx-msg.warn,.fx-status .wait{color:var(--lime)}
+  .fx-pick[aria-pressed="true"]{border:none;outline:2px solid var(--lime);outline-offset:-2px}
+  .fx-name-input,.search-input{border:none;background:var(--panel2)}
+  .fx-pollbar,.quiz-progress{border:none;background:var(--panel2)}
+  .quiz-opt{border:none;background:var(--panel2)}
+  .quiz-opt:hover:not(:disabled){border:none;outline:2px solid var(--lime);outline-offset:-2px}
+  .quiz-opt.correct{border:none;outline:2px solid var(--lime);outline-offset:-2px}
+  .live-frame{border:none;border-radius:var(--radius);box-shadow:0 18px 42px rgba(0,0,0,.24)}
+  .skel-row{border:none}
+  .live-error{border:none;background:rgba(184,241,53,.1)}
+  .warn{border:none}.warn b{color:var(--lime)}
+  .prov .price.amber{color:var(--lime)}
+  pre.code{border:none;border-radius:16px}
+  code.inl{border:none}
+  footer{border-top:none;margin-top:64px}
+  .info-close{border:none}
+  @media(max-width:760px){.mobile-nav{border-top:none;box-shadow:0 -12px 32px rgba(0,0,0,.3)}
+    .mobile-nav a{font-size:.9rem;padding:8px 2px}}
+  @media(max-width:640px){.wrap{padding:0 16px}section.block{padding:44px 0 4px}.card{padding:20px}.hero-in{padding-top:40px;padding-bottom:30px}}
+
+  /* today bento: match / player / on this day */
+  .today-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:18px}
+  @media(max-width:980px){.today-grid{grid-template-columns:1fr 1fr}.today-grid .bento-match{grid-column:span 2}}
+  @media(max-width:640px){.today-grid{grid-template-columns:1fr}.today-grid .bento-match{grid-column:auto}}
+  .bento{background:linear-gradient(165deg,var(--panel2),var(--panel) 62%);border-radius:var(--radius);
+    box-shadow:0 18px 42px rgba(0,0,0,.24);padding:26px;display:flex;flex-direction:column;gap:10px;min-width:0}
+  .bento-match{background:linear-gradient(155deg,#14301c,var(--panel) 60%)}
+  .bento h3{margin:0;font-size:1.7rem;line-height:1.12}
+  .bento p{margin:0;color:var(--muted)}
+  .bento p b{color:var(--ink)}
+  .bento .big-num{font-family:"Barlow Condensed",sans-serif;font-size:4.6rem;font-weight:700;line-height:.95;color:var(--lime)}
+  .bento ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px}
+  .bento ul li{color:var(--muted);font-size:.96rem}
+  .bento ul li b{color:var(--lime);font-family:"Barlow Condensed",sans-serif;font-size:1.15rem;letter-spacing:.03em}
+  .bento .src{margin-top:auto;font-size:.84rem;color:var(--faint)}
+  .bento .src a{color:var(--muted)}
+  .vs-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:"Barlow Condensed",sans-serif;
+    font-size:clamp(1.9rem,4vw,2.6rem);font-weight:700;line-height:1.05;text-transform:uppercase}
+  .vs-row .vs{color:var(--lime);font-size:1.1rem;background:rgba(184,241,53,.14);border-radius:999px;padding:5px 12px}
+
+  /* news bento */
+  .news-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .news-card{background:linear-gradient(165deg,var(--panel2),var(--panel) 62%);border-radius:var(--radius);
+    box-shadow:0 18px 42px rgba(0,0,0,.24);padding:24px;display:flex;flex-direction:column;gap:10px;min-width:0}
+  .news-card.featured{grid-column:span 2;background:linear-gradient(155deg,#14301c,var(--panel) 60%)}
+  .news-card.wide{grid-column:span 2}
+  .news-card .cat{color:var(--lime);font-weight:700;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase}
+  .news-card h3{margin:0;font-size:1.45rem;line-height:1.16}
+  .news-card.featured h3{font-size:2rem}
+  .news-card p{margin:0;color:var(--muted);font-size:.97rem}
+  .news-card .meta{margin-top:auto;padding-top:8px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    color:var(--faint);font-size:.86rem;font-weight:600}
+  .news-card .meta a{color:var(--lime);text-decoration:none}
+  .news-card .meta a:hover{text-decoration:underline}
+  @media(max-width:980px){.news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){.news-grid{grid-template-columns:1fr}.news-card.featured,.news-card.wide{grid-column:auto}
+    .news-card.featured h3{font-size:1.65rem}}
+
+  /* tournament centre */
+  .tour-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  @media(max-width:900px){.tour-grid{grid-template-columns:1fr}}
+  .tour-card{background:linear-gradient(165deg,var(--panel2),var(--panel) 62%);border-radius:var(--radius);
+    box-shadow:0 18px 42px rgba(0,0,0,.24);padding:26px;min-width:0}
+  .tour-card h3{margin:8px 0 4px;font-size:1.8rem;line-height:1.1}
+  .tour-card .sub{color:var(--faint);margin:0 0 16px;font-size:.94rem}
+  .tour-card .src{margin:16px 0 0;font-size:.84rem;color:var(--faint)}
+  .tour-card .src a{color:var(--muted)}
+  table.pts{width:100%;border-collapse:collapse;font-size:.95rem}
+  table.pts th{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);
+    text-align:right;padding:8px 8px;font-weight:700}
+  table.pts th:nth-child(2){text-align:left}
+  table.pts td{padding:10px 8px;text-align:right;color:var(--muted);white-space:nowrap}
+  table.pts td.pos{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.15rem;color:var(--lime);text-align:center;width:34px}
+  table.pts td.team{text-align:left;color:var(--ink);font-weight:600;white-space:normal}
+  table.pts td.pts-num{font-family:"Barlow Condensed",sans-serif;font-size:1.2rem;font-weight:700;color:var(--ink)}
+  table.pts tbody tr:nth-child(even) td{background:rgba(238,244,255,.035)}
+  table.pts tbody tr td:first-child{border-radius:10px 0 0 10px}
+  table.pts tbody tr td:last-child{border-radius:0 10px 10px 0}
+  table.pts tr.qual td{background:rgba(184,241,53,.09)}
+  .qchip{display:inline-block;background:var(--lime);color:var(--lime-ink);font-size:.68rem;font-weight:800;
+    letter-spacing:.06em;border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+  @media(max-width:520px){table.pts{font-size:.86rem}table.pts td,table.pts th{padding:8px 4px}
+    table.pts td.pos{width:26px}.tour-card{padding:20px}}
+  .upcoming-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+  @media(max-width:760px){.upcoming-grid{grid-template-columns:1fr}}
+  .upcoming{background:rgba(238,244,255,.04);border-radius:var(--radius);padding:24px;min-width:0}
+  .upcoming h3{margin:8px 0 6px;font-size:1.55rem}
+  .upcoming p{margin:0;color:var(--muted)}
+  .upcoming .start{font-family:"Barlow Condensed",sans-serif;font-size:1.5rem;font-weight:700;color:var(--lime)}
+
 </style>
 </head>
 <body>
 
 <div class="ticker" aria-label="Score ticker">
   <div class="ticker-inner">
-    <div class="tick"><b>NZ vs IND · 2nd Test</b> — NZ 356 &amp; 307/5d · IND 246 &amp; 150/1 · Match drawn · Series 0–0</div>
-    <div class="tick"><span class="w">WOMEN</span> <b>ENG A W vs IND A W</b> — 1st T20, Pune · Today 1:00 PM IST</div>
-    <div class="tick"><b>ILT20</b> — Gulf Giants beat Desert Vipers by 4 wkts · ADKR vs MI Emirates tonight 8 PM</div>
-    <div class="tick"><b>Rising Stars Final</b> — Sri Lanka A 220/9 beat Pakistan A 216/9 by 1 wkt</div>
-    <div class="tick"><b>WBBL</b> — Knockouts 1–5 Dec · Final Sat 5 Dec</div>
-    <div class="tick"><b>BBL 2026-27</b> — Starts 12 Dec · 44 matches</div>
+    <div class="tick"><b>As of 15 Dec 2026</b></div>
+    <div class="tick"><b>IND vs SL · 2nd ODI</b> — Tomorrow, Wed 16 Dec, 2:00 PM IST, Bengaluru · Sri Lanka lead 1–0</div>
+    <div class="tick"><b>1st ODI</b> — Sri Lanka 345/4 chased 341 to beat India by 6 wkts</div>
+    <div class="tick"><span class="w">WOMEN</span> <b>NZ W beat BAN W</b> by 60 runs · 3–0 sweep</div>
+    <div class="tick"><span class="w">WOMEN</span> <b>AUS W beat SL W</b> by 5 wkts · 1st ODI, Dambulla</div>
+    <div class="tick"><b>BBL</b> — Perth Scorchers top the early table</div>
+    <div class="tick"><b>ILT20</b> — League stage done · Qualifier 1 Wed 16 Dec, 8:00 PM IST</div>
   </div>
 </div>
 
@@ -307,6 +540,9 @@
     <nav aria-label="Sections">
       <a href="#livescores">Live Scores</a>
       <a href="#live">Spotlight</a>
+      <a href="#today">Today</a>
+      <a href="#news">News</a>
+      <a href="#tournaments">Tables</a>
       <a href="#scorecard">Scorecard</a>
       <a href="#commentary">Commentary</a>
       <a href="#results">Results</a>
@@ -316,11 +552,20 @@
       <a href="#players">Players</a>
       <a href="#leaders">Stats Leaders</a>
       <a href="#fantasy">Fantasy XI</a>
+      <a href="#quiz">Daily Quiz</a>
       <a href="#analysis">Analysis</a>
       <a href="#golive">Go Live</a>
     </nav>
   </div>
 </header>
+
+<nav class="mobile-nav" aria-label="Main sections">
+  <a href="#livescores">Live</a>
+  <a href="#news">News</a>
+  <a href="#matches">Matches</a>
+  <a href="#players">Players</a>
+  <a href="#fantasy">Fantasy</a>
+</nav>
 
 <main id="top">
   <!-- HERO + LIVE SPOTLIGHT -->
@@ -330,37 +575,65 @@
     <div class="wrap hero-in">
       <h1>Every ball. Every league.<br /><em>One home for cricket.</em></h1>
       <p class="lede">Internationals, franchise leagues, men's and women's cricket — live scores, ball-by-ball, results, fixtures, ICC rankings and proper analysis, all in one place.</p>
-      <div class="snap">● <b>Live scores are ON</b> — the feed below updates by itself, free, via CricTimes. Spotlight &amp; scorecard show the <b>final result from Christchurch (1 Dec 2026)</b>; rankings &amp; analysis below are still the <b>Mon 30 Nov 2026 · 03:00 IST</b> edition.</div>
+      <div class="snap">● <b>Live scores are ON</b> — the feed below updates by itself. Spotlight: <b>India vs Sri Lanka, 2nd ODI — Wed 16 Dec, 2:00 PM IST, Bengaluru</b>. News &amp; tables as of <b>15 December 2026</b>.</div>
+
+      <div class="hero-actions">
+        <a class="btn wa" href="https://wa.me/?text=CricSurge%20%E2%80%94%20live%20cricket%20scores%2C%20results%2C%20fixtures%2C%20rankings%20and%20player%20stats%3A%20https%3A%2F%2Fcricsurge7.xo.je%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg> Share CricSurge on WhatsApp</a>
+        <a class="btn" href="#news">Latest cricket news</a>
+        <a class="btn" href="#tournaments">Points tables</a>
+        <a class="btn" href="#quiz">Take today&rsquo;s quiz</a>
+        <a class="btn" href="#search">Search players &amp; fixtures</a>
+      </div>
 
       <div class="hero-grid" id="live">
         <article class="card live">
-          <span class="tag" id="spotBadge">MATCH DRAWN</span>
-          <h2 class="match-title">New Zealand vs India — 2nd Test</h2>
-          <p class="venue">India tour of New Zealand 2026 · Hagley Oval, Christchurch · 27 Nov – 1 Dec · Series drawn 0–0 (1st Test also drawn, Wellington)</p>
-          <div class="score-row"><span class="team">New Zealand</span><span class="sc" id="spotNzScore">356 <span class="ov">(116.3 ov)</span> &amp; 307/5 <span class="ov">dec</span></span></div>
-          <div class="score-row"><span class="team">India</span><span class="sc" id="spotIndScore">246 <span class="ov">(86.1 ov)</span> &amp; 150/1 <span class="ov">(65.4 ov)</span></span></div>
-          <div class="status" id="spotStatus">Match drawn — rain washed out Day 5. India were 150/1 chasing 418; the series finishes level at 0–0.</div>
+          <span class="tag" id="spotBadge">NEXT MATCH · WED 16 DEC</span>
+          <h2 class="match-title" id="spotTitle">India vs Sri Lanka — 2nd ODI</h2>
+          <p class="venue" id="spotVenue">Sri Lanka tour of India · M. Chinnaswamy Stadium, Bengaluru · Wednesday 16 December 2026 · 2:00 PM IST</p>
+          <div class="score-row"><span class="team">India</span><span class="sc" id="spotTeam1Score">0–1 <span class="ov">down in the series</span></span></div>
+          <div class="score-row"><span class="team">Sri Lanka</span><span class="sc" id="spotTeam2Score">1–0 <span class="ov">lead the series</span></span></div>
+          <div class="status" id="spotStatus">Sri Lanka lead 1–0 after chasing 341 to win the 1st ODI by 6 wickets. India must win in Bengaluru to keep the series alive.</div>
+          <p class="countdown" id="spotCountdown" data-start="2026-12-16T14:00:00+05:30" style="margin-top:14px">First ball in <b class="cd-time">—</b></p>
           <div class="kv" id="spotKv">
-            <div><b>Not out at the end</b>KL Rahul 62* · Devdutt Padikkal 59* — unbeaten 107-run partnership</div>
-            <div><b>NZ second innings</b>Rachin Ravindra 120 · Daryl Mitchell 76* — declared at 307/5</div>
-            <div><b>Player of the Match</b>Rachin Ravindra</div>
-            <div><b>Player of the Series</b>KL Rahul</div>
+            <div><b>Latest result · 1st ODI, 13 Dec</b>India 340 · Sri Lanka 345/4 (42.1 ov) — Sri Lanka won by 6 wickets with 47 balls to spare, Visakhapatnam</div>
+            <div><b>Series on the line</b>A Sri Lanka win seals the series; the decider would be the 3rd ODI in Ahmedabad on 19 Dec</div>
+          </div>
+          <div class="share-row">
+            <a class="btn wa" id="waSpotlight" href="https://wa.me/?text=India%20vs%20Sri%20Lanka%20%E2%80%94%202nd%20ODI%2C%20Wed%2016%20Dec%202026%2C%202%3A00%20PM%20IST%2C%20Bengaluru.%20Sri%20Lanka%20lead%20the%20series%201%E2%80%930%20after%20chasing%20341%20to%20win%20the%201st%20ODI%20by%206%20wickets.%20Via%20CricSurge%3A%20https%3A%2F%2Fcricsurge7.xo.je%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg> Share this match on WhatsApp</a>
           </div>
         </article>
 
         <article class="card">
-          <span class="tag">Match heroes</span>
-          <div class="kv" style="margin-top:12px;grid-template-columns:1fr">
-            <div><b>Dhruv Jurel — 88 (170)</b>India's fightback. Came in at 116/6 overnight, farmed the strike, last man out.</div>
-            <div><b>Akash Deep — 5/99</b>Five-for in NZ's 356 — then ruled out with delayed concussion. Prasidh Krishna is his substitute.</div>
-            <div><b>Tom Blundell — 89 (211)</b>Anchored New Zealand's first innings.</div>
-            <div><b>Kyle Jamieson — 4/69</b>Broke India open with the second new ball.</div>
-            <div><b>Jasprit Bumrah — 2/34</b>Ended a 292-ball wicketless streak — the longest of his Test career.</div>
+          <span class="tag ghost">Latest result · 13 Dec 2026</span>
+          <h2 class="match-title">Sri Lanka stun India in Visakhapatnam</h2>
+          <p class="venue">1st ODI · India 340 · Sri Lanka 345/4 (42.1 ov)</p>
+          <div class="kv" style="grid-template-columns:1fr">
+            <div><b>Kusal Mendis 123 · Pavan Rathnayake 119</b>A 243-run third-wicket stand — Sri Lanka's highest for that wicket in ODIs.</div>
+            <div><b>Virat Kohli 136 · Rohit Sharma 116</b>Two Indian hundreds, and still not enough.</div>
+            <div><b>Nine years</b>Sri Lanka's first ODI win over India in India in nine years — one win from a first bilateral series victory on Indian soil.</div>
           </div>
+          <p class="mini" style="margin-top:14px">As of 15 December 2026 · Source: <a href="https://www.cricinfo.com/series/sri-lanka-in-india-2026-27-1529220/india-vs-sri-lanka-1st-odi-1529235/live-cricket-score" target="_blank" rel="noopener">ESPNcricinfo</a></p>
         </article>
       </div>
     </div>
   </div>
+
+  <!-- SEARCH -->
+  <section class="block search-block" id="search" aria-label="Search players and fixtures">
+    <div class="wrap">
+      <div class="card search-card">
+        <div>
+          <h2>Search <span>players &amp; fixtures</span></h2>
+          <p class="mini" id="searchSummary" aria-live="polite">Type a player name or a team — Star Players and Fixtures filter as you type.</p>
+        </div>
+        <div class="search-row">
+          <label class="sr-only" for="siteSearch">Search Star Players by name and fixtures by team name</label>
+          <input class="search-input" id="siteSearch" type="search" placeholder="Try Kohli, Mandhana, India, Gulf Giants…" autocomplete="off" />
+          <button class="btn hidden" id="searchClear" type="button">Clear</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- LIVE SCORES — FREE AUTO-UPDATING WIDGET (Route A, now live) -->
   <section class="block" id="livescores">
@@ -370,24 +643,170 @@
       <div class="live-bar">
         <span class="live-dot" aria-hidden="true"></span>
         <span class="tag red">● Live</span>
-        <span class="mini" id="feedStatus">Feed connected — scores refresh automatically inside the box. Last checked <b id="feedTime">just now</b>.</span>
+        <span class="mini" id="feedStatus"><span id="feedStatusText">Feed connected — scores refresh automatically inside the box. Last checked</span> <b id="feedTime">just now</b>.</span>
         <button class="btn" id="refreshFeed" type="button">Refresh scores</button>
         <a class="btn" href="https://www.crictimes.org/cricket-scores" target="_blank" rel="noopener">Open full scores on CricTimes</a>
       </div>
+        <div class="live-error hidden" id="liveError" role="alert">
+          <h3>Live scores couldn&rsquo;t load</h3>
+          <p>The live feed check didn&rsquo;t come through just now. Check your connection and try again — the scores box below and the rest of this page, including the spotlight result and scorecard, are still here.</p>
+          <div class="share-row">
+            <button class="btn lime" id="liveRetry" type="button">Retry</button>
+            <a class="btn" href="https://www.crictimes.org/cricket-scores" target="_blank" rel="noopener">Open full scores on CricTimes</a>
+          </div>
+        </div>
       <div class="live-frame">
-        <iframe id="liveWidget" title="Live cricket scores — auto-updating free feed from CricTimes" src="https://cwidget.crictimes.org/?v=1.1&amp;a=0c1b33&amp;c=eef4ff&amp;bo=1c3557&amp;b=081426&amp;sb=10233f&amp;lb=ff5252&amp;lc=ffffff&amp;db=b8f135&amp;dc=16240a&amp;tc=a7bcd9&amp;ti=b8f135" loading="eager" scrolling="yes" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="live-skeleton" id="liveSkeleton" role="status" aria-label="Loading live scores">
+          <p class="skel-label"><span class="live-dot" aria-hidden="true"></span> Loading live scores…</p>
+          <div class="skel-row" aria-hidden="true"><div class="skel-line w60"></div><div class="skel-line w80"></div><div class="skel-line w40"></div></div>
+          <div class="skel-row" aria-hidden="true"><div class="skel-line w40"></div><div class="skel-line w60"></div><div class="skel-line w80"></div></div>
+          <div class="skel-row" aria-hidden="true"><div class="skel-line w80"></div><div class="skel-line w40"></div><div class="skel-line w60"></div></div>
+        </div>
+        <iframe id="liveWidget" title="Live cricket scores — auto-updating free feed from CricTimes" src="https://cwidget.crictimes.org/?v=1.1&amp;a=0c1b33&amp;c=eef4ff&amp;bo=1c3557&amp;b=081426&amp;sb=10233f&amp;lb=ff5252&amp;lc=ffffff&amp;db=b8f135&amp;dc=16240a&amp;tc=a7bcd9&amp;ti=b8f135" loading="eager" scrolling="yes" referrerpolicy="no-referrer-when-downgrade" onload="this.dataset.loaded='1';var s=document.getElementById('liveSkeleton');if(s)s.classList.add('hidden');var e=document.getElementById('liveError');if(e)e.classList.add('hidden');window.dispatchEvent(new Event('cricsurge:widget-ok'))"></iframe>
       </div>
-      <p class="updated-line" id="liveUpdated">Updated at <b id="liveUpdatedTime">03:00:00</b> IST · Snapshot edition Mon 30 Nov 2026 · This section checks for fresh scores every 60 seconds.</p>
+      <p class="updated-line" id="liveUpdated">Updated at <b id="liveUpdatedTime">03:00:00</b> IST · News &amp; tables as of 15 December 2026 · This section checks for fresh scores every 60 seconds.</p>
       <div class="stale-banner hidden" id="staleBanner" role="status">Live refresh didn&rsquo;t go through &mdash; scores may be old. Showing the last good scores below; nothing has been cleared.</div>
       <p class="mini" style="margin-top:10px">This is the best free option from the research — <b>Route A: the CricTimes widget ($0, nothing to install)</b>. In its builder's words it shows scores "from all major tournaments — international matches, IPL, World Cup, T20 leagues and more — and updates automatically" and is "free to use on personal blogs and commercial websites alike". Colours are set to CricSurge's dark navy + lime. Honest limits: CricTimes controls this feed and its styling — if it is ever changed or removed, the box stops updating; ball-by-ball, rankings and fixtures on the rest of this page are still the dated edition until the CricketData + proxy build (see <a href="#golive">Going Live</a>) is done. Feed: <a href="https://www.crictimes.org/cricket-scores" target="_blank" rel="noopener">Live Cricket Scores — CricTimes</a> · Widget: <a href="https://crictimes.org/cricket-score-widget-builder" target="_blank" rel="noopener">crictimes.org/cricket-score-widget-builder</a></p>
 
     </div>
   </section>
 
-  <!-- TODAY / LIVE CENTRE -->
-  <section class="block">
+  <!-- TODAY: MATCH / PLAYER / ON THIS DAY -->
+  <section class="block" id="today">
     <div class="wrap">
-      <div class="sec-head"><h2>Match <span>Centre</span></h2><p>Today — Monday 30 November 2026 · Men, women, international &amp; franchise</p></div>
+      <div class="sec-head"><h2>Today at <span>CricSurge</span></h2><p>As of 15 December 2026</p></div>
+      <div class="rule"></div>
+      <div class="today-grid">
+        <article class="bento bento-match">
+          <span class="tag">Match of the Day · Wed 16 Dec</span>
+          <div class="vs-row"><span>India</span><span class="vs">VS</span><span>Sri Lanka</span></div>
+          <p><b>2nd ODI · M. Chinnaswamy Stadium, Bengaluru · 2:00 PM IST.</b> Sri Lanka lead 1–0, so a Sri Lanka win seals the series — India must win to keep it alive going into the 19 Dec Ahmedabad ODI.</p>
+          <p>India lead the all-time ODI head-to-head 99 wins to Sri Lanka's 60 from 172 matches, but Sri Lanka have won the last three completed meetings. India have won four of their last five completed ODIs at the Chinnaswamy.</p>
+          <p class="countdown" data-start="2026-12-16T14:00:00+05:30">First ball in <b class="cd-time">—</b></p>
+          <p class="src">Sources: <a href="https://www.sportingnews.com/in/cricket/news/india-vs-sri-lanka-2nd-odi-prediction-team-news-pitch-report-betting-tips/5c065d73476c9eb15210324c" target="_blank" rel="noopener">Sporting News</a> · <a href="https://www.esquireindia.co.in/culture/sports/india-vs-sri-lanka-odi-series-2026-date-time-schedule-venues-squads-live-telecast-and-streaming-details" target="_blank" rel="noopener">Esquire India</a></p>
+        </article>
+        <article class="bento">
+          <span class="tag ghost">Player of the Day</span>
+          <div class="big-num">231</div>
+          <h3>Sai Sudharsan</h3>
+          <p><b>231 off 153 balls</b> (26 fours, 9 sixes) for Tamil Nadu against Bihar in the Vijay Hazare Trophy at Rajkot on 14 December — on his List A captaincy debut.</p>
+          <p>Tamil Nadu made 422/6 and won by four runs. It is the second-highest individual score in Vijay Hazare Trophy history.</p>
+          <p class="src">Source: <a href="https://www.firstpost.com/firstcricket/vijay-hazare-trophys-century-carnival-sooryavanshi-rathod-others-shine-in-opening-round-featuring-19-tons-14066746.html" target="_blank" rel="noopener">Firstpost</a>, reported 15 Dec 2026</p>
+        </article>
+        <article class="bento">
+          <span class="tag ghost">On This Day · 15 December</span>
+          <ul>
+            <li><b>1979</b> — Dennis Lillee's aluminium bat. In the Australia–England Test in Perth, Lillee resumed with an aluminium "Combat" bat; after England captain Mike Brearley complained it was damaging the ball, Lillee threw it away and continued with a wooden one.</li>
+            <li><b>2008</b> — India chase 387 against England in Chennai. Sachin Tendulkar 103* and Yuvraj Singh 85* took India to 387/4, a six-wicket win — then the fourth-highest successful chase in Test cricket.</li>
+            <li><b>2009</b> — India edge Sri Lanka in a Rajkot run-fest. Virender Sehwag's 146 off 102 set up 414/7; Tillakaratne Dilshan replied with 160 off 124, but Sri Lanka fell three runs short on 411/8.</li>
+          </ul>
+          <p class="src">Sources: <a href="https://indianexpress.com/article/explained/explained-what-came-before-rashid-khans-camel-bat-mongoose-kaboom-aluminium-6193514/" target="_blank" rel="noopener">Indian Express</a> · <a href="https://www.cricinfo.com/series/england-tour-of-india-2008-09-361035/india-vs-england-1st-test-361050/live-cricket-score" target="_blank" rel="noopener">ESPNcricinfo</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CRICKET NEWS -->
+  <section class="block" id="news">
+    <div class="wrap">
+      <div class="sec-head"><h2>Cricket <span>News</span></h2><p>Men's and women's cricket together · As of 15 December 2026</p></div>
+      <div class="rule"></div>
+      <div class="news-grid">
+        <article class="news-card featured">
+          <span class="cat">Men · ODI</span>
+          <h3>Mendis, Rathnayake steer Sri Lanka to victory against India in first ODI</h3>
+          <p>Sri Lanka chased 341 in Visakhapatnam to beat India by six wickets and lead the three-match series 1–0. Centuries from Kusal Mendis and Pavan Rathnayake outweighed hundreds by Virat Kohli and Rohit Sharma.</p>
+          <div class="meta"><span>Dawn · 14 Dec 2026</span><a href="https://www.dawn.com/news/2051030" target="_blank" rel="noopener">Read story &rarr;</a></div>
+        </article>
+        <article class="news-card wide">
+          <span class="cat">Women · India A</span>
+          <h3>India A Women triumph over England A with series win, Tanisha Singh shines with stunning century</h3>
+          <p>Tanisha Singh made 155 as India A posted 368 for 9 at Wankhede Stadium on 14 December, then bowled England A out for 147. The 221-run win decided the unofficial ODI series in India A's favour.</p>
+          <div class="meta"><span>The Daily Pioneer · 15 Dec 2026</span><a href="https://dailypioneer.com/sports/india-a-women-beat-england-a-by-221-runs-to-clinch-odi-series-2-1" target="_blank" rel="noopener">Read story &rarr;</a></div>
+        </article>
+        <article class="news-card ">
+          <span class="cat">Men · Test</span>
+          <h3>Australia's Carey and Cummins dig in to draw 'tough' first New Zealand Test</h3>
+          <p>Alex Carey and Pat Cummins batted defensively through the final day in Perth to secure a draw for Australia against New Zealand. Australia finished their second innings on 307 for 6.</p>
+          <div class="meta"><span>Al Jazeera · 13 Dec 2026</span><a href="https://www.aljazeera.com/amp/sports/2026/12/13/australias-carey-and-cummins-dig-in-to-draw-tough-first-new-zealand-test" target="_blank" rel="noopener">Read story &rarr;</a></div>
+        </article>
+        <article class="news-card ">
+          <span class="cat">Women · T20I</span>
+          <h3>Matthews heroics guide West Indies to T20I series win over Pakistan</h3>
+          <p>Hayley Matthews scored 68 and took a wicket as West Indies beat Pakistan in the Roseau decider to win the T20I series. Shawaal Zulfiqar top-scored for Pakistan with 53.</p>
+          <div class="meta"><span>ICC · 13 Dec 2026</span><a href="https://www.icc-cricket.com/news/matthews-heroics-guide-west-indies-to-t20i-series-win-over-pakistan" target="_blank" rel="noopener">Read story &rarr;</a></div>
+        </article>
+        <article class="news-card wide">
+          <span class="cat">Men · Vijay Hazare Trophy</span>
+          <h3>Vaibhav Sooryavanshi scripts history, becomes youngest captain to score a List A century</h3>
+          <p>At 15 years and 262 days, Vaibhav Sooryavanshi became the youngest captain in men's List A cricket while leading Bihar against Tamil Nadu. He marked the occasion with 102 from 42 balls in a chase of 423.</p>
+          <div class="meta"><span>The Times of India · 14 Dec 2026</span><a href="https://timesofindia.indiatimes.com/sports/cricket/news/vaibhav-sooryavanshi-scripts-history-becomes-youngest-captain-to-score-a-list-a-century/articleshow/136723354.cms" target="_blank" rel="noopener">Read story &rarr;</a></div>
+        </article>
+        <article class="news-card ">
+          <span class="cat">Men · Coaching</span>
+          <h3>Simmons parts ways with Bangladesh after two-year stint</h3>
+          <p>Bangladesh and head coach Phil Simmons mutually ended his two-year tenure after the tour of South Africa. Jonathan Trott was appointed as his replacement on a contract running to the 2028 Men's T20 World Cup.</p>
+          <div class="meta"><span>Cricbuzz · 15 Dec 2026</span><a href="https://www.cricbuzz.com/cricket-news/141285/simmons-parts-ways-with-bangladesh-after-two-year-stint" target="_blank" rel="noopener">Read story &rarr;</a></div>
+        </article>
+        <article class="news-card ">
+          <span class="cat">Franchise · IPL</span>
+          <h3>KL Rahul succeeds Axar Patel as Delhi Capitals captain for IPL 2027</h3>
+          <p>Delhi Capitals named KL Rahul captain for IPL 2027, replacing Axar Patel after two seasons without a playoff place. It will be Rahul's third IPL captaincy stint, after Punjab Kings and Lucknow Super Giants.</p>
+          <div class="meta"><span>Sportstar · 14 Dec 2026</span><a href="https://sportstar.thehindu.com/cricket/ipl/ipl-news/kl-rahul-replaces-axar-patel-delhi-capitals-captain-ipl-2027/article71798971.ece" target="_blank" rel="noopener">Read story &rarr;</a></div>
+        </article>
+        <article class="news-card wide">
+          <span class="cat">Franchise · PSL</span>
+          <h3>Marsh signs record USD 8.4 million three-year deal with Hyderabad Kingsmen</h3>
+          <p>Australia T20I captain Mitchell Marsh signed a three-year Hyderabad Kingsmen deal worth USD 8.4 million in total, making him the highest-paid player in PSL history. The move followed his decision to leave the IPL.</p>
+          <div class="meta"><span>ESPNcricinfo · 14 Dec 2026</span><a href="https://www.cricinfo.com/story/psl-2027-mitchell-marsh-signs-record-usd-8-4-million-three-year-deal-with-hyderabad-kingsmen-1567028" target="_blank" rel="noopener">Read story &rarr;</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOURNAMENT CENTRE -->
+  <section class="block" id="tournaments">
+    <div class="wrap">
+      <div class="sec-head"><h2>Tournament <span>Centre</span></h2><p>Points tables as of 15 December 2026</p></div>
+      <div class="rule"></div>
+      <div class="tour-grid">
+        <article class="tour-card">
+          <span class="tag">In progress</span>
+          <h3>Big Bash League 2026–27</h3>
+          <p class="sub">Australia · Started 12 December 2026 · One match completed when this table was last updated — Match 2, Brisbane Heat vs Sydney Sixers on 15 December, was still being played, so both teams still show 0 played here.</p>
+          <table class="pts"><thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>L</th><th>Pts</th><th>NRR</th></tr></thead><tbody><tr><td class="pos">1</td><td class="team">Perth Scorchers</td><td>1</td><td>1</td><td>0</td><td class="pts-num">2</td><td>+1.221</td></tr><tr><td class="pos">2</td><td class="team">Adelaide Strikers</td><td>0</td><td>0</td><td>0</td><td class="pts-num">0</td><td>+0.000</td></tr><tr><td class="pos">3</td><td class="team">Brisbane Heat</td><td>0</td><td>0</td><td>0</td><td class="pts-num">0</td><td>+0.000</td></tr><tr><td class="pos">4</td><td class="team">Hobart Hurricanes</td><td>0</td><td>0</td><td>0</td><td class="pts-num">0</td><td>+0.000</td></tr><tr><td class="pos">5</td><td class="team">Melbourne Stars</td><td>0</td><td>0</td><td>0</td><td class="pts-num">0</td><td>+0.000</td></tr><tr><td class="pos">6</td><td class="team">Sydney Sixers</td><td>0</td><td>0</td><td>0</td><td class="pts-num">0</td><td>+0.000</td></tr><tr><td class="pos">7</td><td class="team">Sydney Thunder</td><td>0</td><td>0</td><td>0</td><td class="pts-num">0</td><td>+0.000</td></tr><tr><td class="pos">8</td><td class="team">Melbourne Renegades</td><td>1</td><td>0</td><td>1</td><td class="pts-num">0</td><td>-1.221</td></tr></tbody></table>
+          <p class="src">Teams yet to play are listed alphabetically; Melbourne Renegades are 8th on net run rate. Source: <a href="https://battingly.com/bbl-points-table/" target="_blank" rel="noopener">Battingly BBL points table</a>, updated 15 Dec 2026.</p>
+        </article>
+        <article class="tour-card">
+          <span class="tag">Playoffs next</span>
+          <h3>ILT20 2026 · Season 5</h3>
+          <p class="sub">UAE · Final league table — all 30 league matches played, league stage finished 14 December. Qualifier 1 on 16 December, Eliminator 17 December, Qualifier 2 on 18 December, Final on Sunday 20 December in Dubai.</p>
+          <table class="pts"><thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>L</th><th>Pts</th><th>NRR</th></tr></thead><tbody><tr class="qual"><td class="pos">1</td><td class="team">Gulf Giants<span class="qchip">PLAYOFFS</span></td><td>10</td><td>6</td><td>4</td><td class="pts-num">12</td><td>+0.577</td></tr><tr class="qual"><td class="pos">2</td><td class="team">Abu Dhabi Knight Riders<span class="qchip">PLAYOFFS</span></td><td>10</td><td>6</td><td>4</td><td class="pts-num">12</td><td>+0.012</td></tr><tr class="qual"><td class="pos">3</td><td class="team">MI Emirates<span class="qchip">PLAYOFFS</span></td><td>10</td><td>6</td><td>4</td><td class="pts-num">12</td><td>-0.004</td></tr><tr class="qual"><td class="pos">4</td><td class="team">Dubai Capitals<span class="qchip">PLAYOFFS</span></td><td>10</td><td>5</td><td>5</td><td class="pts-num">10</td><td>-0.254</td></tr><tr><td class="pos">5</td><td class="team">Sharjah Warriorz</td><td>10</td><td>4</td><td>6</td><td class="pts-num">8</td><td>-0.002</td></tr><tr><td class="pos">6</td><td class="team">Desert Vipers</td><td>10</td><td>3</td><td>7</td><td class="pts-num">6</td><td>-0.304</td></tr></tbody></table>
+          <p class="src">Top four qualified for the playoffs; Sharjah Warriorz and Desert Vipers are out. Source: <a href="https://bplpointtable.com/ilt20-points-table/" target="_blank" rel="noopener">ILT20 points table</a>, updated 15 Dec 2026.</p>
+        </article>
+      </div>
+      <div class="upcoming-grid">
+        <article class="upcoming">
+          <span class="tag ghost">Upcoming · Not started</span>
+          <h3>Super Smash 2026–27</h3>
+          <p class="start">Starts 27 December 2026</p>
+          <p>New Zealand's T20 competition opens with Central Stags vs Wellington Firebirds, Auckland Aces vs Northern Brave and Otago Volts vs Canterbury Kings. Grand Final on 30 January 2027. No matches played yet, so there is no points table to show.</p>
+        </article>
+        <article class="upcoming">
+          <span class="tag ghost">Upcoming · Not started</span>
+          <h3>Women's Premier League 2027</h3>
+          <p class="start">Starts 14 January 2027</p>
+          <p>Runs 14 January – 7 February 2027, opening with Royal Challengers Bengaluru vs Mumbai Indians on 14 January in Vadodara. No matches played yet, so there is no points table to show.</p>
+        </article>
+      </div>
+      <p class="mini" style="margin-top:18px">Also running: the <b>Vijay Hazare Trophy 2026–27</b>, India's domestic 50-over tournament, began 14 December 2026 and runs to 8 January 2027 — a multi-group competition, so there is no single points table.</p>
+    </div>
+  </section>
+
+  <!-- TODAY / LIVE CENTRE -->
+  <section class="block" id="matches">
+    <div class="wrap">
+      <div class="sec-head"><h2>Match <span>Centre</span></h2><p>15–16 December 2026 · Men, women, international &amp; franchise · As of 15 December 2026</p></div>
       <div class="rule"></div>
       <div class="filters" role="group" aria-label="Filter matches">
         <button class="chip" data-filter="all" aria-pressed="true">All cricket</button>
@@ -398,40 +817,52 @@
       </div>
       <div class="grid" id="todayGrid">
         <article class="mcard" data-cat="men intl">
-          <div class="top"><span class="series">NZ v IND · 2nd Test · Final</span><span class="tag">Drawn</span></div>
-          <h3>New Zealand vs India</h3>
-          <p class="when">Hagley Oval, Christchurch · NZ 356 &amp; 307/5d · IND 246 &amp; 150/1</p>
-          <p class="res">Match <em>drawn</em> — rain washed out Day 5. Series level <em>0–0</em>.</p>
+          <div class="top"><span class="series">IND vs SL · 2nd ODI · Wed 16 Dec</span><span class="tag">Match of the Day</span></div>
+          <h3>India vs Sri Lanka</h3>
+          <p class="when">M. Chinnaswamy Stadium, Bengaluru · Wed 16 Dec, 2:00 PM IST</p>
+          <p class="res">Sri Lanka lead <em>1–0</em> — India must win to keep the series alive.</p>
         </article>
         <article class="mcard" data-cat="women intl">
-          <div class="top"><span class="series">ENG A W tour of IND A W · 1st T20</span><span class="tag pink">Women · Today</span></div>
-          <h3>England A Women vs India A Women</h3>
-          <p class="when">MCA Stadium, Pune · Today, 1:00 PM IST</p>
-          <p class="res">Series opener — the next generation of both sides on show.</p>
+          <div class="top"><span class="series">NZ W vs BAN W · 3rd T20I · Result</span><span class="tag pink">Women</span></div>
+          <h3>New Zealand Women beat Bangladesh Women</h3>
+          <p class="when">Basin Reserve, Wellington · NZ 177/4 · BAN 117/9</p>
+          <p class="res">New Zealand won by <em>60 runs</em> to complete a <em>3–0 sweep</em>.</p>
+        </article>
+        <article class="mcard" data-cat="women intl">
+          <div class="top"><span class="series">SL W vs AUS W · 1st ODI · Result</span><span class="tag pink">Women</span></div>
+          <h3>Australia Women beat Sri Lanka Women</h3>
+          <p class="when">Rangiri Dambulla Stadium · SL 192 · AUS 195/5 · 45 overs a side (rain)</p>
+          <p class="res">Australia won by <em>5 wickets</em>.</p>
+        </article>
+        <article class="mcard" data-cat="women intl">
+          <div class="top"><span class="series">WI W vs PAK W · 1st ODI · Tonight</span><span class="tag pink">Women · Tonight</span></div>
+          <h3>West Indies Women vs Pakistan Women</h3>
+          <p class="when">Windsor Park, Roseau · Tue 15 Dec, 11:30 PM IST</p>
+          <p class="res">ODI series opener, straight after West Indies' T20I series win.</p>
         </article>
         <article class="mcard" data-cat="men franchise">
-          <div class="top"><span class="series">ILT20 2026 · 13th Match</span><span class="tag blue">Franchise · Tonight</span></div>
-          <h3>Abu Dhabi Knight Riders vs MI Emirates</h3>
-          <p class="when">Sheikh Zayed Stadium, Abu Dhabi · Tonight, 8:00 PM IST</p>
-          <p class="res">Mid-table clash — both sides chasing the playoff places.</p>
+          <div class="top"><span class="series">BBL · Match 2 · Tue 15 Dec</span><span class="tag blue">Franchise</span></div>
+          <h3>Brisbane Heat vs Sydney Sixers</h3>
+          <p class="when">The Gabba, Brisbane · Tue 15 Dec, 1:45 PM IST</p>
+          <p class="res">Still being played when the points table was last updated — see Tournament Centre.</p>
         </article>
         <article class="mcard" data-cat="women intl">
-          <div class="top"><span class="series">ENG W U19 tour · T20Is</span><span class="tag pink">Women · Tomorrow</span></div>
-          <h3>England Women U19 vs India Women U19</h3>
-          <p class="when">CB Patel Stadium, Surat · Tue 1 Dec, 6:00 PM IST · 3rd T20I</p>
-          <p class="res">Build-up to the U19 Women's T20 World Cup, Jan 2027.</p>
+          <div class="top"><span class="series">SA W vs IND W · 1st ODI · Wed 16 Dec</span><span class="tag pink">Women</span></div>
+          <h3>South Africa Women vs India Women</h3>
+          <p class="when">Boland Park, Paarl · Wed 16 Dec, 1:30 PM IST</p>
+          <p class="res">ODI series opener in Paarl.</p>
         </article>
-        <article class="mcard" data-cat="men intl">
-          <div class="top"><span class="series">BAN tour of SA · 1st ODI</span><span class="tag ghost">Tomorrow</span></div>
-          <h3>South Africa vs Bangladesh</h3>
-          <p class="when">Buffalo Park, East London · Tue 1 Dec, 5:00 PM IST</p>
-          <p class="res">ODI series opener after the Tests.</p>
+        <article class="mcard" data-cat="men franchise">
+          <div class="top"><span class="series">BBL · Match 3 · Wed 16 Dec</span><span class="tag blue">Franchise</span></div>
+          <h3>Sydney Thunder vs Adelaide Strikers</h3>
+          <p class="when">Manuka Oval, Canberra · Wed 16 Dec, 1:45 PM IST</p>
+          <p class="res">Both sides play their first match of the season.</p>
         </article>
-        <article class="mcard" data-cat="men intl">
-          <div class="top"><span class="series">ENG tour of AUS · 5th T20I</span><span class="tag ghost">Wed 2 Dec</span></div>
-          <h3>Australia vs England</h3>
-          <p class="when">Manuka Oval, Canberra · Wed 2 Dec, 1:45 PM IST</p>
-          <p class="res">Series finale under lights in Canberra.</p>
+        <article class="mcard" data-cat="men franchise">
+          <div class="top"><span class="series">ILT20 · Qualifier 1 · Wed 16 Dec</span><span class="tag blue">Franchise · Playoffs</span></div>
+          <h3>Gulf Giants vs Abu Dhabi Knight Riders</h3>
+          <p class="when">Zayed Cricket Stadium, Abu Dhabi · Wed 16 Dec, 8:00 PM IST</p>
+          <p class="res">Both finished on 12 points — the winner goes straight to the 20 Dec final.</p>
         </article>
       </div>
     </div>
@@ -440,7 +871,7 @@
   <!-- FULL SCORECARD — SPOTLIGHT MATCH -->
   <section class="block" id="scorecard">
     <div class="wrap">
-      <div class="sec-head"><h2>Full <span>Scorecard</span></h2><p>New Zealand vs India · 2nd Test · Hagley Oval, Christchurch · Final result — match drawn · Updates from the live feed whenever the feed carries this match</p></div>
+      <div class="sec-head"><h2>Full <span>Scorecard</span></h2><p>New Zealand vs India · 2nd Test · Hagley Oval, Christchurch · Final result, 1 December 2026 — match drawn</p></div>
       <div class="rule"></div>
 
       <div class="card" style="margin-bottom:14px" id="scResultCard">
@@ -491,7 +922,7 @@
   <!-- COMMENTARY -->
   <section class="block" id="commentary">
     <div class="wrap">
-      <div class="sec-head"><h2>Ball by <span>Ball</span></h2><p>NZ vs IND, 2nd Test — how Day 3 turned, ball by ball</p></div>
+      <div class="sec-head"><h2>Ball by <span>Ball</span></h2><p>NZ vs IND, 2nd Test (27 Nov – 1 Dec 2026) — how Day 3 turned, ball by ball</p></div>
       <div class="rule"></div>
       <div class="comm">
         <div class="card" id="commentaryCard">
@@ -515,9 +946,45 @@
   <!-- RESULTS -->
   <section class="block" id="results">
     <div class="wrap">
-      <div class="sec-head"><h2>Latest <span>Results</span></h2><p>Finished matches from the last round of play</p></div>
+      <div class="sec-head"><h2>Latest <span>Results</span></h2><p>Finished matches · As of 15 December 2026</p></div>
       <div class="rule"></div>
       <div class="grid">
+        <article class="mcard">
+          <div class="top"><span class="series">IND vs SL · 1st ODI · 13 Dec</span><span class="tag">Result</span></div>
+          <h3>Sri Lanka beat India</h3>
+          <p class="when">Visakhapatnam · IND 340 · SL 345/4 (42.1 ov)</p>
+          <p class="res">Sri Lanka won by <em>6 wickets</em> chasing 341 and lead the series <em>1–0</em>.</p>
+        </article>
+        <article class="mcard">
+          <div class="top"><span class="series">NZ W vs BAN W · 3rd T20I · 15 Dec</span><span class="tag pink">Women</span></div>
+          <h3>New Zealand Women beat Bangladesh Women</h3>
+          <p class="when">Basin Reserve, Wellington · NZ 177/4 · BAN 117/9</p>
+          <p class="res">New Zealand won by <em>60 runs</em> — series sweep, <em>3–0</em>.</p>
+        </article>
+        <article class="mcard">
+          <div class="top"><span class="series">SL W vs AUS W · 1st ODI · 15 Dec</span><span class="tag pink">Women</span></div>
+          <h3>Australia Women beat Sri Lanka Women</h3>
+          <p class="when">Rangiri Dambulla Stadium · SL 192 · AUS 195/5 · 45 overs a side (rain)</p>
+          <p class="res">Australia won by <em>5 wickets</em>.</p>
+        </article>
+        <article class="mcard">
+          <div class="top"><span class="series">IND A W vs ENG A W · Unofficial ODI · 14 Dec</span><span class="tag pink">Women</span></div>
+          <h3>India A Women beat England A Women</h3>
+          <p class="when">Wankhede Stadium · IND A 368/9 · ENG A 147 · Tanisha Singh 155</p>
+          <p class="res">India A won by <em>221 runs</em> to take the series.</p>
+        </article>
+        <article class="mcard">
+          <div class="top"><span class="series">AUS vs NZ · 1st Test · 9–13 Dec</span><span class="tag ghost">Drawn</span></div>
+          <h3>Australia and New Zealand draw in Perth</h3>
+          <p class="when">Perth · Australia 307/6 in their second innings on the final day</p>
+          <p class="res">Carey and Cummins batted out the last day — match <em>drawn</em>. The 2nd Test starts 17 Dec in Adelaide.</p>
+        </article>
+        <article class="mcard">
+          <div class="top"><span class="series">NZ vs IND · 2nd Test · 27 Nov – 1 Dec</span><span class="tag ghost">Drawn</span></div>
+          <h3>New Zealand vs India — match drawn</h3>
+          <p class="when">Hagley Oval, Christchurch · NZ 356 &amp; 307/5d · IND 246 &amp; 150/1</p>
+          <p class="res">Rain washed out Day 5 with India 150/1 chasing 418 — series drawn <em>0–0</em>. Full scorecard above.</p>
+        </article>
         <article class="mcard">
           <div class="top"><span class="series">ACC Asia Cup Rising Stars · Final</span><span class="tag">Result</span></div>
           <h3>Sri Lanka A beat Pakistan A</h3>
@@ -540,19 +1007,7 @@
           <div class="top"><span class="series">NZ v IND · 1st Test</span><span class="tag ghost">Drawn</span></div>
           <h3>First Test drawn in Wellington</h3>
           <p class="when">India piled up 720/9 in one innings in a high-scoring draw.</p>
-          <p class="res">Series level 0–0 — <em>Christchurch decides it</em>.</p>
-        </article>
-        <article class="mcard">
-          <div class="top"><span class="series">WBBL 2026-27 · Australia</span><span class="tag pink">Women · Live season</span></div>
-          <h3>WBBL reaches the knockouts</h3>
-          <p class="when">29 Oct – 5 Dec · 8 teams · Knockout rounds run 1–5 Dec</p>
-          <p class="res">Final on <em>Saturday 5 December</em> — see Fixtures for the run-in.</p>
-        </article>
-        <article class="mcard">
-          <div class="top"><span class="series">ILT20 2026 · Season 5</span><span class="tag blue">Franchise</span></div>
-          <h3>ILT20 group stage in full swing</h3>
-          <p class="when">21 Nov – 20 Dec · 6 franchises · Dubai, Abu Dhabi, Sharjah</p>
-          <p class="res">Final on <em>20 December in Dubai</em>.</p>
+          <p class="res">Both Tests drawn — the series finished level at <em>0–0</em>.</p>
         </article>
       </div>
     </div>
@@ -561,19 +1016,20 @@
   <!-- FIXTURES -->
   <section class="block" id="fixtures">
     <div class="wrap">
-      <div class="sec-head"><h2>Upcoming <span>Fixtures</span></h2><p>The next three weeks — internationals &amp; franchise, men &amp; women</p></div>
+      <div class="sec-head"><h2>Upcoming <span>Fixtures</span></h2><p>Coming up from 16 December 2026 — internationals &amp; franchise, men &amp; women</p></div>
       <div class="rule"></div>
       <div class="grid">
-        <article class="mcard"><div class="top"><span class="series">Tue 1 Dec</span><span class="tag blue">ILT20</span></div><h3>Gulf Giants vs Sharjah Warriorz</h3><p class="when">Sharjah Cricket Stadium · 8:00 PM IST</p><p class="countdown" data-start="2026-12-01T20:00:00+05:30">Starts in <b class="cd-time">—</b></p></article>
-        <article class="mcard"><div class="top"><span class="series">Wed 2 – Thu 3 Dec</span><span class="tag blue">ILT20</span></div><h3>ADKR vs Desert Vipers · Dubai Capitals vs MI Emirates</h3><p class="when">Abu Dhabi &amp; Dubai · 3:30 PM &amp; 8:00 PM IST</p><p class="countdown" data-start="2026-12-02T15:30:00+05:30">Starts in <b class="cd-time">—</b></p></article>
-        <article class="mcard"><div class="top"><span class="series">Thu 3 Dec</span><span class="tag pink">Women</span></div><h3>England A Women vs India A Women — 2nd T20</h3><p class="when">MCA Stadium, Pune · 6:00 PM IST</p><p class="countdown" data-start="2026-12-03T18:00:00+05:30">Starts in <b class="cd-time">—</b></p></article>
-        <article class="mcard"><div class="top"><span class="series">Fri 4 Dec</span><span class="tag">ODI</span></div><h3>South Africa vs Bangladesh — 2nd ODI</h3><p class="when">St George's Park, Gqeberha · 5:00 PM IST</p><p class="countdown" data-start="2026-12-04T17:00:00+05:30">Starts in <b class="cd-time">—</b></p></article>
-        <article class="mcard"><div class="top"><span class="series">Sat 5 Dec</span><span class="tag pink">Women · Final</span></div><h3>WBBL Final</h3><p class="when">Australia · The Women's Big Bash League season decider</p><p class="countdown" data-start="2026-12-05T14:00:00+05:30">Starts in <b class="cd-time">—</b></p></article>
-        <article class="mcard"><div class="top"><span class="series">9 Dec – 8 Jan</span><span class="tag">Tests</span></div><h3>New Zealand tour of Australia — Trans-Tasman Trophy</h3><p class="when">4 Tests: Perth (9–13 Dec) · Adelaide · Melbourne (26–30 Dec, Boxing Day) · Sydney (4–8 Jan)</p><p class="countdown" data-start="2026-12-09T08:00:00+05:30">Starts in <b class="cd-time">—</b></p></article>
-        <article class="mcard"><div class="top"><span class="series">9 – 30 Dec</span><span class="tag pink">Women</span></div><h3>India Women tour of South Africa</h3><p class="when">Full tour through the festive season — plus Bangladesh Women in New Zealand (10–23 Dec) and Australia Women in Sri Lanka (15–20 Dec)</p><p class="countdown" data-start="2026-12-09T13:30:00+05:30">Starts in <b class="cd-time">—</b></p></article>
-        <article class="mcard"><div class="top"><span class="series">13 – 27 Dec</span><span class="tag">ODI + T20I</span></div><h3>Sri Lanka tour of India</h3><p class="when">ODIs: Visakhapatnam 13 Dec · Bengaluru 16 Dec · Ahmedabad 19 Dec — then 3 T20Is from 22 Dec, Rajkot first</p><p class="countdown" data-start="2026-12-13T13:30:00+05:30">Starts in <b class="cd-time">—</b></p></article>
-        <article class="mcard"><div class="top"><span class="series">17 Dec – 7 Jan</span><span class="tag">Tests + ODI</span></div><h3>England tour of South Africa</h3><p class="when">3 WTC Tests &amp; 3 ODIs, including the Basil D'Oliveira Trophy</p><p class="countdown" data-start="2026-12-17T14:00:00+05:30">Starts in <b class="cd-time">—</b></p></article>
+        <article class="mcard"><div class="top"><span class="series">Wed 16 Dec</span><span class="tag">ODI</span></div><h3>India vs Sri Lanka — 2nd ODI</h3><p class="when">M. Chinnaswamy Stadium, Bengaluru · 2:00 PM IST · Sri Lanka lead 1–0</p><p class="countdown" data-start="2026-12-16T14:00:00+05:30">Starts in <b class="cd-time">—</b></p></article>
+        <article class="mcard"><div class="top"><span class="series">Wed 16 Dec</span><span class="tag pink">Women · ODI</span></div><h3>South Africa Women vs India Women — 1st ODI</h3><p class="when">Boland Park, Paarl · 1:30 PM IST</p><p class="countdown" data-start="2026-12-16T13:30:00+05:30">Starts in <b class="cd-time">—</b></p></article>
+        <article class="mcard"><div class="top"><span class="series">Wed 16 Dec</span><span class="tag blue">BBL</span></div><h3>Sydney Thunder vs Adelaide Strikers — BBL Match 3</h3><p class="when">Manuka Oval, Canberra · 1:45 PM IST</p><p class="countdown" data-start="2026-12-16T13:45:00+05:30">Starts in <b class="cd-time">—</b></p></article>
+        <article class="mcard"><div class="top"><span class="series">Wed 16 Dec</span><span class="tag blue">ILT20 · Qualifier 1</span></div><h3>Gulf Giants vs Abu Dhabi Knight Riders</h3><p class="when">Zayed Cricket Stadium, Abu Dhabi · 8:00 PM IST · Winner to the final</p><p class="countdown" data-start="2026-12-16T20:00:00+05:30">Starts in <b class="cd-time">—</b></p></article>
+        <article class="mcard"><div class="top"><span class="series">Thu 17 Dec</span><span class="tag">Test</span></div><h3>Australia vs New Zealand — 2nd Test</h3><p class="when">Adelaide Oval · Starts Thu 17 Dec, 6:00 AM IST · 1st Test drawn</p><p class="countdown" data-start="2026-12-17T06:00:00+05:30">Starts in <b class="cd-time">—</b></p></article>
+        <article class="mcard"><div class="top"><span class="series">17 – 20 Dec</span><span class="tag blue">ILT20 · Playoffs</span></div><h3>ILT20 Eliminator, Qualifier 2 &amp; Final</h3><p class="when">Eliminator 17 Dec · Qualifier 2 on 18 Dec · Final Sun 20 Dec, Dubai</p><p class="countdown" data-start="2026-12-17T20:00:00+05:30">Starts in <b class="cd-time">—</b></p></article>
+        <article class="mcard"><div class="top"><span class="series">Sat 19 Dec</span><span class="tag">ODI</span></div><h3>India vs Sri Lanka — 3rd ODI</h3><p class="when">Ahmedabad · The final match of the ODI series</p><p class="countdown" data-start="2026-12-19T14:00:00+05:30">Starts in <b class="cd-time">—</b></p></article>
+        <article class="mcard"><div class="top"><span class="series">27 Dec – 30 Jan</span><span class="tag blue">Super Smash</span></div><h3>Super Smash 2026–27</h3><p class="when">New Zealand · Opens 27 Dec · Grand Final 30 Jan 2027</p><p class="countdown" data-start="2026-12-27T06:00:00+05:30">Starts in <b class="cd-time">—</b></p></article>
+        <article class="mcard"><div class="top"><span class="series">14 Jan – 7 Feb</span><span class="tag pink">Women · WPL</span></div><h3>Women's Premier League 2027</h3><p class="when">Opens Royal Challengers Bengaluru vs Mumbai Indians, 14 Jan, Vadodara</p><p class="countdown" data-start="2027-01-14T19:30:00+05:30">Starts in <b class="cd-time">—</b></p></article>
       </div>
+      <p class="mini hidden" id="fixtureNoResults" style="margin-top:14px">No fixtures match your search. Try another team name, or clear the search above.</p>
     </div>
   </section>
 
@@ -583,9 +1039,9 @@
       <div class="sec-head"><h2>Leagues &amp; <span>Tournaments</span></h2><p>Every major competition on the calendar — franchise and ICC</p></div>
       <div class="rule"></div>
       <div class="grid">
-        <article class="league"><div class="badge" style="background:#123a1e;color:#8be06a">WBBL</div><div><span class="dates">29 OCT – 5 DEC 2026 · LIVE NOW</span><h3>Women's Big Bash League</h3><p>Australia · Women's T20 · 8 teams. The world's best women's franchise league, finishing with the 5 Dec final.</p></div></article>
-        <article class="league"><div class="badge" style="background:#3a2a10;color:#ffc53d">ILT20</div><div><span class="dates">21 NOV – 20 DEC 2026 · LIVE NOW</span><h3>International League T20</h3><p>UAE · Men's T20 · 6 franchises across Dubai, Abu Dhabi &amp; Sharjah. Final 20 Dec, Dubai.</p></div></article>
-        <article class="league"><div class="badge" style="background:#102c4d;color:#4cc3ff">BBL</div><div><span class="dates">12 DEC 2026 – 26 JAN 2027</span><h3>Big Bash League</h3><p>Australia · Men's T20 · 8 teams, 44 matches. Australia's flagship summer league.</p></div></article>
+        <article class="league"><div class="badge" style="background:#123a1e;color:#8be06a">WBBL</div><div><span class="dates">29 OCT – 5 DEC 2026 · FINISHED</span><h3>Women's Big Bash League</h3><p>Australia · Women's T20 · 8 teams. The world's best women's franchise league, finishing with the 5 Dec final.</p></div></article>
+        <article class="league"><div class="badge" style="background:#3a2a10;color:#ffc53d">ILT20</div><div><span class="dates">21 NOV – 20 DEC 2026 · PLAYOFFS</span><h3>International League T20</h3><p>UAE · Men's T20 · 6 franchises across Dubai, Abu Dhabi &amp; Sharjah. Final 20 Dec, Dubai.</p></div></article>
+        <article class="league"><div class="badge" style="background:#102c4d;color:#4cc3ff">BBL</div><div><span class="dates">12 DEC 2026 – 26 JAN 2027 · LIVE NOW</span><h3>Big Bash League</h3><p>Australia · Men's T20 · 8 teams, 44 matches. Australia's flagship summer league.</p></div></article>
         <article class="league"><div class="badge" style="background:#2d1240;color:#d9a7ff">SS</div><div><span class="dates">27 DEC 2026 – 30 JAN 2027</span><h3>Super Smash</h3><p>New Zealand · Men's &amp; Women's T20 double-headers — both competitions, same stage.</p></div></article>
         <article class="league"><div class="badge" style="background:#40142a;color:#ff8fb8">WPL</div><div><span class="dates">14 JAN – 7 FEB 2027</span><h3>Women's Premier League</h3><p>India · Women's T20 · 5 franchises. The richest women's league in the game.</p></div></article>
         <article class="league"><div class="badge" style="background:#123a1e;color:#8be06a">SA20</div><div><span class="dates">17 JAN – 21 FEB 2027</span><h3>SA20</h3><p>South Africa · Men's T20 · 6 city franchises, straight after the WPL window opens.</p></div></article>
@@ -639,6 +1095,7 @@
       <div class="rule"></div>
       <p><span class="asof">Stats as of early December 2026</span></p>
       <div class="pgrid" id="playerGrid"></div>
+      <p class="mini hidden" id="playerNoResults" style="margin-top:14px">No Star Players match your search. Try another name, or clear the search above.</p>
       <p class="mini" style="margin-top:12px">Player photos: ICC</p>
     </div>
   </section>
@@ -774,6 +1231,20 @@
 
       <h3 class="fx-h">Fan <span>Poll</span></h3>
       <div class="card" id="fxPoll"></div>
+    </div>
+  </section>
+
+  <!-- DAILY QUIZ — questions only from facts verified on this page -->
+  <section class="block" id="quiz">
+    <div class="wrap">
+      <div class="sec-head"><h2>Daily Cricket <span>Quiz</span></h2><p id="quizDate">Five questions a day, from the records on this page</p></div>
+      <div class="rule"></div>
+      <div class="card quiz-card">
+        <div id="quizBody"></div>
+        <noscript><p class="mini">Turn on JavaScript to play today&rsquo;s quiz.</p></noscript>
+        <p class="mini" id="quizBest" style="margin:14px 0 0"></p>
+        <p class="mini" style="margin:6px 0 0">Every question comes from the <a href="#leaders">Stats Leaders</a> lists and the <a href="#players">Star Players</a> profiles on this page.</p>
+      </div>
     </div>
   </section>
 
@@ -1054,6 +1525,12 @@ jobs:
 <footer>
   <div class="wrap">
     <p><b style="color:var(--ink)">CricSurge</b> — scores, commentary, results, fixtures, rankings and analysis for international &amp; franchise cricket, men's and women's.</p>
+    <nav class="foot-links" aria-label="About CricSurge">
+      <button type="button" data-info="about">About</button>
+      <button type="button" data-info="contact">Contact</button>
+      <button type="button" data-info="privacy">Privacy Policy</button>
+      <a class="btn wa" href="https://wa.me/?text=CricSurge%20%E2%80%94%20live%20cricket%20scores%2C%20results%2C%20fixtures%2C%20rankings%20and%20player%20stats%3A%20https%3A%2F%2Fcricsurge7.xo.je%2F" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg> Share on WhatsApp</a>
+    </nav>
     <p>Live scores at the top of this page update automatically via the free CricTimes widget. The spotlight and scorecard show the final Christchurch result (1 Dec 2026); everything else is the snapshot edition: data checked Mon 30 Nov 2026, 03:00 IST. Christchurch final: NZ 356 &amp; 307/5 dec, IND 246 &amp; 150/1 — match drawn, series 0–0. Rankings: ICC ratings updated 29 Nov 2026, top 5 per list. The ICC publishes women's rankings for ODI &amp; T20I only — there is no official women's Test ranking. Fixtures as listed by the sources below; times in IST.</p>
     <div class="srcs">
       <a href="https://sportstar.thehindu.com/cricket/india-vs-new-zealand-second-test-day-3-report-score-highlights-summary-analysis/article71757009.ece" target="_blank" rel="noopener">Sportstar — Day 3 report</a>
@@ -1072,6 +1549,34 @@ jobs:
     <p style="margin-top:10px">Photos: Pexels (Narendra Modi Stadium) · Indian Express archive (KL Rahul). Built for Abhineeth · CricSurge.</p>
   </div>
 </footer>
+
+<div class="info-modal" id="infoModal" hidden role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+  <div class="info-backdrop" data-info-close></div>
+  <div class="card info-panel">
+    <button class="info-close" id="infoClose" type="button" aria-label="Close">&times;</button>
+    <div class="info-page" data-page="about">
+      <h2 id="aboutTitle">About <span>CricSurge</span></h2>
+      <p>CricSurge is a free, fan-made cricket hub. It brings together live scores, results, fixtures, ICC rankings, star player stats and a Fantasy XI game — men's and women's cricket, internationals and franchise leagues, in one place.</p>
+      <p>There is no sign-up and nothing to pay. Pick a Fantasy XI, call the match winners, take the daily quiz, and follow the game.</p>
+    </div>
+    <div class="info-page hidden" data-page="contact">
+      <h2 id="contactTitle">Contact <span>us</span></h2>
+      <p>The way to reach CricSurge is on Instagram:</p>
+      <p><a href="https://www.instagram.com/cricsurge_7/" target="_blank" rel="noopener"><b>@cricsurge_7</b></a></p>
+      <p>Send a message there with feedback, corrections or ideas for the site.</p>
+    </div>
+    <div class="info-page hidden" data-page="privacy">
+      <h2 id="privacyTitle">Privacy <span>Policy</span></h2>
+      <ul>
+        <li><b>No sign-up, no accounts.</b> You do not need to give CricSurge your name, email or any personal details to use this site.</li>
+        <li><b>Your game stays in your browser.</b> Fantasy XI picks, prediction picks, points, your poll vote and your best quiz score are saved only in your own browser, on your own device. They are not sent to CricSurge, and clearing your browser data removes them.</li>
+        <li><b>Player photos are credited to ICC.</b> The Star Players headshots load from the ICC's image service.</li>
+        <li><b>Live scores come from a free feed.</b> The live-scores box is provided by CricTimes and loads from their site, so that box is served by them, not by CricSurge.</li>
+      </ul>
+      <p>That is the whole policy, in plain words: no accounts, your game saved on your device only, ICC-credited photos, and live scores from a free feed.</p>
+    </div>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -1187,12 +1692,13 @@ jobs:
   // Every 60 seconds the page fetches api/live.php — a small script on this
   // site's own server that returns the CricketData v1 cricScore feed as JSON.
   // The API key stays on the server; there is no key anywhere in this page.
-  // Live matches re-render the match cards and the commentary. The NZ v India
-  // spotlight card and scorecard follow the feed whenever the feed carries
+  // Live matches re-render the match cards and the commentary. The India v
+  // Sri Lanka spotlight card follows the feed whenever the feed carries
   // that match: live scores with a LIVE badge while it is live, the result
-  // with a DRAWN/RESULT badge once it is finished. If the feed has no entry
-  // for that match at all, the stored final result on the page stays as it
-  // is — a match is never shown as live without a live feed entry for it.
+  // with a RESULT badge once it is finished. If the feed has no entry for
+  // that match at all, the stored next-match card on the page stays as it
+  // is — a match is never shown as live without a live feed entry for it,
+  // and a finished match is never shown as live.
   // If the feed is missing or fails, the snapshot and the CricTimes widget
   // stay exactly as they are, and a banner says the scores may be old once
   // a feed that worked stops working.
@@ -1263,8 +1769,6 @@ jobs:
       part.innerHTML = 'Current partnership: <b>' + esc(pp.text || ((pp.batter1 || '') + ' & ' + (pp.batter2 || ''))) + '</b>' +
         (pp.runs != null ? ' — ' + esc(pp.runs) + ' runs' + (pp.balls != null ? ' off ' + esc(pp.balls) + ' balls' : '') + '.' : '');
     }
-    var spot = document.getElementById('spotStatus');
-    if (spot && sc.statusText) spot.textContent = sc.statusText;
   }
 
   function renderCommentary(lines){
@@ -1346,16 +1850,16 @@ jobs:
     });
   }
 
-  // ---- Spotlight match (NZ v India) <-> live feed ----
-  // The spotlight card and the scorecard result card are driven by the feed
-  // entry for this match whenever the feed carries it. With no feed entry,
-  // neither renderer runs and the stored final result stays on the page.
+  // ---- Spotlight match (India v Sri Lanka, 2nd ODI) <-> live feed ----
+  // The spotlight card is driven by the feed entry for this match whenever
+  // the feed carries it. With no feed entry, the stored next-match card
+  // stays on the page exactly as written.
   function isSpotlightMatch(m){
     var t1 = (m.team1 || '').toLowerCase(), t2 = (m.team2 || '').toLowerCase();
-    if ((t1 === 'new zealand' && t2 === 'india') || (t1 === 'india' && t2 === 'new zealand')) return true;
+    if ((t1 === 'india' && t2 === 'sri lanka') || (t1 === 'sri lanka' && t2 === 'india')) return true;
     var hay = ((m.title || '') + ' ' + (m.series || '')).toLowerCase();
-    if (/women|u19|under-19|india a|new zealand a/.test(hay)) return false;
-    return hay.indexOf('new zealand') > -1 && hay.indexOf('india') > -1;
+    if (/women|u19|under-19|india a|sri lanka a/.test(hay)) return false;
+    return hay.indexOf('india') > -1 && hay.indexOf('sri lanka') > -1;
   }
   function teamScore(m, name){
     if (!m.teamScores) return '';
@@ -1365,68 +1869,32 @@ jobs:
     }
     return '';
   }
-  function teamInnings(m, name){
-    if (!m.teamInnings) return [];
-    var keys = Object.keys(m.teamInnings);
-    for (var i = 0; i < keys.length; i++) {
-      if (keys[i].toLowerCase().indexOf(name) > -1) return m.teamInnings[keys[i]];
-    }
-    return [];
-  }
   function renderSpotlight(m){
     var badge = document.getElementById('spotBadge');
-    var nzEl = document.getElementById('spotNzScore');
-    var indEl = document.getElementById('spotIndScore');
+    var indEl = document.getElementById('spotTeam1Score');
+    var slEl = document.getElementById('spotTeam2Score');
     var statusEl = document.getElementById('spotStatus');
     var kv = document.getElementById('spotKv');
-    var nz = teamScore(m, 'new zealand'), ind = teamScore(m, 'india');
+    var countdown = document.getElementById('spotCountdown');
+    var ind = teamScore(m, 'india'), sl = teamScore(m, 'sri lanka');
     if (m.live) {
       if (badge) { badge.textContent = 'LIVE · In progress'; badge.className = 'tag red live-badge'; }
-      if (nzEl && nz) nzEl.textContent = nz;
       if (indEl && ind) indEl.textContent = ind;
+      if (slEl && sl) slEl.textContent = sl;
       if (statusEl && m.status) statusEl.textContent = m.status;
-      if (kv) kv.classList.add('hidden'); // final-result details don't belong on a live card
+      if (kv) kv.classList.add('hidden'); // pre-match details don't belong on a live card
+      if (countdown) countdown.classList.add('hidden');
     } else if (m.finished) {
-      var drawn = /draw/i.test(m.status || '');
-      if (badge) { badge.textContent = drawn ? 'MATCH DRAWN' : 'RESULT'; badge.className = 'tag'; }
-      if (nzEl && nz) nzEl.textContent = nz;
+      // A finished match is shown as a result, never as live.
+      if (badge) { badge.textContent = 'RESULT'; badge.className = 'tag'; }
       if (indEl && ind) indEl.textContent = ind;
+      if (slEl && sl) slEl.textContent = sl;
       if (statusEl && m.status) statusEl.textContent = m.status;
       if (kv) kv.classList.remove('hidden');
+      if (countdown) countdown.classList.add('hidden');
     }
     // Carried by the feed but not started / no score yet: leave the stored
-    // final result untouched rather than guess at a state.
-  }
-  function renderScorecardResult(m){
-    var badge = document.getElementById('scResultBadge');
-    var title = document.getElementById('scResultTitle');
-    var nzEl = document.getElementById('scResultNz');
-    var indEl = document.getElementById('scResultInd');
-    var statusEl = document.getElementById('scResultStatus');
-    var awards = document.getElementById('scAwards');
-    var nz2Title = document.getElementById('scNz2Title');
-    var nz2Sub = document.getElementById('scNz2Sub');
-    var nz = teamScore(m, 'new zealand'), ind = teamScore(m, 'india');
-    var nzInn = teamInnings(m, 'new zealand');
-    if (m.live) {
-      if (badge) { badge.textContent = 'LIVE · In progress'; badge.className = 'tag red live-badge'; }
-      if (title) title.textContent = 'Live now — latest from the feed';
-      if (nzEl && nz) nzEl.textContent = nz;
-      if (indEl && ind) indEl.textContent = ind;
-      if (statusEl && m.status) statusEl.textContent = m.status;
-      if (awards) awards.classList.add('hidden');
-      if (nz2Title && nzInn.length > 1) nz2Title.textContent = 'New Zealand — 2nd innings · ' + nzInn[1];
-      if (nz2Sub && m.status) nz2Sub.textContent = m.status;
-    } else if (m.finished) {
-      var drawn = /draw/i.test(m.status || '');
-      if (badge) { badge.textContent = drawn ? 'MATCH DRAWN' : 'RESULT'; badge.className = 'tag'; }
-      if (title) title.textContent = drawn ? 'Match drawn — series level 0–0' : 'Match result — latest from the feed';
-      if (nzEl && nz) nzEl.textContent = nz;
-      if (indEl && ind) indEl.textContent = ind;
-      if (statusEl && m.status) statusEl.textContent = m.status;
-      if (awards) awards.classList.remove('hidden');
-      if (nz2Title && nzInn.length > 1) nz2Title.textContent = 'New Zealand — 2nd innings · ' + nzInn[1];
-    }
+    // next-match card untouched rather than guess at a state.
   }
   function feedClock(data){
     var raw = data && (data.fetched_at || data.updatedAt);
@@ -1448,16 +1916,14 @@ jobs:
         all.forEach(function(m){ if (!spot && isSpotlightMatch(m)) spot = m; });
         if (spot && (spot.live || spot.finished)) {
           // The feed carries the spotlight match, so it owns the spotlight
-          // card and the scorecard result: live scores + LIVE badge while
-          // live, the result + DRAWN/RESULT badge once finished.
+          // card: live scores + LIVE badge while live, the result + RESULT
+          // badge once finished.
           renderSpotlight(spot);
-          renderScorecardResult(spot);
           usedFeed = true;
         }
         var live = all.filter(function(m){ return m.live; });
         if (live.length) {
           renderMatches(live);
-          if (!spot) renderScorecard({ statusText: live[0].status || '' });
           renderCommentary(feedCommentary(live));
           usedFeed = true;
         }
@@ -1470,6 +1936,7 @@ jobs:
         renderScorecard((data && (data.scorecard || data.spotlight)) || null);
         if (data && data.commentary) renderCommentary(data.commentary);
       }
+      window.dispatchEvent(new Event('cricsurge:feed-ok'));
       if (banner) banner.classList.add('hidden');
       if (updatedTime) updatedTime.textContent = feedClock(data);
     }).catch(function(){
@@ -1477,6 +1944,7 @@ jobs:
       // The banner is only for a feed that worked and then failed; while no
       // feed file exists yet, the snapshot + widget fallback is the normal state.
       if (banner && hadSuccess) banner.classList.remove('hidden');
+      window.dispatchEvent(new Event('cricsurge:feed-error'));
     });
   }
   fetchLive();
@@ -1705,7 +2173,7 @@ jobs:
   }
   var back = document.getElementById('profileBack');
   if (back) back.addEventListener('click', closeProfile);
-  document.querySelectorAll('header.site nav a').forEach(function(a){
+  document.querySelectorAll('header.site nav a, .mobile-nav a').forEach(function(a){
     a.addEventListener('click', function(){
       if (view && !view.classList.contains('hidden')) closeProfile();
     });
@@ -1756,16 +2224,17 @@ jobs:
   var MATCHES = [
     { id:'ggdv',  title:'Gulf Giants vs Desert Vipers', meta:'ILT20 2026 · Dubai International Stadium', options:['Gulf Giants','Desert Vipers'], result:'Gulf Giants' },
     { id:'slapak',title:'Sri Lanka A vs Pakistan A', meta:'ACC Asia Cup Rising Stars · Final · West End Park, Doha', options:['Sri Lanka A','Pakistan A'], result:'Sri Lanka A' },
-    { id:'ggsw',  title:'Gulf Giants vs Sharjah Warriorz', meta:'ILT20 · Sharjah Cricket Stadium · Tue 1 Dec, 8:00 PM IST', options:['Gulf Giants','Sharjah Warriorz'], result:null },
-    { id:'engind',title:'England A Women vs India A Women — 2nd T20', meta:'MCA Stadium, Pune · Thu 3 Dec, 6:00 PM IST', options:['England A Women','India A Women'], result:null },
-    { id:'saban', title:'South Africa vs Bangladesh — 2nd ODI', meta:'St George\u2019s Park, Gqeberha · Fri 4 Dec, 5:00 PM IST', options:['South Africa','Bangladesh'], result:null },
-    { id:'ausnz', title:'Australia vs New Zealand — 1st Test', meta:'Perth · 9–13 Dec · Trans-Tasman Trophy', options:['Australia','New Zealand','Draw'], result:null },
-    { id:'indsl', title:'India vs Sri Lanka — 1st ODI', meta:'Visakhapatnam · Sun 13 Dec · Sri Lanka tour of India', options:['India','Sri Lanka'], result:null }
+    { id:'ausnz', title:'Australia vs New Zealand — 1st Test', meta:'Perth · 9–13 Dec · Trans-Tasman Trophy · Match drawn', options:['Australia','New Zealand','Draw'], result:'Draw' },
+    { id:'indsl', title:'India vs Sri Lanka — 1st ODI', meta:'Visakhapatnam · Sun 13 Dec · Sri Lanka won by 6 wickets', options:['India','Sri Lanka'], result:'Sri Lanka' },
+    { id:'indsl2',title:'India vs Sri Lanka — 2nd ODI', meta:'M. Chinnaswamy Stadium, Bengaluru · Wed 16 Dec, 2:00 PM IST · Sri Lanka lead 1–0', options:['India','Sri Lanka'], result:null },
+    { id:'sawindw',title:'South Africa Women vs India Women — 1st ODI', meta:'Boland Park, Paarl · Wed 16 Dec, 1:30 PM IST', options:['South Africa Women','India Women'], result:null },
+    { id:'ggadkr',title:'Gulf Giants vs Abu Dhabi Knight Riders — ILT20 Qualifier 1', meta:'Zayed Cricket Stadium, Abu Dhabi · Wed 16 Dec, 8:00 PM IST', options:['Gulf Giants','Abu Dhabi Knight Riders'], result:null },
+    { id:'ausnz2',title:'Australia vs New Zealand — 2nd Test', meta:'Adelaide Oval · Starts Thu 17 Dec, 6:00 AM IST', options:['Australia','New Zealand','Draw'], result:null }
   ];
 
   var POLL = {
-    q:'Who wins the Trans-Tasman opener — Australia vs New Zealand, 1st Test in Perth (starts 9 Dec)?',
-    options:['Australia','New Zealand','Draw']
+    q:'Who wins the 2nd ODI — India vs Sri Lanka in Bengaluru on Wed 16 Dec? Sri Lanka lead the series 1–0.',
+    options:['India','Sri Lanka']
   };
 
   var KEY = 'cricsurgeFantasyV1';
@@ -1778,7 +2247,7 @@ jobs:
         if (Array.isArray(saved.picks)) state.picks = saved.picks.filter(function(id){ return !!BY_ID[id]; });
         if (Array.isArray(saved.teams)) state.teams = saved.teams.filter(function(t){ return t && Array.isArray(t.ids); });
         if (saved.preds && typeof saved.preds === 'object') state.preds = saved.preds;
-        if (typeof saved.poll === 'string') state.poll = saved.poll;
+        if (typeof saved.poll === 'string' && POLL.options.indexOf(saved.poll) > -1) state.poll = saved.poll;
       }
     }
   } catch(e) { /* storage blocked — play from memory for this visit */ }
@@ -2036,6 +2505,312 @@ jobs:
   }
 
   renderAll();
+})();
+</script>
+<script>
+(function(){
+  // ---- Upgrades: live states, search, quiz, share, info pages, mobile nav ----
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  // Mobile nav: mark the tapped section
+  var mobileLinks = document.querySelectorAll('.mobile-nav a');
+  mobileLinks.forEach(function(a){
+    a.addEventListener('click', function(){
+      mobileLinks.forEach(function(x){ x.classList.remove('active'); x.removeAttribute('aria-current'); });
+      a.classList.add('active'); a.setAttribute('aria-current','true');
+    });
+  });
+
+  // Live Scores loading / error states.
+  // The skeleton covers the box until the CricTimes widget loads or the
+  // site's own feed answers. If neither comes through, an error panel with
+  // a working Retry button replaces it. The 60-second refresh in the live
+  // engine above is untouched.
+  var skeleton = document.getElementById('liveSkeleton');
+  var liveError = document.getElementById('liveError');
+  var frame = document.getElementById('liveWidget');
+  var statusText = document.getElementById('feedStatusText');
+  var feedTime = document.getElementById('feedTime');
+  var widgetLoaded = !!(frame && frame.dataset && frame.dataset.loaded === '1');
+  var apiOk = false;
+  var apiFailed = false;
+  var timers = [];
+  function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+  function setStatus(text, showTime){
+    if (statusText) statusText.textContent = text;
+    if (feedTime) feedTime.style.display = showTime ? '' : 'none';
+  }
+  function hideSkeleton(){ if (skeleton) skeleton.classList.add('hidden'); }
+  function showLiveError(){
+    if (liveError) liveError.classList.remove('hidden');
+    var stale = document.getElementById('staleBanner');
+    if (stale) stale.classList.add('hidden'); // this panel says the same, with Retry
+    if (widgetLoaded) {
+      setStatus('Live feed check failed — the scores box below may still update. Tap Retry to try the feed again.', false);
+    } else {
+      setStatus('Live feed couldn’t load — tap Retry below.', false);
+    }
+  }
+  function scheduleSkeletonTimeout(){
+    clearTimers();
+    timers.push(setTimeout(function(){
+      hideSkeleton();
+      if (!apiOk && !widgetLoaded) { apiFailed = true; showLiveError(); }
+    }, 9000));
+  }
+  function onWidgetOk(){
+    widgetLoaded = true;
+    hideSkeleton();
+    if (apiOk) {
+      if (liveError) liveError.classList.add('hidden');
+      setStatus('Feed connected — scores refresh automatically inside the box. Last checked', true);
+    } else if (apiFailed) {
+      showLiveError();
+    } else {
+      setStatus('Feed connected — scores refresh automatically inside the box. Last checked', true);
+    }
+  }
+  function onFeedOk(){
+    apiOk = true; apiFailed = false;
+    if (liveError) liveError.classList.add('hidden');
+    setStatus('Feed connected — scores refresh automatically inside the box. Last checked', true);
+  }
+  function onFeedError(){
+    apiFailed = true; apiOk = false;
+    if (widgetLoaded) hideSkeleton();
+    showLiveError();
+  }
+  if (widgetLoaded) { onWidgetOk(); } else { scheduleSkeletonTimeout(); }
+  window.addEventListener('cricsurge:widget-ok', onWidgetOk);
+  window.addEventListener('cricsurge:feed-ok', onFeedOk);
+  window.addEventListener('cricsurge:feed-error', onFeedError);
+  var retryBtn = document.getElementById('liveRetry');
+  if (retryBtn) {
+    retryBtn.addEventListener('click', function(){
+      widgetLoaded = false; apiOk = false; apiFailed = false;
+      if (frame && frame.dataset) delete frame.dataset.loaded;
+      if (liveError) liveError.classList.add('hidden');
+      if (skeleton) skeleton.classList.remove('hidden');
+      setStatus('Reconnecting to the live feed…', false);
+      scheduleSkeletonTimeout();
+      var refresh = document.getElementById('refreshFeed');
+      if (refresh) refresh.click(); // reloads the widget and re-checks the feed
+    });
+  }
+
+  // WhatsApp: share the current spotlight result, read fresh at tap time so
+  // it always matches what is on screen (including after a live update).
+  var waSpot = document.getElementById('waSpotlight');
+  if (waSpot) {
+    waSpot.addEventListener('click', function(){
+      function textOf(id){ var el = document.getElementById(id); return el ? el.textContent.replace(/\s+/g,' ').trim() : ''; }
+      var titleEl = document.querySelector('#live .match-title');
+      var parts = [];
+      if (titleEl) parts.push(titleEl.textContent.replace(/\s+/g,' ').trim() + ': ' + textOf('spotBadge') + '.');
+      parts.push('India ' + textOf('spotTeam1Score') + ' · Sri Lanka ' + textOf('spotTeam2Score') + '.');
+      if (textOf('spotStatus')) parts.push(textOf('spotStatus'));
+      parts.push('Via CricSurge: https://cricsurge7.xo.je/');
+      waSpot.href = 'https://wa.me/?text=' + encodeURIComponent(parts.join(' '));
+    });
+  }
+
+  // Search: filters Star Players by name and fixtures by team name.
+  var searchInput = document.getElementById('siteSearch');
+  var searchClear = document.getElementById('searchClear');
+  var searchSummary = document.getElementById('searchSummary');
+  function filterCards(selector, q){
+    var shown = 0;
+    document.querySelectorAll(selector).forEach(function(card){
+      var h = card.querySelector('h3');
+      var name = h ? h.textContent.toLowerCase() : '';
+      var match = !q || name.indexOf(q) > -1;
+      card.classList.toggle('hidden', !match);
+      if (match) shown++;
+    });
+    return shown;
+  }
+  function runSearch(){
+    var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+    var players = filterCards('#playerGrid .pcard', q);
+    var fixtures = filterCards('#fixtures .mcard', q);
+    var pNone = document.getElementById('playerNoResults');
+    var fNone = document.getElementById('fixtureNoResults');
+    if (pNone) pNone.classList.toggle('hidden', !(q && players === 0));
+    if (fNone) fNone.classList.toggle('hidden', !(q && fixtures === 0));
+    if (searchClear) searchClear.classList.toggle('hidden', !q);
+    if (searchSummary) {
+      searchSummary.textContent = q
+        ? players + (players === 1 ? ' player' : ' players') + ' and ' + fixtures + (fixtures === 1 ? ' fixture' : ' fixtures') + ' match “' + searchInput.value.trim() + '” — see Star Players and Fixtures below.'
+        : 'Type a player name or a team — Star Players and Fixtures filter as you type.';
+    }
+  }
+  if (searchInput) searchInput.addEventListener('input', runSearch);
+  if (searchClear) searchClear.addEventListener('click', function(){
+    if (searchInput) { searchInput.value = ''; runSearch(); searchInput.focus(); }
+  });
+
+  // Daily quiz. Every question and answer is taken only from facts already
+  // verified on this page: the Stats Leaders lists and the 12 Star Players'
+  // career stats. Five questions are picked by the date, so the quiz is the
+  // same all day and changes tomorrow. Best score is saved in this browser.
+  var QUIZ_POOL = [
+    { q:'Who has scored the most Test runs of all time?', opts:['Sachin Tendulkar','Joe Root','Ricky Ponting','Rahul Dravid'], a:0,
+      why:'Sachin Tendulkar leads the Stats Leaders list with 15,921 Test runs in 200 matches.' },
+    { q:'Who holds the record for the most ODI hundreds?', opts:['Virat Kohli','Sachin Tendulkar','Rohit Sharma','Joe Root'], a:0,
+      why:'Virat Kohli has a record 55 ODI hundreds — more than anyone in one-day international history.' },
+    { q:'Who has taken the most Test wickets of all time?', opts:['Shane Warne','James Anderson','Muttiah Muralitharan','Anil Kumble'], a:2,
+      why:'Muttiah Muralitharan leads the list with 800 Test wickets in 133 matches.' },
+    { q:'Rashid Khan was the first bowler to reach how many T20I wickets?', opts:['164','171','200','165'], a:2,
+      why:'Rashid Khan became the first bowler to 200 T20I wickets, on 29 Oct 2026.' },
+    { q:'What is Rohit Sharma’s highest ODI score?', opts:['183','223*','264','184*'], a:2,
+      why:'Rohit Sharma’s 264 is the highest ODI score ever made — he is the only batter with three ODI double-hundreds.' },
+    { q:'How many ODI wickets has Ellyse Perry taken?', opts:['88','131','167','39'], a:2,
+      why:'Ellyse Perry’s profile lists 167 ODI wickets, alongside 4,691 ODI runs.' },
+    { q:'Who is second on the all-time Test runs list?', opts:['Ricky Ponting','Joe Root','Jacques Kallis','Rahul Dravid'], a:1,
+      why:'Joe Root is second with 14,278 Test runs — only Sachin Tendulkar (15,921) is ahead of him.' },
+    { q:'Who has scored the most T20I runs of all time?', opts:['Jos Buttler','Rohit Sharma','Virat Kohli','Babar Azam'], a:3,
+      why:'Babar Azam leads the T20I runs list with 4,596 runs in 145 matches.' },
+    { q:'Shubman Gill was the fastest to 2,000 ODI runs — in how many innings?', opts:['38','50','71','73'], a:0,
+      why:'Shubman Gill reached 2,000 ODI runs in 38 innings, the fastest ever.' },
+    { q:'How many ODI runs has Smriti Mandhana scored?', opts:['4,354','5,443','5,695','4,691'], a:1,
+      why:'Smriti Mandhana’s profile lists 5,443 ODI runs in 123 matches.' }
+  ];
+  var QUIZ_KEY = 'cricsurgeQuizBestV1';
+  var quizBody = document.getElementById('quizBody');
+  var quizBestEl = document.getElementById('quizBest');
+  var today = new Date();
+  var dateKey = today.getFullYear() + '-' + (today.getMonth() + 1) + '-' + today.getDate();
+  var seed = 0;
+  for (var i = 0; i < dateKey.length; i++) seed = (seed * 31 + dateKey.charCodeAt(i)) >>> 0;
+  function rng(){ seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
+  var todaysQuiz = QUIZ_POOL.slice();
+  for (var j = todaysQuiz.length - 1; j > 0; j--) {
+    var k = Math.floor(rng() * (j + 1));
+    var tmp = todaysQuiz[j]; todaysQuiz[j] = todaysQuiz[k]; todaysQuiz[k] = tmp;
+  }
+  todaysQuiz = todaysQuiz.slice(0, 5);
+  var quizDateEl = document.getElementById('quizDate');
+  if (quizDateEl) {
+    quizDateEl.textContent = 'Five questions for ' +
+      today.toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long', year:'numeric' }) +
+      ' — from the records on this page';
+  }
+  function bestScore(){
+    try { var v = parseInt(localStorage.getItem(QUIZ_KEY), 10); return isNaN(v) ? null : v; }
+    catch(e) { return null; }
+  }
+  function showBest(){
+    if (!quizBestEl) return;
+    var b = bestScore();
+    quizBestEl.innerHTML = b == null
+      ? 'No score yet — your best score will be saved in this browser.'
+      : 'Your best score: <b style="color:var(--lime)">' + b + ' / 5</b> — saved in this browser.';
+  }
+  var qIndex = 0, qScore = 0;
+  function renderQuizStart(){
+    if (!quizBody) return;
+    quizBody.innerHTML =
+      '<p class="quiz-q">How well do you know the record books?</p>' +
+      '<p class="mini" style="margin:0 0 16px">Five questions from the all-time leader lists and the Star Players’ career stats on this page. Tap an answer to see if you are right.</p>' +
+      '<button class="btn lime" id="quizStart" type="button">Start today’s quiz</button>';
+    var start = document.getElementById('quizStart');
+    if (start) start.addEventListener('click', function(){ qIndex = 0; qScore = 0; renderQuestion(); });
+    showBest();
+  }
+  function renderQuestion(){
+    if (!quizBody) return;
+    var item = todaysQuiz[qIndex];
+    quizBody.innerHTML =
+      '<div class="quiz-meta"><span>Question <b>' + (qIndex + 1) + ' / 5</b></span><span>Score <b id="quizScoreNow">' + qScore + '</b></span></div>' +
+      '<div class="quiz-progress" aria-hidden="true"><i style="width:' + (qIndex / 5 * 100) + '%"></i></div>' +
+      '<p class="quiz-q">' + esc(item.q) + '</p>' +
+      '<div class="quiz-opts">' + item.opts.map(function(o, idx){
+        return '<button type="button" class="quiz-opt" data-opt="' + idx + '">' + esc(o) + '</button>';
+      }).join('') + '</div>' +
+      '<div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>';
+    quizBody.querySelectorAll('.quiz-opt').forEach(function(btn){
+      btn.addEventListener('click', function(){ answerQuestion(item, parseInt(btn.getAttribute('data-opt'), 10)); });
+    });
+  }
+  function answerQuestion(item, picked){
+    var correct = picked === item.a;
+    if (correct) qScore++;
+    quizBody.querySelectorAll('.quiz-opt').forEach(function(btn){
+      var idx = parseInt(btn.getAttribute('data-opt'), 10);
+      btn.disabled = true;
+      if (idx === item.a) btn.classList.add('correct');
+      else if (idx === picked) btn.classList.add('wrong');
+    });
+    var scoreNow = document.getElementById('quizScoreNow');
+    if (scoreNow) scoreNow.textContent = qScore;
+    var bar = quizBody.querySelector('.quiz-progress i');
+    if (bar) bar.style.width = ((qIndex + 1) / 5 * 100) + '%';
+    var fb = document.getElementById('quizFeedback');
+    if (fb) {
+      fb.innerHTML =
+        '<div class="status">' + (correct ? '✓ Correct! ' : '✗ Not quite — the answer is ' + esc(item.opts[item.a]) + '. ') + esc(item.why) + '</div>' +
+        '<div class="share-row"><button class="btn lime" id="quizNext" type="button">' +
+        (qIndex === 4 ? 'See my score' : 'Next question') + '</button></div>';
+      var next = document.getElementById('quizNext');
+      if (next) next.addEventListener('click', function(){
+        qIndex++;
+        if (qIndex < 5) renderQuestion(); else renderQuizEnd();
+      });
+      if (next) next.focus();
+    }
+  }
+  function renderQuizEnd(){
+    if (!quizBody) return;
+    var b = bestScore();
+    var isBest = b == null || qScore > b;
+    if (isBest) { try { localStorage.setItem(QUIZ_KEY, String(qScore)); } catch(e) {} }
+    var msg = qScore === 5 ? 'Perfect — you know the record books cold.'
+      : qScore >= 3 ? 'Strong innings. The leader lists below have the ones you missed.'
+      : 'Tough day at the crease — check the Stats Leaders and Star Players, then try again.';
+    quizBody.innerHTML =
+      '<div class="quiz-meta"><span>Today’s quiz</span><span>Final score</span></div>' +
+      '<p class="quiz-score">' + qScore + ' / 5</p>' +
+      '<p class="mini" style="margin:0 0 6px">' + msg + '</p>' +
+      '<p class="mini" style="margin:0 0 16px">' + (isBest ? 'That is your best score yet — saved in this browser.' : 'Your best score is ' + b + ' / 5, saved in this browser.') + ' A new set of five questions arrives tomorrow.</p>' +
+      '<button class="btn lime" id="quizAgain" type="button">Play again</button>';
+    var again = document.getElementById('quizAgain');
+    if (again) again.addEventListener('click', function(){ qIndex = 0; qScore = 0; renderQuestion(); });
+    showBest();
+  }
+  renderQuizStart();
+
+  // Footer info pages: About / Contact / Privacy Policy modal
+  var modal = document.getElementById('infoModal');
+  var lastFocus = null;
+  function openInfo(name){
+    if (!modal) return;
+    modal.querySelectorAll('.info-page').forEach(function(page){
+      page.classList.toggle('hidden', page.getAttribute('data-page') !== name);
+    });
+    modal.setAttribute('aria-labelledby', name + 'Title');
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    var close = document.getElementById('infoClose');
+    if (close) close.focus();
+  }
+  function closeInfo(){
+    if (!modal) return;
+    modal.hidden = true;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('[data-info]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openInfo(btn.getAttribute('data-info')); });
+  });
+  var infoClose = document.getElementById('infoClose');
+  if (infoClose) infoClose.addEventListener('click', closeInfo);
+  if (modal) {
+    modal.querySelectorAll('[data-info-close]').forEach(function(el){
+      el.addEventListener('click', closeInfo);
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && modal && !modal.hidden) closeInfo();
+  });
 })();
 </script>
 </body>

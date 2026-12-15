@@ -5,6 +5,20 @@ The website and the repo are updated together, so this file records both.
 
 ## 15 December 2026
 
+- Big site upgrade deployed live: Cricket News section (8 verified
+  headlines with sources and dates), Tournament Centre with BBL 2026–27
+  and ILT20 2026 points tables, Match of the Day / Player of the Day /
+  On This Day, and the homepage spotlight fixed to show the current big
+  match (India vs Sri Lanka 2nd ODI) instead of the drawn 1 December
+  Test, which moved into the results.
+- Daily cricket quiz, player/fixture search, sticky mobile navigation,
+  About/Contact/Privacy footer pages, favicon, SEO and social-sharing
+  tags, WhatsApp share buttons, live-feed loading/error states, and a
+  clean-design pass (fewer borders, soft panels, more spacing).
+- `sitemap.xml` and `robots.txt` added for Google, on the live site and
+  in this repo.
+- Repo synced with today's live version in the same commit, following the
+  website-and-repo-together rule below.
 - Repo synced to the current live site: `index.html` now matches the version
   deployed on 10 December (ICC headshots + fantasy game). The repo had been
   on the 3 December version since the 7 December push.
