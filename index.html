@@ -146,6 +146,17 @@
   .note{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;color:var(--muted);font-size:.95rem}
   .note b{color:var(--ink)}
 
+
+  /* women's all-time leaders */
+  .leader-jump{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 22px}
+  .leader-sub{scroll-margin-top:96px;margin-top:34px}
+  .leader-sub:first-of-type{margin-top:0}
+  .rcard .src-line{margin:12px 0 0;font-size:.82rem;color:var(--faint)}
+  .rcard .src-line a{color:var(--muted);overflow-wrap:anywhere}
+  .rcard .card-note{margin:12px 0 0;font-size:.88rem;color:var(--muted)}
+  .rcard .card-note b{color:var(--ink)}
+  .women-leaders-note{margin:0 0 18px}
+
   /* leagues */
   .league{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
   .league .badge{flex:0 0 54px;height:54px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:.95rem;text-align:center;line-height:1.05;padding:4px}
@@ -1103,10 +1114,15 @@
   <!-- STATS LEADERS -->
   <section class="block" id="leaders">
     <div class="wrap">
-      <div class="sec-head"><h2>Stats <span>Leaders</span></h2><p>All-time top 5s · Men's international cricket</p></div>
+      <div class="sec-head"><h2>Stats <span>Leaders</span></h2><p>All-time leaders · Men's top 5s &amp; women's top 10s · Women's lists as of 15 December 2026</p></div>
       <div class="rule"></div>
-      <p class="mini" style="margin-bottom:14px">These leader lists are <b>men's international cricket</b>. Women's all-time leader lists are not shown — they were not covered in the research behind this page, so nothing here is guessed.</p>
-      <div class="rank-grid">
+      <p class="mini" style="margin-bottom:14px">The men's all-time top 5s first, then the <b>women's all-time top 10s</b> — ODI, T20I and Test runs and wickets, plus ODI centuries — researched 15 December 2026 with sources on every card.</p>
+      <div class="leader-jump">
+        <a class="btn" href="#men-leaders">Men's leaders</a>
+        <a class="btn lime" href="#women-leaders">Women's leaders</a>
+      </div>
+      <div class="sec-head leader-sub" id="men-leaders"><h2 style="font-size:1.5rem">Men's <span>all-time leaders</span></h2><p>All-time top 5s · Men's international cricket</p></div>
+      <div class="rank-grid" style="margin-top:14px">
         <div class="rcard"><h3>Most Test runs <span>· as of 13 Nov 2026</span></h3>
           <div class="rrow"><span class="no">1</span><span class="nm">Sachin Tendulkar<small>India · 200 matches</small></span><span class="rt">15,921</span></div>
           <div class="rrow"><span class="no">2</span><span class="nm">Joe Root<small>England · 169 matches</small></span><span class="rt">14,278</span></div>
@@ -1165,6 +1181,110 @@
           <p style="margin:12px 0 0"><span class="asof">Stats as of early December 2026</span></p>
         </div>
       </div>
+
+      <div class="sec-head leader-sub" id="women-leaders"><h2 style="font-size:1.5rem">Women's <span>all-time leaders</span></h2><p>Career totals in women's internationals · Top 10s · As of 15 December 2026</p></div>
+      <div class="note women-leaders-note"><b>These lists are live this month.</b> India Women are touring South Africa right now — the one-off Test (9–12 Dec) is drawn, with ODIs on 16, 19 and 22 Dec and T20Is on 26, 29 and 30 Dec. Active players here — Smriti Mandhana, Laura Wolvaardt, Harmanpreet Kaur, Deepti Sharma and Shafali Verma — will add to their ODI and T20I totals during 16–30 Dec, so ranks and totals can move within days; the lists are due a refresh after 30 Dec 2026. The December Test postdates the Test sources below: it does not affect the top of the Test lists, whose leaders retired decades ago, though active India and South Africa players' Test totals lower down will have changed slightly.</div>
+      <div class="rank-grid">
+        <div class="rcard women"><h3>Most women's ODI runs <span>· runs · as of 15 Dec 2026</span></h3>
+          <div class="rrow"><span class="no">1</span><span class="nm">Mithali Raj<small>India · 232 matches</small></span><span class="rt">7,805</span></div>
+          <div class="rrow"><span class="no">2</span><span class="nm">Stafanie Taylor<small>West Indies · 182 matches</small></span><span class="rt">6,396</span></div>
+          <div class="rrow"><span class="no">3</span><span class="nm">Charlotte Edwards<small>England · 191 matches</small></span><span class="rt">5,992</span></div>
+          <div class="rrow"><span class="no">4</span><span class="nm">Suzie Bates<small>New Zealand · 184 matches</small></span><span class="rt">5,982</span></div>
+          <div class="rrow"><span class="no">5</span><span class="nm">Laura Wolvaardt<small>South Africa · 128 matches</small></span><span class="rt">5,695</span></div>
+          <div class="rrow"><span class="no">6</span><span class="nm">Smriti Mandhana<small>India · 123 matches</small></span><span class="rt">5,443</span></div>
+          <div class="rrow"><span class="no">7</span><span class="nm">Belinda Clark<small>Australia · 118 matches</small></span><span class="rt">4,844</span></div>
+          <div class="rrow"><span class="no">8</span><span class="nm">Karen Rolton<small>Australia · 141 matches</small></span><span class="rt">4,814</span></div>
+          <div class="rrow"><span class="no">9</span><span class="nm">Tammy Beaumont<small>England · 140 matches</small></span><span class="rt">4,738</span></div>
+          <div class="rrow"><span class="no">10</span><span class="nm">Ellyse Perry<small>Australia · 171 matches</small></span><span class="rt">4,691</span></div>
+          <p class="card-note">One source disagrees by two runs: ESPNcricinfo lists Stafanie Taylor on <b>6,396</b>; an ACS-based list (14 Nov 2026) has 6,398. This page uses the ESPNcricinfo figure. Suzie Bates retired after the 2026 T20 World Cup, so her 5,982 is final. Laura Wolvaardt (287 behind Bates) and Smriti Mandhana (252 behind Wolvaardt) are active and play each other on 16–22 Dec 2026.</p>
+          <p class="src-line">Source: <a href="https://www.cricinfo.com/ci/content/records/284264.html" target="_blank" rel="noopener">ESPNcricinfo records (crawled 12 Nov 2026), cross-checked with Guinness World Records</a></p>
+        </div>
+        <div class="rcard women"><h3>Most women's ODI wickets <span>· wickets · as of 15 Dec 2026</span></h3>
+          <div class="rrow"><span class="no">1</span><span class="nm">Jhulan Goswami<small>India · 204 matches</small></span><span class="rt">255</span></div>
+          <div class="rrow"><span class="no">2</span><span class="nm">Shabnim Ismail<small>South Africa · 127 matches</small></span><span class="rt">191</span></div>
+          <div class="rrow"><span class="no">3</span><span class="nm">Marizanne Kapp<small>South Africa · 162 matches</small></span><span class="rt">181</span></div>
+          <div class="rrow"><span class="no">4</span><span class="nm">Cathryn Fitzpatrick<small>Australia · 109 matches</small></span><span class="rt">180</span></div>
+          <div class="rrow"><span class="no">4=</span><span class="nm">Anisa Mohammed<small>West Indies · 141 matches</small></span><span class="rt">180</span></div>
+          <div class="rrow"><span class="no">6</span><span class="nm">Deepti Sharma<small>India · 127 matches</small></span><span class="rt">171</span></div>
+          <div class="rrow"><span class="no">7</span><span class="nm">Katherine Sciver-Brunt<small>England · 141 matches</small></span><span class="rt">170</span></div>
+          <div class="rrow"><span class="no">8</span><span class="nm">Ellyse Perry<small>Australia · 171 matches</small></span><span class="rt">167</span></div>
+          <div class="rrow"><span class="no">9</span><span class="nm">Megan Schutt<small>Australia · 114 matches</small></span><span class="rt">158</span></div>
+          <div class="rrow"><span class="no">10</span><span class="nm">Stafanie Taylor<small>West Indies · 182 matches</small></span><span class="rt">157</span></div>
+          <p class="card-note">Deepti Sharma is active on the current South Africa tour and needs 10 wickets to pass Fitzpatrick and Mohammed into 4th. Marizanne Kapp's span is shown as ending in 2025 in the sources, so she is treated as inactive unless she plays the December ODIs.</p>
+          <p class="src-line">Source: <a href="https://www.cricinfo.com/ci/content/records/283976.html" target="_blank" rel="noopener">ESPNcricinfo records (crawled 12 Nov 2026), cross-checked with Guinness World Records</a></p>
+        </div>
+        <div class="rcard women"><h3>Most women's T20I runs <span>· runs · as of 15 Dec 2026</span></h3>
+          <div class="rrow"><span class="no">1</span><span class="nm">Smriti Mandhana<small>India · 182 matches</small></span><span class="rt">4,923</span></div>
+          <div class="rrow"><span class="no">2</span><span class="nm">Suzie Bates<small>New Zealand · 186 matches</small></span><span class="rt">4,758</span></div>
+          <div class="rrow"><span class="no">3</span><span class="nm">Harmanpreet Kaur<small>India · 213 matches</small></span><span class="rt">4,438</span></div>
+          <div class="rrow"><span class="no">4</span><span class="nm">Chamari Athapaththu<small>Sri Lanka · 173 matches</small></span><span class="rt">4,311</span></div>
+          <div class="rrow"><span class="no">5</span><span class="nm">Beth Mooney<small>Australia · 128 matches</small></span><span class="rt">3,860</span></div>
+          <div class="rrow"><span class="no">6</span><span class="nm">Sophie Devine<small>New Zealand · 158 matches</small></span><span class="rt">3,817</span></div>
+          <div class="rrow"><span class="no">7</span><span class="nm">Stafanie Taylor<small>West Indies · 142 matches</small></span><span class="rt">3,740</span></div>
+          <div class="rrow"><span class="no">8</span><span class="nm">Danni Wyatt-Hodge<small>England · 187 matches</small></span><span class="rt">3,671</span></div>
+          <div class="rrow"><span class="no">9</span><span class="nm">Esha Oza<small>UAE · 122 matches</small></span><span class="rt">3,568</span></div>
+          <div class="rrow"><span class="no">10</span><span class="nm">Shafali Verma<small>India · 122 matches</small></span><span class="rt">3,453</span></div>
+          <p class="card-note">Smriti Mandhana passed Suzie Bates' long-held record on 20 Sep 2026 (Asian Games semi-final vs Bangladesh) and is still active — her total grows in the 26–30 Dec T20Is. Bates retired in 2026, so 4,758 is final; Sophie Devine retired alongside her after the 2026 T20 World Cup, so her total is final too.</p>
+          <p class="src-line">Source: <a href="https://crickrida.com/records/women/t20i/most-runs/" target="_blank" rel="noopener">Crickrida career snapshot, 16 Nov 2026, cross-checked with Guinness World Records</a></p>
+        </div>
+        <div class="rcard women"><h3>Most women's T20I wickets <span>· wickets · as of 15 Dec 2026</span></h3>
+          <div class="rrow"><span class="no">1</span><span class="nm">Deepti Sharma<small>India · 160 matches</small></span><span class="rt">191</span></div>
+          <div class="rrow"><span class="no">2</span><span class="nm">Thipatcha Putthawong<small>Thailand · 114 matches</small></span><span class="rt">174</span></div>
+          <div class="rrow"><span class="no">3</span><span class="nm">Henriette Ishimwe<small>Rwanda · 141 matches</small></span><span class="rt">167</span></div>
+          <div class="rrow"><span class="no">4</span><span class="nm">Onnicha Kamchomphu<small>Thailand · 144 matches</small></span><span class="rt">159</span></div>
+          <div class="rrow"><span class="no">5</span><span class="nm">Kary Chan<small>Hong Kong · 117 matches</small></span><span class="rt">155</span></div>
+          <div class="rrow"><span class="no">6</span><span class="nm">Sophie Ecclestone<small>England · 113 matches</small></span><span class="rt">154</span></div>
+          <div class="rrow"><span class="no">7</span><span class="nm">Concy Aweko<small>Uganda · 128 matches</small></span><span class="rt">153</span></div>
+          <div class="rrow"><span class="no">8</span><span class="nm">Megan Schutt<small>Australia · 126 matches</small></span><span class="rt">152</span></div>
+          <div class="rrow"><span class="no">9</span><span class="nm">Nida Dar<small>Pakistan · 160 matches</small></span><span class="rt">144</span></div>
+          <div class="rrow"><span class="no">10</span><span class="nm">Suleeporn Laomi<small>Thailand · 123 matches</small></span><span class="rt">142</span></div>
+          <p class="card-note">This list moves often: Associate-nation bowlers play frequent T20Is. A slightly older ESPNcricinfo crawl shows Putthawong 173, Ishimwe 166, Kamchomphu 157, Aweko 151 and Laomi 141, with Schutt (152) ahead of Aweko — snapshot-date differences, not errors; the fresher 16 Nov figures are shown here. Deepti Sharma's 191 agrees across all sources. Since 1 July 2018 every ICC member's women's matches carry T20I status, which is why Thailand, Rwanda, Hong Kong and Uganda bowlers rank so high — the totals are official.</p>
+          <p class="src-line">Source: <a href="https://crickrida.com/records/women/t20i/most-wickets/" target="_blank" rel="noopener">Crickrida career snapshot, 16 Nov 2026, cross-checked with ESPNcricinfo records</a></p>
+        </div>
+        <div class="rcard women"><h3>Most women's Test runs <span>· runs · as of 15 Dec 2026</span></h3>
+          <div class="rrow"><span class="no">1</span><span class="nm">Jan Brittin<small>England · 27 matches</small></span><span class="rt">1,935</span></div>
+          <div class="rrow"><span class="no">2</span><span class="nm">Charlotte Edwards<small>England · 23 matches</small></span><span class="rt">1,676</span></div>
+          <div class="rrow"><span class="no">3</span><span class="nm">Rachael Heyhoe-Flint<small>England · 22 matches</small></span><span class="rt">1,594</span></div>
+          <div class="rrow"><span class="no">4</span><span class="nm">Debbie Hockley<small>New Zealand · 19 matches</small></span><span class="rt">1,301</span></div>
+          <div class="rrow"><span class="no">5</span><span class="nm">Carole Hodges<small>England · 18 matches</small></span><span class="rt">1,164</span></div>
+          <div class="rrow"><span class="no">6</span><span class="nm">Sandhya Agarwal<small>India · 13 matches</small></span><span class="rt">1,110</span></div>
+          <div class="rrow"><span class="no">7</span><span class="nm">Enid Bakewell<small>England · 12 matches</small></span><span class="rt">1,078</span></div>
+          <div class="rrow"><span class="no">8</span><span class="nm">Claire Taylor<small>England · 15 matches</small></span><span class="rt">1,030</span></div>
+          <div class="rrow"><span class="no">9</span><span class="nm">Myrtle Maclagan<small>England · 14 matches</small></span><span class="rt">1,007</span></div>
+          <div class="rrow"><span class="no">10</span><span class="nm">Ellyse Perry<small>Australia · 15 matches</small></span><span class="rt">1,006</span></div>
+          <p class="card-note">Only 11 women have 1,000+ Test runs — Karen Rolton (1,002) is 11th. Ellyse Perry is the only active player in the top 10 and did not play the 9–12 Dec 2026 South Africa v India Test, so this top 10 is unchanged by it. Heather Knight (989) and Nat Sciver-Brunt (938) are next among active players.</p>
+          <p class="src-line">Source: <a href="https://www.cricinfo.com/ci/content/records/284265.html" target="_blank" rel="noopener">ESPNcricinfo records (crawled 12 Nov 2026; latest match included: India vs England, Lord's, July 2026)</a></p>
+        </div>
+        <div class="rcard women"><h3>Most women's Test wickets <span>· wickets · as of 15 Dec 2026</span></h3>
+          <div class="rrow"><span class="no">1</span><span class="nm">Mary Duggan<small>England · 17 matches</small></span><span class="rt">77</span></div>
+          <div class="rrow"><span class="no">2</span><span class="nm">Betty Wilson<small>Australia · 11 matches</small></span><span class="rt">68</span></div>
+          <div class="rrow"><span class="no">3</span><span class="nm">Diana Edulji<small>India · 20 matches</small></span><span class="rt">63</span></div>
+          <div class="rrow"><span class="no">4</span><span class="nm">Myrtle Maclagan<small>England · 14 matches</small></span><span class="rt">60</span></div>
+          <div class="rrow"><span class="no">4=</span><span class="nm">Cathryn Fitzpatrick<small>Australia · 13 matches</small></span><span class="rt">60</span></div>
+          <div class="rrow"><span class="no">4=</span><span class="nm">Shubhangi Kulkarni<small>India · 19 matches</small></span><span class="rt">60</span></div>
+          <div class="rrow"><span class="no">7</span><span class="nm">Raelee Thompson<small>Australia · 16 matches</small></span><span class="rt">57</span></div>
+          <div class="rrow"><span class="no">8</span><span class="nm">Jackie Lord<small>New Zealand · 15 matches</small></span><span class="rt">55</span></div>
+          <div class="rrow"><span class="no">9</span><span class="nm">Katherine Sciver-Brunt<small>England · 14 matches</small></span><span class="rt">51</span></div>
+          <div class="rrow"><span class="no">10</span><span class="nm">Enid Bakewell<small>England · 12 matches</small></span><span class="rt">50</span></div>
+          <p class="card-note">Exactly ten bowlers have 50+ women's Test wickets, and none of them is still active — Sophie Ecclestone (48) is closest — so the 9–12 Dec 2026 Test does not change this list.</p>
+          <p class="src-line">Source: <a href="https://www.cricinfo.com/ci/content/records/283977.html" target="_blank" rel="noopener">ESPNcricinfo records (crawled 21 Nov 2026), cross-checked with Guinness World Records</a></p>
+        </div>
+        <div class="rcard women"><h3>Most women's ODI centuries <span>· 100s · as of 15 Dec 2026</span></h3>
+          <div class="rrow"><span class="no">1</span><span class="nm">Meg Lanning<small>Australia · 103 matches</small></span><span class="rt">15</span></div>
+          <div class="rrow"><span class="no">2</span><span class="nm">Smriti Mandhana<small>India · 123 matches</small></span><span class="rt">14</span></div>
+          <div class="rrow"><span class="no">2=</span><span class="nm">Hayley Matthews<small>West Indies · 111 matches</small></span><span class="rt">14</span></div>
+          <div class="rrow"><span class="no">4</span><span class="nm">Laura Wolvaardt<small>South Africa · 128 matches</small></span><span class="rt">13</span></div>
+          <div class="rrow"><span class="no">4=</span><span class="nm">Suzie Bates<small>New Zealand · 184 matches</small></span><span class="rt">13</span></div>
+          <div class="rrow"><span class="no">6</span><span class="nm">Tammy Beaumont<small>England · 140 matches</small></span><span class="rt">12</span></div>
+          <div class="rrow"><span class="no">7</span><span class="nm">Nat Sciver-Brunt<small>England · 129 matches</small></span><span class="rt">10</span></div>
+          <div class="rrow"><span class="no">7=</span><span class="nm">Stafanie Taylor<small>West Indies · 182 matches</small></span><span class="rt">10</span></div>
+          <div class="rrow"><span class="no">9</span><span class="nm">Chamari Athapaththu<small>Sri Lanka · 129 matches</small></span><span class="rt">9</span></div>
+          <div class="rrow"><span class="no">9=</span><span class="nm">Charlotte Edwards<small>England · 191 matches</small></span><span class="rt">9</span></div>
+          <p class="card-note">Meg Lanning is retired, so her 15 is final (17 international centuries in all). Smriti Mandhana and Laura Wolvaardt are one and two hundreds from the record and play each other on 16–22 Dec 2026, so this list could change within the week. Mandhana and Lanning are joint-first for most international centuries by a woman, 17 each.</p>
+          <p class="src-line">Source: <a href="https://crickrida.com/records/women/odi/most-centuries/" target="_blank" rel="noopener">Crickrida career snapshot, 16 Nov 2026, with match counts from ESPNcricinfo ODI records</a></p>
+        </div>
+      </div>
+      <p class="mini" style="margin-top:14px">Women's lists researched 15 December 2026 from ESPNcricinfo records (crawled 12–21 Nov 2026) and Crickrida's career snapshot (16 Nov 2026), cross-checked against Guinness World Records and other Nov–Dec 2026 roundups. Where sources disagree, the card says so.</p>
     </div>
   </section>
 
@@ -2668,12 +2788,20 @@ jobs:
       why:'Ellyse Perry’s profile lists 167 ODI wickets, alongside 4,691 ODI runs.' },
     { q:'Who is second on the all-time Test runs list?', opts:['Ricky Ponting','Joe Root','Jacques Kallis','Rahul Dravid'], a:1,
       why:'Joe Root is second with 14,278 Test runs — only Sachin Tendulkar (15,921) is ahead of him.' },
-    { q:'Who has scored the most T20I runs of all time?', opts:['Jos Buttler','Rohit Sharma','Virat Kohli','Babar Azam'], a:3,
-      why:'Babar Azam leads the T20I runs list with 4,596 runs in 145 matches.' },
+    { q:'Who has scored the most men’s T20I runs of all time?', opts:['Jos Buttler','Rohit Sharma','Virat Kohli','Babar Azam'], a:3,
+      why:'Babar Azam leads the men’s T20I runs list with 4,596 runs in 145 matches.' },
     { q:'Shubman Gill was the fastest to 2,000 ODI runs — in how many innings?', opts:['38','50','71','73'], a:0,
       why:'Shubman Gill reached 2,000 ODI runs in 38 innings, the fastest ever.' },
     { q:'How many ODI runs has Smriti Mandhana scored?', opts:['4,354','5,443','5,695','4,691'], a:1,
-      why:'Smriti Mandhana’s profile lists 5,443 ODI runs in 123 matches.' }
+      why:'Smriti Mandhana’s profile lists 5,443 ODI runs in 123 matches.' },
+    { q:'Who has scored the most women’s ODI runs of all time?', opts:['Stafanie Taylor','Charlotte Edwards','Mithali Raj','Smriti Mandhana'], a:2,
+      why:'Mithali Raj leads the women’s ODI runs list with 7,805 runs in 232 matches (as of 15 Dec 2026).' },
+    { q:'Who has taken the most women’s ODI wickets of all time?', opts:['Shabnim Ismail','Jhulan Goswami','Marizanne Kapp','Deepti Sharma'], a:1,
+      why:'Jhulan Goswami leads the women’s ODI wickets list with 255 wickets in 204 matches (as of 15 Dec 2026).' },
+    { q:'Who has scored the most women’s T20I runs of all time?', opts:['Suzie Bates','Harmanpreet Kaur','Beth Mooney','Smriti Mandhana'], a:3,
+      why:'Smriti Mandhana leads the women’s T20I runs list with 4,923 runs in 182 matches — she passed Suzie Bates’ record on 20 Sep 2026.' },
+    { q:'Who has taken the most women’s T20I wickets of all time?', opts:['Deepti Sharma','Sophie Ecclestone','Megan Schutt','Nida Dar'], a:0,
+      why:'Deepti Sharma leads the women’s T20I wickets list with 191 wickets in 160 matches (as of 15 Dec 2026).' }
   ];
   var QUIZ_KEY = 'cricsurgeQuizBestV1';
   var quizBody = document.getElementById('quizBody');

@@ -5,6 +5,13 @@ The website and the repo are updated together, so this file records both.
 
 ## 15 December 2026
 
+- Women's all-time leader lists added to Stats Leaders and deployed live:
+  seven top-10 cards (ODI/T20I/Test runs and wickets, plus ODI centuries —
+  Mithali Raj 7,805 ODI runs, Jhulan Goswami 255 ODI wickets, Smriti
+  Mandhana 4,923 T20I runs, Deepti Sharma 191 T20I wickets), each dated
+  15 December 2026 with its source linked and caveats shown. Men's/Women's
+  jump buttons added; four women's questions joined the daily quiz. Repo
+  synced with the live version in the same commit.
 - Big site upgrade deployed live: Cricket News section (8 verified
   headlines with sources and dates), Tournament Centre with BBL 2026–27
   and ILT20 2026 points tables, Match of the Day / Player of the Day /

@@ -20,7 +20,7 @@ It is a small, independent project built by one student developer in November–
 - **Leagues & tournaments** — WBBL, ILT20, BBL, Super Smash, WPL, SA20, Border–Gavaskar Trophy, U19 World Cups, IPL, World Cup 2027 and more.
 - **ICC rankings** — top 5 in every list, men and women, Test / ODI / T20I (teams, batting, bowling).
 - **Star Players** — career profiles for 12 players, men and women on one stage, with official ICC headshots. Tap a player for full stats.
-- **Stats Leaders** — all-time top 5s in men's international cricket: most Test runs, ODI runs, T20I runs, Test wickets, ODI wickets, T20I wickets, most international hundreds.
+- **Stats Leaders** — all-time leader lists in men's and women's international cricket, with Men's/Women's jump buttons. Men: most Test runs, ODI runs, T20I runs, Test wickets, ODI wickets, T20I wickets, most international hundreds. Women (top 10 each, as of 15 December 2026): most ODI runs, ODI wickets, T20I runs, T20I wickets, Test runs, Test wickets, and most ODI centuries — each card links its source.
 - **Fantasy game** — pick your XI from 24 players, predict match winners, vote in fan polls and climb the leaderboard.
 - **Cricket News** — the latest headlines, men's and women's, each with its source and date.
 - **Tournament Centre** — points tables for the tournaments running now (BBL, ILT20), with upcoming leagues and their start dates.
@@ -33,7 +33,7 @@ It is a small, independent project built by one student developer in November–
 
 Kohli, Rohit Sharma, Bumrah, Gill, Root, Smith, Williamson, Ravindra, Mandhana, Perry, Wolvaardt, Sciver-Brunt.
 
-Stats were checked against ESPNcricinfo profile data (via moneycontrol player pages), cross-checked against Wikipedia, cricket.com.au and Cricsheet-based sources. Where sources disagreed, the disagreement is shown on the site instead of hidden — for example Bumrah's Test wickets are listed as 238 by one source and 239 by another. The all-time leader lists are men's international cricket only: women's all-time leader lists were not covered in the research behind the page, so none are shown or guessed.
+Stats were checked against ESPNcricinfo profile data (via moneycontrol player pages), cross-checked against Wikipedia, cricket.com.au and Cricsheet-based sources. Where sources disagreed, the disagreement is shown on the site instead of hidden — for example Bumrah's Test wickets are listed as 238 by one source and 239 by another. The women's all-time leader lists were researched and added on 15 December 2026 from ESPNcricinfo records and cross-checked sources; where sources disagree (for example Stafanie Taylor's ODI runs, 6,396 vs 6,398) the disagreement is shown on the card. Active players' totals will move during the India Women tour of South Africa (16–30 December 2026), so those cards carry that warning.
 
 ---
 
@@ -98,7 +98,7 @@ Code changes are reviewed before they land: CodeRabbit is connected to this repo
 
 ## Project status — stated honestly
 
-- Built by one person, November–December 2026. First version live 30 November 2026; player pages added 3 December 2026; official ICC headshots and the fantasy game added 10 December 2026; news section, tournament points tables, homepage spotlight fix, daily quiz, search, sticky mobile nav, footer pages, SEO tags and a clean-design pass added 15 December 2026.
+- Built by one person, November–December 2026. First version live 30 November 2026; player pages added 3 December 2026; official ICC headshots and the fantasy game added 10 December 2026; news section, tournament points tables, homepage spotlight fix, daily quiz, search, sticky mobile nav, footer pages, SEO tags and a clean-design pass added 15 December 2026; women's all-time leader lists (7 top-10 cards with sources) added later the same day.
 - Public repo, main branch. As of 7 December 2026: **0 stars, 0 forks, no external contributors yet.**
 - No downloads, no dependents: it is a website people visit, not a library other projects install.
 - The work is real and verifiable: open the live site and every feature above is there to use — live scores, the full drawn-Test scorecard (New Zealand vs India, Christchurch, 1 December 2026), rankings, 12 player profiles with ICC headshots, the leader lists and the fantasy game.
