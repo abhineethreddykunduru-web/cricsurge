@@ -19,8 +19,9 @@ It is a small, independent project built by one student developer in November–
 - **Upcoming fixtures** — the next three weeks, with live countdown timers.
 - **Leagues & tournaments** — WBBL, ILT20, BBL, Super Smash, WPL, SA20, Border–Gavaskar Trophy, U19 World Cups, IPL, World Cup 2027 and more.
 - **ICC rankings** — top 5 in every list, men and women, Test / ODI / T20I (teams, batting, bowling).
-- **Star Players** — career profiles for 12 players, men and women on one stage. Tap a player for full stats.
+- **Star Players** — career profiles for 12 players, men and women on one stage, with official ICC headshots. Tap a player for full stats.
 - **Stats Leaders** — all-time top 5s in men's international cricket: most Test runs, ODI runs, T20I runs, Test wickets, ODI wickets, T20I wickets, most international hundreds.
+- **Fantasy game** — pick your XI from 24 players, predict match winners, vote in fan polls and climb the leaderboard.
 - **Deep Analysis** — the stories behind the scorecard, written from the match.
 
 ### Star Players (stats as of early December 2026)
@@ -45,6 +46,10 @@ Stats were checked against ESPNcricinfo profile data (via moneycontrol player pa
 
 ```
 index.html          The whole CricSurge site (single file: HTML, CSS, JavaScript)
+README.md           This file — features, live-feed design, status
+CHANGELOG.md        Dated history of site and repo updates
+LICENSE             MIT licence
+.gitignore          Keeps private/server-only files out of the repo
 api/live.php        Server-side proxy for the CricketData live feed (see note below)
 drone-show/         A separate creative experiment in this repo: a drone light-show
                     portrait page (drone-show.js, photo.js, style.css, index.html)
@@ -78,13 +83,20 @@ For live scores, serve the site from a PHP server with your own CricketData key 
 
 ---
 
+## How the website and this repo stay in sync
+
+The live website and this repository are updated together: when a new version of the site is deployed, the same `index.html` and an updated README/CHANGELOG are committed here, so the repo always shows the current site — never an old copy.
+
+Code changes are reviewed before they land: CodeRabbit is connected to this repository (15 December 2026) and reviews pull requests for bugs, security issues and code quality. The private `api/live.php` key file is never committed (see the note above).
+
 ## Project status — stated honestly
 
-- Built by one person, November–December 2026. First version live 30 November 2026; player pages added 3 December 2026.
+- Built by one person, November–December 2026. First version live 30 November 2026; player pages added 3 December 2026; official ICC headshots and the fantasy game added 10 December 2026.
 - Public repo, main branch. As of 7 December 2026: **0 stars, 0 forks, no external contributors yet.**
 - No downloads, no dependents: it is a website people visit, not a library other projects install.
-- The work is real and verifiable: open the live site and every feature above is there to use — live scores, the full drawn-Test scorecard (New Zealand vs India, Christchurch, 1 December 2026), rankings, 12 player profiles and the leader lists.
+- The work is real and verifiable: open the live site and every feature above is there to use — live scores, the full drawn-Test scorecard (New Zealand vs India, Christchurch, 1 December 2026), rankings, 12 player profiles with ICC headshots, the leader lists and the fantasy game.
 - Stats on the site carry as-of dates and are refreshed when the source data moves. Fast-moving lists (for example most T20I wickets) are labelled with their date.
+- See `CHANGELOG.md` for the dated update history.
 
 ## Contributing
 

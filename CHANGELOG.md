@@ -1,0 +1,55 @@
+# CricSurge — Changelog
+
+Dated history of the live site (https://cricsurge7.xo.je/) and this repository.
+The website and the repo are updated together, so this file records both.
+
+## 15 December 2026
+
+- Repo synced to the current live site: `index.html` now matches the version
+  deployed on 10 December (ICC headshots + fantasy game). The repo had been
+  on the 3 December version since the 7 December push.
+- README updated: fantasy game, ICC headshots, project structure, and how the
+  website and repo stay in sync.
+- CodeRabbit connected to this repository for pull-request code review
+  (bugs, security, quality). Free/no-card trial started by the owner.
+
+## 10 December 2026
+
+- Official ICC headshots added to all 12 Star Players cards and profiles,
+  verified rendering in a real browser on the live site.
+- Fantasy game deployed live and verified: pick your XI from 24 players,
+  winner predictions for upcoming fixtures, fan poll and leaderboard.
+
+## 7 December 2026
+
+- Repo improved and pushed: site updated to the 3 December version with
+  player pages, detailed README, MIT licence, and `.gitignore` keeping the
+  private `api/live.php` key file out of the public repo.
+
+## 3 December 2026
+
+- Player pages deployed live: 12 players (Kohli, Rohit Sharma, Bumrah, Gill,
+  Root, Smith, Williamson, Ravindra, Mandhana, Perry, Wolvaardt,
+  Sciver-Brunt) plus 7 men's all-time leader lists, with sources and as-of
+  dates shown where sources disagreed.
+
+## 1–2 December 2026
+
+- Live scores wired through the server-side `api/live.php` proxy
+  (CricketData free tier, 15-minute cache, key kept server-only and stripped
+  from responses).
+- New Zealand vs India 2nd Test finished drawn (1 December); the spotlight
+  and scorecard show the final result and update from the live feed, so a
+  finished match can never show as live again.
+- Drone-show creative experiment added under `drone-show/`.
+
+## 30 November 2026
+
+- CricSurge first version live: dark navy + lime cricket hub with live
+  scores, ball-by-ball commentary, full scorecard, results, fixtures with
+  countdown timers, ICC rankings (men and women, Test/ODI/T20I) and analysis.
+- Repository renamed to `cricsurge`; GitHub Pages enabled from `main`.
+
+## 29 November 2026
+
+- CricSurge site first uploaded to GitHub as `index.html`.

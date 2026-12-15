@@ -170,7 +170,7 @@
   ol.steps ul li{margin-bottom:4px}
   ol.steps ul li b, ol.steps p b{color:var(--ink)}
   pre.code{background:#04080f;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:.82rem;line-height:1.55;color:#cfe3c0;margin:10px 0;white-space:pre}
-  code.inl{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.88em;color:var(--lime);white-space:nowrap}
+  code.inl{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.88em;color:var(--lime);overflow-wrap:anywhere;word-break:break-word}
   .openq{margin:0;padding-left:20px;color:var(--muted);font-size:.95rem}
   .openq li{margin-bottom:6px}
   .openq li b{color:var(--ink)}
@@ -223,6 +223,8 @@
   .pcard .pteam{color:var(--faint);font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
   .pcard .pstat{font-family:"Barlow Condensed",sans-serif;font-size:1.15rem;font-weight:600;color:var(--ink)}
   .pcard .pgo{margin-top:auto;color:var(--lime);font-weight:700;font-size:.92rem}
+  .pphoto{width:100%;height:230px;object-fit:cover;object-position:top center;background:var(--panel2);border:1px solid var(--line);border-radius:10px}
+  .prof-photo{display:block;width:100%;max-width:340px;height:340px;object-fit:cover;object-position:top center;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:16px}
   .asof{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);background:rgba(184,241,53,.08);border:1px solid rgba(184,241,53,.35);border-radius:6px;padding:4px 9px;margin:0 0 10px}
   .prof-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
   .prof-head .pava{flex-basis:72px;height:72px;font-size:1.7rem}
@@ -236,6 +238,47 @@
   .pnote{color:var(--muted);font-size:.9rem;margin:10px 0 0}
   .pnote b{color:var(--ink)}
   @media(max-width:560px){table.sc td.opt,table.sc th.opt{display:none}}
+
+  /* fantasy game */
+  .fx-h{font-size:1.55rem;margin:28px 0 10px;text-transform:uppercase}
+  .fx-h span{color:var(--lime)}
+  .fx-h:first-of-type{margin-top:20px}
+  .fx-bar{display:flex;gap:8px 24px;flex-wrap:wrap;align-items:baseline;background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:13px 16px;margin-bottom:14px;font-size:.95rem;color:var(--muted)}
+  .fx-bar b{color:var(--ink);font-family:"Barlow Condensed",sans-serif;font-size:1.25rem;font-weight:700}
+  .fx-bar .ok{color:var(--lime);font-weight:700}
+  .fx-bar .bad{color:var(--amber);font-weight:700}
+  .fx-names{color:var(--muted);font-size:.92rem;margin:0 0 14px}
+  .fx-names b{color:var(--ink)}
+  .fx-pool{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:10px}
+  @media(max-width:480px){.fx-pool{grid-template-columns:repeat(2,1fr)}}
+  .fx-pick{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 13px;text-align:left;width:100%;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:3px}
+  .fx-pick:hover{border-color:var(--faint)}
+  .fx-pick[aria-pressed="true"]{border-color:var(--lime);background:linear-gradient(160deg,#0e2413,#0c1b33 70%)}
+  .fx-pick .fx-name{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:1.22rem;line-height:1.1}
+  .fx-pick .fx-meta{color:var(--faint);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+  .fx-pick .fx-nums{margin-top:5px;font-size:.88rem;color:var(--muted)}
+  .fx-pick .fx-nums b{color:var(--lime)}
+  .fx-pick .fx-state{margin-top:6px;font-size:.82rem;font-weight:700;color:var(--faint)}
+  .fx-pick[aria-pressed="true"] .fx-state{color:var(--lime)}
+  .fx-saverow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+  .fx-name-input{background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-weight:600;padding:10px 14px;min-height:2.75rem;flex:1 1 220px;max-width:340px}
+  .fx-name-input::placeholder{color:var(--faint)}
+  .fx-msg{font-size:.92rem;font-weight:600;color:var(--lime);margin:10px 0 0;min-height:1.2em}
+  .fx-msg.warn{color:var(--amber)}
+  .fx-opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .fx-status{margin:8px 0 0;font-size:.92rem;font-weight:600;color:var(--muted)}
+  .fx-status .win{color:var(--lime)}
+  .fx-status .lose{color:var(--red)}
+  .fx-status .wait{color:var(--amber)}
+  .fx-team{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:10px}
+  .fx-team h4{margin:0 0 4px;font-size:1.25rem;font-family:"Barlow Condensed",sans-serif}
+  .fx-team p{margin:0;color:var(--muted);font-size:.9rem}
+  .fx-team .fx-del{margin-top:8px}
+  .fx-pollrow{margin-bottom:12px}
+  .fx-pollrow .fx-plabel{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:.95rem;margin-bottom:5px}
+  .fx-pollrow .fx-plabel span:last-child{color:var(--lime);font-family:"Barlow Condensed",sans-serif;font-size:1.1rem}
+  .fx-pollbar{height:10px;background:var(--panel2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+  .fx-pollbar i{display:block;height:100%;background:var(--lime)}
 
   footer{margin-top:44px;border-top:1px solid var(--line);background:var(--bg2)}
   footer .wrap{padding-top:22px;padding-bottom:30px}
@@ -272,6 +315,7 @@
       <a href="#rankings">Rankings</a>
       <a href="#players">Players</a>
       <a href="#leaders">Stats Leaders</a>
+      <a href="#fantasy">Fantasy XI</a>
       <a href="#analysis">Analysis</a>
       <a href="#golive">Go Live</a>
     </nav>
@@ -595,6 +639,7 @@
       <div class="rule"></div>
       <p><span class="asof">Stats as of early December 2026</span></p>
       <div class="pgrid" id="playerGrid"></div>
+      <p class="mini" style="margin-top:12px">Player photos: ICC</p>
     </div>
   </section>
 
@@ -694,6 +739,41 @@
           <p>India's depth shows everywhere else: Gill (ODI batting) and Abhishek (T20I batting) lead their lists, Mandhana is No. 2 in ODI batting and Shafali No. 3 in T20I batting. The one gap? India's men are only 4th in Tests (105) — exactly the problem playing out in Christchurch.</p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- FANTASY XI & PREDICTIONS — fan game, runs in the visitor's own browser -->
+  <section class="block" id="fantasy">
+    <div class="wrap">
+      <div class="sec-head"><h2>Fantasy XI <span>&amp; Predictions</span></h2><p>Pick your XI, call the winners, earn points — a fan game that runs entirely in your browser</p></div>
+      <div class="rule"></div>
+      <div class="note">
+        <b>How it works:</b> no sign-up, no server, no payment. Your XI, your prediction picks, your points and your poll vote are <b>saved on this device only</b> — in this browser, on this phone or computer. Nothing is sent anywhere, and fans on other devices have their own separate game. Credits and game values below are <b>game numbers made for this game</b> — they are not real player stats.
+      </div>
+
+      <h3 class="fx-h">1 · Build your <span>Fantasy XI</span></h3>
+      <p class="mini" style="margin:0 0 12px">Tap players to pick them. You need <b>exactly 11 players</b>, a total of <b>100 credits or less</b>, and <b>at least 1 wicketkeeper</b>. Team strength is the sum of your players&rsquo; game values.</p>
+      <div class="fx-bar" id="fxBar" aria-live="polite"></div>
+      <p class="fx-names" id="fxNames"></p>
+      <div class="fx-pool" id="fxPool"></div>
+      <div class="fx-saverow">
+        <input class="fx-name-input" id="fxTeamName" type="text" maxlength="40" placeholder="Name your XI — e.g. Abhi&rsquo;s XI" aria-label="Name your Fantasy XI" />
+        <button class="btn lime" id="fxSave" type="button">Save my XI</button>
+        <button class="btn" id="fxCopy" type="button">Copy my XI as text</button>
+        <button class="btn" id="fxClear" type="button">Clear picks</button>
+      </div>
+      <p class="fx-msg" id="fxMsg" role="status"></p>
+
+      <h3 class="fx-h">2 · Match <span>Predictions</span></h3>
+      <p class="mini" style="margin:0 0 12px">Pick who wins each match — <b>10 points</b> for every correct pick. Picks are checked against this page&rsquo;s <a href="#results">Latest Results</a>: once a match shows up there, your pick is marked right or wrong here. Until then it shows as <b>waiting for result</b>.</p>
+      <div class="grid" id="fxPreds"></div>
+
+      <h3 class="fx-h">3 · Your <span>Leaderboard</span> — this device only</h3>
+      <p class="mini" style="margin:0 0 12px">This is your <b>personal leaderboard on this device</b> — your points and your saved teams. It does not rank you against fans on other devices; there is no shared board, because the game has no server.</p>
+      <div id="fxBoard"></div>
+
+      <h3 class="fx-h">Fan <span>Poll</span></h3>
+      <div class="card" id="fxPoll"></div>
     </div>
   </section>
 
@@ -1437,6 +1517,7 @@ jobs:
   // Bowling row: [format, matches, wickets, average, economy, best]
   var PLAYERS = [
     { id:'kohli', name:'Virat Kohli', team:'India', role:'Batter', women:false,
+      photo:'https://images.icc-cricket.com/image/upload/t_player-headshot-portrait-lg-webp/prd/assets/players/generic/colored/3993.png',
       card:'15,195 ODI runs · 55 ODI hundreds',
       status:'ODI active · Retired from Tests (May 2025) and T20Is (Jun 2024)',
       facts:['<b>Record 55 ODI hundreds</b> — more than anyone in one-day international history.','Highest ODI average of any long-career batter: <b>58.22</b> across 322 matches.'],
@@ -1444,6 +1525,7 @@ jobs:
       bowling:null, batline:null, note:null,
       source:'https://www.moneycontrol.com/sports/cricket/player-profile-virat-kohli-3993.html', sourceName:'Moneycontrol — Kohli profile (ESPNcricinfo data)' },
     { id:'rohit', name:'Rohit Sharma', team:'India', role:'Opening batter', women:false,
+      photo:'https://images.icc-cricket.com/image/upload/t_player-headshot-portrait-lg-webp/prd/assets/players/generic/colored/3852.png',
       card:'12,150 ODI runs · Highest ODI score 264',
       status:'ODI active · Retired from Tests (May 2025) and T20Is (Jun 2024)',
       facts:['The <b>only batter with three ODI double-hundreds</b> — his 264 is the highest ODI score ever made.','Most sixes in international cricket, and the <b>most T20I runs at retirement (4,231)</b>.'],
@@ -1451,6 +1533,7 @@ jobs:
       bowling:null, batline:null, note:null,
       source:'https://www.moneycontrol.com/sports/cricket/player-profile-rohit-sharma-3852.html', sourceName:'Moneycontrol — Rohit profile (ESPNcricinfo data)' },
     { id:'bumrah', name:'Jasprit Bumrah', team:'India', role:'Fast bowler', women:false,
+      photo:'https://images.icc-cricket.com/image/upload/t_player-headshot-portrait-lg-webp/prd/assets/players/generic/colored/63755.png',
       card:'238 Test wickets · 151 ODI wickets',
       status:null,
       facts:['<b>ICC Men\u2019s Test Cricketer of the Year 2024</b> — 71 Test wickets at 14.92 in that year alone.','<b>16 five-wicket hauls</b> in Test cricket.'],
@@ -1460,6 +1543,7 @@ jobs:
       note:'<b>Test wickets:</b> ESPNcricinfo lists 238 (average 19.84), which is the figure used here; one other source lists 239. Every other Test bowling figure agrees across sources.',
       source:'https://www.cricinfo.com/cricketers/jasprit-bumrah-625383/bowling-batting-stats', sourceName:'ESPNcricinfo — Bumrah stats' },
     { id:'gill', name:'Shubman Gill', team:'India', role:'Batter · Test & ODI captain', women:false,
+      photo:'https://images.icc-cricket.com/image/upload/t_player-headshot-portrait-lg-webp/prd/assets/players/generic/colored/66818.png',
       card:'3,750 ODI runs at 62.50',
       status:null,
       facts:['<b>Fastest to 2,000 ODI runs</b> (38 innings) and 2,500 (50 innings) — and the youngest ODI double-centurion.','Scored <b>754 runs</b> in his first Test series as captain, in England in 2025.'],
@@ -1468,6 +1552,7 @@ jobs:
       note:'<b>Test count:</b> one source lists 45 Tests and 3,158 runs including the Nov–Dec 2026 New Zealand series; the full profile figures above (44 Tests) are the complete, internally consistent set.',
       source:'https://www.moneycontrol.com/sports/cricket/player-profile-shubman-gill-66818.html', sourceName:'Moneycontrol — Gill profile (ESPNcricinfo data)' },
     { id:'root', name:'Joe Root', team:'England', role:'Batter', women:false,
+      photo:'https://images.icc-cricket.com/image/upload/t_player-headshot-portrait-lg-webp/prd/assets/players/generic/colored/10129.png',
       card:'14,278 Test runs · 41 Test hundreds',
       status:null,
       facts:['<b>Second-most Test runs of all time</b> — only Sachin Tendulkar (15,921) is ahead of him.','One of only two players — with AB de Villiers — to average <b>50+ in both Tests and ODIs</b>.'],
@@ -1476,6 +1561,7 @@ jobs:
       batline:null, note:null,
       source:'https://www.moneycontrol.com/sports/cricket/player-profile-joe-root-(c)-10129.html', sourceName:'Moneycontrol — Root profile (ESPNcricinfo data)' },
     { id:'smith', name:'Steve Smith', team:'Australia', role:'Batter', women:false,
+      photo:'https://images.icc-cricket.com/image/upload/t_player-headshot-portrait-lg-webp/prd/assets/players/generic/colored/4308.png',
       card:'11,003 Test runs at 55.29',
       status:null,
       facts:['Recent form: <b>138 off 220</b> against England at Sydney, January 2026.','Most recently in action against South Africa at Gqeberha, October 2026 (28).'],
@@ -1484,6 +1570,7 @@ jobs:
       batline:null, note:null,
       source:'https://www.moneycontrol.com/sports/cricket/player-profile-steve-smith-4308.html', sourceName:'Moneycontrol — Smith profile (ESPNcricinfo data)' },
     { id:'williamson', name:'Kane Williamson', team:'New Zealand', role:'Batter', women:false,
+      photo:'https://images.icc-cricket.com/image/upload/t_player-headshot-portrait-lg-webp/prd/assets/players/generic/colored/4330.png',
       card:'9,515 Test runs at 54.06',
       status:'Wikipedia describes him as a former international cricketer — last Test Jun 2026, last ODI Oct 2025, last T20I Jun 2024.',
       facts:['<b>33 Test hundreds</b> and a Test average of 54.06 across 110 matches.','New Zealand\u2019s defining batter of his era across all three formats.'],
@@ -1492,6 +1579,7 @@ jobs:
       batline:null, note:null,
       source:'https://www.moneycontrol.com/sports/cricket/player-profile-kane-williamson-4330.html', sourceName:'Moneycontrol — Williamson profile (ESPNcricinfo data)' },
     { id:'ravindra', name:'Rachin Ravindra', team:'New Zealand', role:'Batting all-rounder', women:false,
+      photo:'https://images.icc-cricket.com/image/upload/t_player-headshot-portrait-lg-webp/prd/assets/players/generic/colored/66053.png',
       card:'2,037 Test runs · HS 240',
       status:null,
       facts:['Recent: <b>120 against India</b> in the Christchurch Test, December 2026 (match drawn); 15 &amp; 37 in the Wellington Test.','Took <b>4/27 against Sri Lanka</b> at the 2026 T20 World Cup.'],
@@ -1501,6 +1589,7 @@ jobs:
       note:'<b>Test innings:</b> left blank — the innings figure in circulation is inferred rather than directly sourced, so it is not published here.',
       source:'https://en.wikipedia.org/wiki/Rachin_Ravindra', sourceName:'Wikipedia — Ravindra (ESPNcricinfo, 1 Dec 2026)' },
     { id:'mandhana', name:'Smriti Mandhana', team:'India', role:'Opening batter', women:true,
+      photo:'https://images.icc-cricket.com/image/upload/t_player-headshot-portrait-lg-webp/prd/assets/players/generic/colored/63992.png',
       card:'5,443 ODI runs · 4,923 T20I runs',
       status:null,
       facts:['Passed <b>10,000 international runs</b> in July 2026.','Scored <b>1,710 international runs in 2026</b> — including 821 T20I runs in 23 matches at a strike rate of 150.1, with a hundred.'],
@@ -1509,6 +1598,7 @@ jobs:
       batline:null, note:null,
       source:'https://www.moneycontrol.com/sports/cricket/player-profile-smriti-mandhana-63992.html', sourceName:'Moneycontrol — Mandhana profile (ESPNcricinfo data)' },
     { id:'perry', name:'Ellyse Perry', team:'Australia', role:'All-rounder', women:true,
+      photo:'https://images.icc-cricket.com/image/upload/t_player-headshot-portrait-lg-webp/prd/assets/players/generic/colored/59956.png',
       card:'167 ODI wickets · 4,691 ODI runs',
       status:'Most recent matches — Test v India, 6 Mar 2026 · T20I v India, 21 Feb 2026 · ODI v India, 30 Oct 2025.',
       facts:['A genuine two-way great: <b>59.18 average with the bat</b> in Tests and <b>21.82 with the ball</b>.','<b>213 not out</b> is her Test highest score; her ODI best bowling is 7/22.'],
@@ -1517,6 +1607,7 @@ jobs:
       batline:null, note:null,
       source:'https://www.moneycontrol.com/sports/cricket/player-profile-ellyse-perry-59956.html', sourceName:'Moneycontrol — Perry profile (ESPNcricinfo data)' },
     { id:'wolvaardt', name:'Laura Wolvaardt', team:'South Africa', role:'Opening batter · Captain', women:true,
+      photo:'https://images.icc-cricket.com/image/upload/t_player-headshot-portrait-lg-webp/prd/assets/players/generic/colored/66176.png',
       card:'5,695 ODI runs at 51.31',
       status:null,
       facts:['In 2026 she scored <b>824 T20I runs in 24 matches</b> — average 43.37, strike rate 138.7, two hundreds.','World Cup record: <b>1,328 runs in 24 matches</b> at an average of 63.24.'],
@@ -1524,6 +1615,7 @@ jobs:
       bowling:null, batline:null, note:null,
       source:'https://www.moneycontrol.com/sports/cricket/player-profile-laura-wolvaardt-66176.html', sourceName:'Moneycontrol — Wolvaardt profile (ESPNcricinfo data)' },
     { id:'sciver', name:'Nat Sciver-Brunt', team:'England', role:'All-rounder · Captain', women:true,
+      photo:'https://images.icc-cricket.com/image/upload/t_player-headshot-portrait-lg-webp/prd/assets/players/generic/colored/63998.png',
       card:'4,354 ODI runs · 88 ODI wickets',
       status:null,
       facts:['<b>England captain</b> — led England to the runners-up spot at the 2026 Women\u2019s T20 World Cup.','A true all-rounder: <b>3,187 T20I runs and 90 T20I wickets</b> at 23.29.'],
@@ -1543,6 +1635,7 @@ jobs:
   if (grid) {
     grid.innerHTML = PLAYERS.map(function(p){
       return '<button type="button" class="pcard' + (p.women ? ' women' : '') + '" data-player="' + p.id + '" aria-haspopup="true">' +
+        (p.photo ? '<img class="pphoto" src="' + p.photo + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.style.display=\'none\'" />' : '') +
         '<span class="prow"><span class="pava" aria-hidden="true">' + initials(p.name) + '</span>' +
         '<span><span class="pteam">' + esc(p.team) + ' · ' + esc(p.role) + '</span><h3>' + esc(p.name) + '</h3></span></span>' +
         '<span class="pstat">' + esc(p.card) + '</span>' +
@@ -1571,7 +1664,8 @@ jobs:
   var lastScroll = 0;
 
   function openProfile(p){
-    var h = '<div class="prof-head"><span class="pava" aria-hidden="true">' + initials(p.name) + '</span>' +
+    var h = (p.photo ? '<img class="prof-photo" src="' + p.photo + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.style.display=\'none\'" />' : '') +
+      '<div class="prof-head"><span class="pava" aria-hidden="true">' + initials(p.name) + '</span>' +
       '<span><h2>' + esc(p.name) + '</h2><p class="pteam">' + esc(p.team) + ' · ' + esc(p.role) + '</p></span></div>';
     if (p.status) h += '<p class="pnote" style="margin-top:12px">' + esc(p.status) + '</p>';
     h += '<div class="facts">' + p.facts.map(function(f){ return '<p>' + f + '</p>'; }).join('') + '</div>';
@@ -1616,6 +1710,332 @@ jobs:
       if (view && !view.classList.contains('hidden')) closeProfile();
     });
   });
+})();
+</script>
+<script>
+(function(){
+  // ---- Fantasy XI & Predictions — fan game, this device only ----
+  // Everything (current picks, saved XIs, prediction picks, points, poll
+  // vote) is kept in this browser's local storage. There is no sign-up,
+  // no server and no payment. If storage is blocked, the game still works
+  // for this visit from memory.
+  // Credits and game values are game numbers invented for this game only —
+  // they are NOT real player stats. The pool shows name, team and role only.
+  var POOL = [
+    { id:'kohli',     name:'Virat Kohli',      team:'India',        role:'Batter',       cost:10.5, val:96 },
+    { id:'rohit',     name:'Rohit Sharma',     team:'India',        role:'Batter',       cost:10,   val:93 },
+    { id:'bumrah',    name:'Jasprit Bumrah',   team:'India',        role:'Bowler',       cost:10.5, val:97 },
+    { id:'gill',      name:'Shubman Gill',     team:'India',        role:'Batter',       cost:9.5,  val:91 },
+    { id:'root',      name:'Joe Root',         team:'England',      role:'Batter',       cost:10,   val:94 },
+    { id:'smith',     name:'Steve Smith',      team:'Australia',    role:'Batter',       cost:9.5,  val:92 },
+    { id:'williamson',name:'Kane Williamson',  team:'New Zealand',  role:'Batter',       cost:9,    val:90 },
+    { id:'ravindra',  name:'Rachin Ravindra',  team:'New Zealand',  role:'All-rounder',  cost:9,    val:88 },
+    { id:'mandhana',  name:'Smriti Mandhana',  team:'India',        role:'Batter',       cost:10,   val:93 },
+    { id:'perry',     name:'Ellyse Perry',     team:'Australia',    role:'All-rounder',  cost:10,   val:95 },
+    { id:'wolvaardt', name:'Laura Wolvaardt',  team:'South Africa', role:'Batter',       cost:9.5,  val:92 },
+    { id:'sciver',    name:'Nat Sciver-Brunt', team:'England',      role:'All-rounder',  cost:9.5,  val:91 },
+    { id:'rahul',     name:'KL Rahul',         team:'India',        role:'Wicketkeeper', cost:8.5,  val:86 },
+    { id:'pant',      name:'Rishabh Pant',     team:'India',        role:'Wicketkeeper', cost:9,    val:89 },
+    { id:'hardik',    name:'Hardik Pandya',    team:'India',        role:'All-rounder',  cost:9.5,  val:90 },
+    { id:'jadeja',    name:'Ravindra Jadeja',  team:'India',        role:'All-rounder',  cost:9,    val:90 },
+    { id:'siraj',     name:'Mohammed Siraj',   team:'India',        role:'Bowler',       cost:7.5,  val:83 },
+    { id:'head',      name:'Travis Head',      team:'Australia',    role:'Batter',       cost:9.5,  val:91 },
+    { id:'babar',     name:'Babar Azam',       team:'Pakistan',     role:'Batter',       cost:9.5,  val:90 },
+    { id:'buttler',   name:'Jos Buttler',      team:'England',      role:'Wicketkeeper', cost:10,   val:93 },
+    { id:'rashid',    name:'Rashid Khan',      team:'Afghanistan',  role:'Bowler',       cost:10.5, val:96 },
+    { id:'starc',     name:'Mitchell Starc',   team:'Australia',    role:'Bowler',       cost:10,   val:94 },
+    { id:'harmanpreet',name:'Harmanpreet Kaur',team:'India',        role:'Batter',       cost:9,    val:88 },
+    { id:'ecclestone',name:'Sophie Ecclestone',team:'England',      role:'Bowler',       cost:8.5,  val:90 }
+  ];
+  var BY_ID = {};
+  POOL.forEach(function(p){ BY_ID[p.id] = p; });
+
+  // Prediction matches: the site's upcoming fixtures, plus the two finished
+  // matches that already appear in this page's Latest Results section — the
+  // `result` is copied from there, never invented. result:null = not finished.
+  var MATCHES = [
+    { id:'ggdv',  title:'Gulf Giants vs Desert Vipers', meta:'ILT20 2026 · Dubai International Stadium', options:['Gulf Giants','Desert Vipers'], result:'Gulf Giants' },
+    { id:'slapak',title:'Sri Lanka A vs Pakistan A', meta:'ACC Asia Cup Rising Stars · Final · West End Park, Doha', options:['Sri Lanka A','Pakistan A'], result:'Sri Lanka A' },
+    { id:'ggsw',  title:'Gulf Giants vs Sharjah Warriorz', meta:'ILT20 · Sharjah Cricket Stadium · Tue 1 Dec, 8:00 PM IST', options:['Gulf Giants','Sharjah Warriorz'], result:null },
+    { id:'engind',title:'England A Women vs India A Women — 2nd T20', meta:'MCA Stadium, Pune · Thu 3 Dec, 6:00 PM IST', options:['England A Women','India A Women'], result:null },
+    { id:'saban', title:'South Africa vs Bangladesh — 2nd ODI', meta:'St George\u2019s Park, Gqeberha · Fri 4 Dec, 5:00 PM IST', options:['South Africa','Bangladesh'], result:null },
+    { id:'ausnz', title:'Australia vs New Zealand — 1st Test', meta:'Perth · 9–13 Dec · Trans-Tasman Trophy', options:['Australia','New Zealand','Draw'], result:null },
+    { id:'indsl', title:'India vs Sri Lanka — 1st ODI', meta:'Visakhapatnam · Sun 13 Dec · Sri Lanka tour of India', options:['India','Sri Lanka'], result:null }
+  ];
+
+  var POLL = {
+    q:'Who wins the Trans-Tasman opener — Australia vs New Zealand, 1st Test in Perth (starts 9 Dec)?',
+    options:['Australia','New Zealand','Draw']
+  };
+
+  var KEY = 'cricsurgeFantasyV1';
+  var state = { picks:[], teams:[], preds:{}, poll:null };
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var saved = JSON.parse(raw);
+      if (saved && typeof saved === 'object') {
+        if (Array.isArray(saved.picks)) state.picks = saved.picks.filter(function(id){ return !!BY_ID[id]; });
+        if (Array.isArray(saved.teams)) state.teams = saved.teams.filter(function(t){ return t && Array.isArray(t.ids); });
+        if (saved.preds && typeof saved.preds === 'object') state.preds = saved.preds;
+        if (typeof saved.poll === 'string') state.poll = saved.poll;
+      }
+    }
+  } catch(e) { /* storage blocked — play from memory for this visit */ }
+  function persist(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {}
+  }
+
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function fmt(n){ return (Math.round(n * 10) / 10).toString().replace(/\.0$/, ''); }
+  function totals(ids){
+    var cost = 0, val = 0, wk = 0;
+    ids.forEach(function(id){
+      var p = BY_ID[id]; if (!p) return;
+      cost += p.cost; val += p.val;
+      if (p.role === 'Wicketkeeper') wk++;
+    });
+    return { cost: Math.round(cost * 10) / 10, val: val, wk: wk, n: ids.length };
+  }
+  function points(){
+    var pts = 0, right = 0, decided = 0;
+    MATCHES.forEach(function(m){
+      if (!m.result) return;
+      var pick = state.preds[m.id];
+      if (!pick) return;
+      decided++;
+      if (pick === m.result) { pts += 10; right++; }
+    });
+    return { pts: pts, right: right, decided: decided };
+  }
+
+  var poolEl = document.getElementById('fxPool');
+  var barEl = document.getElementById('fxBar');
+  var namesEl = document.getElementById('fxNames');
+  var msgEl = document.getElementById('fxMsg');
+  var predsEl = document.getElementById('fxPreds');
+  var boardEl = document.getElementById('fxBoard');
+  var pollEl = document.getElementById('fxPoll');
+  var nameInput = document.getElementById('fxTeamName');
+
+  function say(text, warn){
+    if (!msgEl) return;
+    msgEl.textContent = text || '';
+    msgEl.className = 'fx-msg' + (warn ? ' warn' : '');
+  }
+
+  function renderPool(){
+    if (!poolEl) return;
+    poolEl.innerHTML = POOL.map(function(p){
+      var on = state.picks.indexOf(p.id) > -1;
+      return '<button type="button" class="fx-pick" data-pick="' + p.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="fx-name">' + esc(p.name) + '</span>' +
+        '<span class="fx-meta">' + esc(p.team) + ' · ' + esc(p.role) + '</span>' +
+        '<span class="fx-nums">Cost <b>' + fmt(p.cost) + ' credits</b> · Game value <b>' + p.val + '</b></span>' +
+        '<span class="fx-state">' + (on ? '✓ In your XI — tap to remove' : 'Tap to pick') + '</span></button>';
+    }).join('');
+    var t = totals(state.picks);
+    if (barEl) {
+      barEl.innerHTML =
+        '<span>Players <b>' + t.n + ' / 11</b></span>' +
+        '<span>Credits <b>' + fmt(t.cost) + ' / 100</b></span>' +
+        '<span>Team strength <b>' + t.val + '</b></span>' +
+        '<span>Wicketkeeper ' + (t.wk > 0 ? '<span class="ok">✓ picked (' + t.wk + ')</span>' : '<span class="bad">✗ pick at least 1</span>') + '</span>' +
+        '<span>' + (t.n === 11 && t.cost <= 100 && t.wk > 0 ? '<span class="ok">✓ Valid XI — ready to save</span>' : '<span class="bad">Not a complete XI yet</span>') + '</span>';
+    }
+    if (namesEl) {
+      namesEl.innerHTML = t.n
+        ? '<b>Your XI so far:</b> ' + state.picks.map(function(id){ return esc(BY_ID[id].name); }).join(' · ')
+        : 'No players picked yet — tap any player above to start your XI.';
+    }
+  }
+
+  function renderPreds(){
+    if (!predsEl) return;
+    predsEl.innerHTML = MATCHES.map(function(m){
+      var pick = state.preds[m.id];
+      var opts = m.options.map(function(o){
+        return '<button type="button" class="chip" data-pred="' + m.id + '" data-opt="' + esc(o) + '" aria-pressed="' + (pick === o ? 'true' : 'false') + '">' + esc(o) + '</button>';
+      }).join('');
+      var status;
+      if (m.result) {
+        if (!pick) status = '<span class="wait">Finished — result is in Latest Results. You made no pick for this one.</span>';
+        else if (pick === m.result) status = '<span class="win">✓ Right! ' + esc(m.result) + ' won — you earn 10 points.</span>';
+        else status = '<span class="lose">✗ Wrong — ' + esc(m.result) + ' won. No points for this one.</span>';
+      } else {
+        status = pick
+          ? '<span class="wait">Your pick: ' + esc(pick) + ' · Waiting for result…</span>'
+          : '<span class="wait">Waiting for result — make your pick.</span>';
+      }
+      return '<article class="mcard"><div class="top"><span class="series">' + (m.result ? 'Result in' : 'Upcoming') + '</span>' +
+        (m.result ? '<span class="tag">Finished</span>' : '<span class="tag ghost">Predict</span>') + '</div>' +
+        '<h3>' + esc(m.title) + '</h3><p class="when">' + esc(m.meta) + '</p>' +
+        '<div class="fx-opts">' + opts + '</div>' +
+        '<p class="fx-status">' + status + '</p></article>';
+    }).join('');
+  }
+
+  function renderBoard(){
+    if (!boardEl) return;
+    var pts = points();
+    var h = '<div class="fx-bar"><span>Prediction points <b>' + pts.pts + '</b></span>' +
+      '<span>Correct picks <b>' + pts.right + ' / ' + pts.decided + ' decided</b></span>' +
+      '<span>Saved XIs <b>' + state.teams.length + '</b></span>' +
+      '<span>All on <b>this device only</b></span></div>';
+    if (!state.teams.length) {
+      h += '<p class="mini">No saved Fantasy XI yet — build one above and tap <b>Save my XI</b>, and it will be listed here.</p>';
+    } else {
+      h += state.teams.map(function(t, i){
+        var tt = totals(t.ids);
+        return '<div class="fx-team"><h4>' + esc(t.name) + '</h4>' +
+          '<p>' + t.ids.map(function(id){ return esc(BY_ID[id] ? BY_ID[id].name : id); }).join(' · ') + '</p>' +
+          '<p style="margin-top:5px">Credits <b style="color:var(--ink)">' + fmt(tt.cost) + ' / 100</b> · Team strength <b style="color:var(--ink)">' + tt.val + '</b></p>' +
+          '<button type="button" class="btn fx-del" data-delteam="' + i + '">Remove this XI</button></div>';
+      }).join('');
+    }
+    boardEl.innerHTML = h;
+  }
+
+  function renderPoll(){
+    if (!pollEl) return;
+    var h = '<h3 style="margin:0 0 4px;font-size:1.35rem">' + esc(POLL.q) + '</h3>';
+    h += '<div class="fx-opts">' + POLL.options.map(function(o){
+      return '<button type="button" class="chip" data-poll="' + esc(o) + '" aria-pressed="' + (state.poll === o ? 'true' : 'false') + '">' + esc(o) + '</button>';
+    }).join('') + '</div>';
+    if (state.poll) {
+      h += '<div style="margin-top:14px">' + POLL.options.map(function(o){
+        var pct = (o === state.poll) ? 100 : 0;
+        return '<div class="fx-pollrow"><div class="fx-plabel"><span>' + esc(o) + (o === state.poll ? ' — your vote' : '') + '</span><span>' + pct + '%</span></div>' +
+          '<div class="fx-pollbar"><i style="width:' + pct + '%"></i></div></div>';
+      }).join('') + '</div>' +
+      '<p class="mini" style="margin:0">This share counts <b>your vote only</b> — the poll is saved on this device, and there is no server collecting other fans&rsquo; votes. Tap another option to change your vote.</p>';
+    } else {
+      h += '<p class="mini" style="margin:10px 0 0">Tap an option to vote — your vote is saved on this device only.</p>';
+    }
+    pollEl.innerHTML = h;
+  }
+
+  function renderAll(){ renderPool(); renderPreds(); renderBoard(); renderPoll(); }
+
+  if (poolEl) {
+    poolEl.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('[data-pick]') : null;
+      if (!btn) return;
+      var id = btn.getAttribute('data-pick');
+      var p = BY_ID[id];
+      var idx = state.picks.indexOf(id);
+      if (idx > -1) {
+        state.picks.splice(idx, 1);
+        say(p.name + ' removed from your XI.');
+      } else {
+        if (state.picks.length >= 11) { say('Your XI is full — remove a player before adding another.', true); return; }
+        var t = totals(state.picks);
+        if (t.cost + p.cost > 100) { say('Not enough credits left for ' + p.name + ' — that would take you over 100.', true); return; }
+        state.picks.push(id);
+        say(p.name + ' added to your XI.');
+      }
+      persist();
+      renderPool();
+      renderBoard();
+    });
+  }
+
+  var saveBtn = document.getElementById('fxSave');
+  if (saveBtn) {
+    saveBtn.addEventListener('click', function(){
+      var t = totals(state.picks);
+      if (t.n !== 11) { say('Pick exactly 11 players first — you have ' + t.n + '.', true); return; }
+      if (t.cost > 100) { say('Your XI costs ' + fmt(t.cost) + ' credits — over the 100 budget.', true); return; }
+      if (t.wk < 1) { say('Your XI needs at least 1 wicketkeeper.', true); return; }
+      var name = (nameInput && nameInput.value.trim()) || 'My Fantasy XI';
+      state.teams.push({ name: name, ids: state.picks.slice() });
+      persist();
+      renderBoard();
+      say('Saved! "' + name + '" is on your leaderboard below — on this device only.');
+    });
+  }
+
+  function xiText(){
+    var t = totals(state.picks);
+    var name = (nameInput && nameInput.value.trim()) || 'My Fantasy XI';
+    var lines = ['My CricSurge Fantasy XI — ' + name, ''];
+    state.picks.forEach(function(id, i){
+      var p = BY_ID[id];
+      lines.push((i + 1) + '. ' + p.name + ' (' + p.team + ', ' + p.role + ') — ' + fmt(p.cost) + ' credits, game value ' + p.val);
+    });
+    lines.push('');
+    lines.push('Total: ' + fmt(t.cost) + ' / 100 credits · Team strength: ' + t.val);
+    return lines.join('\n');
+  }
+  var copyBtn = document.getElementById('fxCopy');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function(){
+      if (!state.picks.length) { say('Pick some players first, then copy your XI.', true); return; }
+      var text = xiText();
+      function done(){ say('Copied! Your XI is on the clipboard as text — paste it anywhere to share it.'); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch(e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    });
+  }
+
+  var clearBtn = document.getElementById('fxClear');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', function(){
+      state.picks = [];
+      persist();
+      renderPool();
+      say('Picks cleared — start a fresh XI.');
+    });
+  }
+
+  if (predsEl) {
+    predsEl.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('[data-pred]') : null;
+      if (!btn) return;
+      state.preds[btn.getAttribute('data-pred')] = btn.getAttribute('data-opt');
+      persist();
+      renderPreds();
+      renderBoard();
+    });
+  }
+
+  if (boardEl) {
+    boardEl.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('[data-delteam]') : null;
+      if (!btn) return;
+      var i = parseInt(btn.getAttribute('data-delteam'), 10);
+      if (!isNaN(i) && state.teams[i]) {
+        var nm = state.teams[i].name;
+        state.teams.splice(i, 1);
+        persist();
+        renderBoard();
+        say('Removed "' + nm + '" from your saved XIs.');
+      }
+    });
+  }
+
+  if (pollEl) {
+    pollEl.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('[data-poll]') : null;
+      if (!btn) return;
+      state.poll = btn.getAttribute('data-poll');
+      persist();
+      renderPoll();
+    });
+  }
+
+  renderAll();
 })();
 </script>
 </body>
