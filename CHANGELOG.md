@@ -3,6 +3,20 @@
 Dated history of the live site (https://cricsurge7.xo.je/) and this repository.
 The website and the repo are updated together, so this file records both.
 
+## 17 December 2026
+
+- Daily content refresh deployed live and repo synced in the same commit:
+  spotlight and Match of the Day moved to Australia vs New Zealand 2nd Test
+  in Adelaide (New Zealand 71/0 at lunch on Day 1), Latest Results updated
+  with the 16 December matches (India beat Sri Lanka by 96 runs behind Rohit
+  Sharma's 179 to level the ODI series 1-1; India Women beat South Africa
+  Women by 80 runs; Adelaide Strikers and Abu Dhabi Knight Riders wins),
+  fixtures for 17-19 December, 8 fresh Cricket News headlines with sources
+  and dates (including the IPL 2027 auction record buys), BBL table updated
+  after 3 matches, ILT20 playoff status updated, Player of the Day Rohit
+  Sharma, On This Day for 17 December, and Fantasy predictions updated.
+  Live feed, Fantasy saved data, player photos, quiz and search preserved.
+
 ## 15 December 2026
 
 - Women's all-time leader lists added to Stats Leaders and deployed live:
