@@ -3,6 +3,20 @@
 Dated history of the live site (https://cricsurge7.xo.je/) and this repository.
 The website and the repo are updated together, so this file records both.
 
+## 18 December 2026
+
+- Daily content refresh: spotlight and Match of the Day moved to Day 2 of
+  Australia vs New Zealand 2nd Test in Adelaide (New Zealand 310/7 at
+  lunch, Steve Smith stunner), Latest Results updated with the
+  17 December matches (West Indies Women beat Pakistan Women by 39 runs
+  behind Chinelle Henry's 110; Dubai Capitals knocked MI Emirates out of
+  the ILT20; Brisbane Heat beat Hobart Hurricanes), fixtures for
+  18-20 December, 8 fresh Cricket News headlines with sources and dates,
+  BBL table updated after 4 matches, ILT20 Qualifier 2 status updated,
+  Player of the Day Anrich Nortje (6-75), On This Day for 18 December,
+  and Fantasy predictions updated. Live feed, Fantasy saved data, player
+  photos, quiz and search preserved.
+
 ## 17 December 2026
 
 - Daily content refresh deployed live and repo synced in the same commit:
