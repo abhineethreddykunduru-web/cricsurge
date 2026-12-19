@@ -3,6 +3,21 @@
 Dated history of the live site (https://cricsurge7.xo.je/) and this repository.
 The website and the repo are updated together, so this file records both.
 
+## 19 December 2026
+
+- Daily content refresh deployed live and repo synced in the same commit:
+  spotlight and Match of the Day moved to the India vs Sri Lanka 3rd ODI
+  decider in Ahmedabad (series level 1-1, Rohit Sharma 295 runs in the
+  series), Latest Results updated with the 18 December matches (Gulf Giants
+  beat Dubai Capitals by 50 runs to reach the ILT20 final; New Zealand
+  Women beat Bangladesh Women by 8 wickets behind Georgia Plimmer's 112 not
+  out; Melbourne Stars beat Adelaide Strikers), fixtures for 19-21
+  December, 8 fresh Cricket News headlines with sources, dates and links,
+  BBL table updated after 5 matches, ILT20 final set, Player of the Day
+  Travis Head (121 not out in Adelaide), On This Day for 19 December, and
+  Fantasy predictions updated. Live feed, Fantasy saved data, player
+  photos, quiz and search preserved.
+
 ## 18 December 2026
 
 - Daily content refresh: spotlight and Match of the Day moved to Day 2 of
