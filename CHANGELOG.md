@@ -3,6 +3,35 @@
 Dated history of the live site (https://cricsurge7.xo.je/) and this repository.
 The website and the repo are updated together, so this file records both.
 
+## 22 December 2026
+
+- Daily content refresh deployed live and repo synced in the same commit:
+  spotlight and Match of the Day moved to India vs Sri Lanka 1st T20I in
+  Rajkot, Latest Results updated with the 21 December matches (New Zealand
+  beat Australia by 77 runs in Adelaide for a first Test win in Australia
+  since 2011; Brisbane Heat beat Melbourne Stars by 5 wickets; New Zealand
+  Women beat Bangladesh Women by 7 wickets to seal the series 2-0),
+  fixtures for 22-24 December, 8 fresh Cricket News headlines with sources,
+  dates and links, BBL table updated after 8 matches (Perth top, Heat
+  second), Player of the Day Matt Fisher, On This Day for 22 December, and
+  Fantasy predictions updated. Live feed, Fantasy saved data, player
+  photos, quiz and search preserved.
+
+## 21 December 2026
+
+- Daily content refresh: spotlight and Match of the Day moved to Australia
+  vs New Zealand 2nd Test Day 5 in Adelaide (Australia 102/2 at lunch,
+  needing 249 more), Latest Results updated with the 20 December matches
+  (Abu Dhabi Knight Riders beat Gulf Giants by 10 wickets to win their
+  maiden ILT20 title; England beat South Africa by 218 runs; Australia
+  Women beat Sri Lanka Women by 51 runs to seal the series 2-0; Perth
+  Scorchers beat Hobart Hurricanes), fixtures for 21-23 December, 8 fresh
+  Cricket News headlines with sources, dates and links, BBL table updated
+  after 7 matches (Perth top), ILT20 marked finished with champions,
+  Player of the Day Sunil Narine, On This Day for 21 December, and Fantasy
+  predictions and poll updated. Live feed, Fantasy saved data, player
+  photos, quiz and search preserved.
+
 ## 20 December 2026
 
 - Daily content refresh deployed live and repo synced in the same commit:
