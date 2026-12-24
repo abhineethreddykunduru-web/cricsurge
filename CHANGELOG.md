@@ -3,6 +3,36 @@
 Dated history of the live site (https://cricsurge7.xo.je/) and this repository.
 The website and the repo are updated together, so this file records both.
 
+## 24 December 2026
+
+- Daily content refresh built (supersedes the undeployed 23 December
+  build): spotlight and Match of the Day moved to India vs Sri Lanka
+  2nd T20I in Cuttack, Latest Results updated with the 23 December
+  matches (Adelaide Strikers beat Sydney Thunder by 4 wickets behind
+  Liam Scott's 45 and 3-15; New Zealand Women beat Bangladesh Women by
+  5 wickets to sweep the ODI series 3-0), fixtures for 24-27 December
+  including both Boxing Day Tests, 8 fresh Cricket News headlines with
+  sources, dates and links, BBL table updated after 10 matches (Perth
+  top, Strikers second, Heat third), Player of the Day Liam Scott,
+  On This Day for 24 December, and Fantasy predictions and poll updated.
+  Live feed, Fantasy saved data, player photos, quiz and search preserved.
+
+## 23 December 2026
+
+- Daily content refresh built; deploy blocked waiting for sign-in tap
+  and superseded by the 24 December build before deployment: spotlight and Match of the Day moved to
+  Adelaide Strikers vs Sydney
+  Thunder in the BBL, Latest Results updated with the 22 December matches
+  (India beat Sri Lanka by 5 wickets in Rajkot behind Axar Patel's 4-26;
+  India Women beat South Africa Women by 154 runs to sweep the ODI series
+  3-0 behind Mandhana's 137 and Shafali Verma's 131 and 4-31; Melbourne
+  Renegades beat Sydney Sixers by 25 runs behind Jake Fraser-McGurk's
+  record 32-ball hundred), fixtures for 23-26 December, 8 fresh Cricket
+  News headlines with sources, dates and links, BBL table updated after
+  9 matches (Perth top, Heat second), Player of the Day Shafali Verma,
+  On This Day for 23 December, and Fantasy predictions and poll updated.
+  Live feed, Fantasy saved data, player photos, quiz and search preserved.
+
 ## 22 December 2026
 
 - Daily content refresh deployed live and repo synced in the same commit:
