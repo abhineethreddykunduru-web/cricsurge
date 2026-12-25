@@ -3,6 +3,20 @@
 Dated history of the live site (https://cricsurge7.xo.je/) and this repository.
 The website and the repo are updated together, so this file records both.
 
+## 25 December 2026
+
+- Daily content refresh: spotlight and Match of the Day moved to the
+  Boxing Day Test, Australia vs New Zealand at the MCG (New Zealand lead
+  1-0, Cummins returns, Latham's 100th Test), Latest Results updated with
+  the 24 December matches (India beat Sri Lanka by 30 runs in Cuttack
+  behind Ishan Kishan's 82 to seal the T20I series 2-0; Melbourne
+  Renegades beat Hobart Hurricanes by 6 wickets on DLS), fixtures for
+  26-28 December including both Boxing Day Tests, 8 fresh Cricket News
+  headlines with sources, dates and links, BBL table updated after 11
+  matches (Perth top, Renegades third), Player of the Day Ishan Kishan,
+  On This Day for 25 December, and Fantasy predictions and poll updated.
+  Live feed, Fantasy saved data, player photos, quiz and search preserved.
+
 ## 24 December 2026
 
 - Daily content refresh built (supersedes the undeployed 23 December
