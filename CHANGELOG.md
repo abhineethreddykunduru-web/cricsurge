@@ -3,6 +3,21 @@
 Dated history of the live site (https://cricsurge7.xo.je/) and this repository.
 The website and the repo are updated together, so this file records both.
 
+## 26 December 2026
+
+- Daily content refresh deployed live and verified: spotlight and Match
+  of the Day moved to the live Boxing Day Test, Australia vs New Zealand
+  at the MCG (Australia 81/3 on Day 1, rain delay, Head 48, Jamieson 2
+  wickets, New Zealand lead the series 1-0), Latest Results kept at the
+  24 December finishes (India beat Sri Lanka by 30 runs in Cuttack,
+  series 2-0; Renegades beat Hurricanes on DLS), fixtures for
+  26-29 December including South Africa vs England at Centurion, the
+  BBL double-header and South Africa Women vs India Women, 8 fresh
+  Cricket News headlines with sources, dates and links, BBL table
+  re-dated after 11 matches (Perth top), Player of the Day Travis Head,
+  On This Day for 26 December, and Fantasy predictions updated.
+  Live feed, Fantasy saved data, player photos, quiz and search preserved.
+
 ## 25 December 2026
 
 - Daily content refresh: spotlight and Match of the Day moved to the
